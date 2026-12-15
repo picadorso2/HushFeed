@@ -254,10 +254,10 @@ public class PreferenceFailureRecoveryTest {
             // render of some other locale the way the German one did.
             Preference message = failed.findPreference(ERROR);
             assertNotNull(message);
-            assertEquals("Settings couldn't open", String.valueOf(message.getTitle()));
-            assertEquals("Try again, or go back to TikTok.",
+            assertEquals("Ayarlar açılamadı", String.valueOf(message.getTitle()));
+            assertEquals("Tekrar deneyin veya TikTok'a geri dönün.",
                     String.valueOf(message.getSummary()));
-            assertEquals("Retry", String.valueOf(failed.findPreference(RETRY).getTitle()));
+            assertEquals("Yeniden dene", String.valueOf(failed.findPreference(RETRY).getTitle()));
 
             UiCapture.save(activity.getWindow().getDecorView(),
                     "settings-initialization-error.png");

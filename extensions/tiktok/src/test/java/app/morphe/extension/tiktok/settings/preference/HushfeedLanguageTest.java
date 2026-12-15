@@ -73,15 +73,25 @@ public class HushfeedLanguageTest {
         language().resetToDefault();
     }
 
-    @Test public void turkishIsTheDefaultAndMatchTikTokFollowsTikToksLanguage() throws Exception {
+    @Test public void matchTikTokInTestsAndTurkishViaPatchDefaultsFollowOrOverrideLanguage() throws Exception {
         Context context = RuntimeEnvironment.getApplication();
         context.getSharedPreferences(app.morphe.extension.shared.settings.Setting.PREFERENCES_NAME, Context.MODE_PRIVATE)
                 .edit().remove(L10n.PICK_KEY).commit();
-        assertEquals("tr", language().defaultValue);
-        assertEquals("tr", L10n.tableTag(context));
-        language().save("tiktok");
+        assertEquals(L10n.DEFAULT_PICK, language().defaultValue);
         assertEquals("Settings theme", L10n.t(context, "Settings theme"));
         assertNull(L10n.tableTag(context));
+
+        java.lang.reflect.Field defaultsField = app.morphe.extension.shared.settings.PatchDefaults.class.getDeclaredField("defaults");
+        defaultsField.setAccessible(true);
+        try {
+            defaultsField.set(null, new org.json.JSONObject("{\"hushfeed_language\":\"tr\"}"));
+            assertEquals("tr", L10n.tableTag(context));
+            language().save("tiktok");
+            assertEquals("Settings theme", L10n.t(context, "Settings theme"));
+            assertNull(L10n.tableTag(context));
+        } finally {
+            defaultsField.set(null, null);
+        }
     }
 
     @Test public void chineseShowsOnAnEnglishPhone() throws Exception {

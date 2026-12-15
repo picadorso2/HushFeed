@@ -46,7 +46,6 @@ public final class SettingsContextRule extends ExternalResource {
             android.content.SharedPreferences prefs = RuntimeEnvironment.getApplication()
                     .getSharedPreferences(Setting.preferences.name, Context.MODE_PRIVATE);
             store.set(Setting.preferences, prefs);
-            prefs.edit().putString("hushfeed_language", "tiktok").commit();
         } catch (ReflectiveOperationException exception) {
             throw new IllegalStateException("Could not re-point Setting's store", exception);
         }

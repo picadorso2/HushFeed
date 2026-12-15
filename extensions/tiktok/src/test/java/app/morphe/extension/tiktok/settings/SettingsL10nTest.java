@@ -207,8 +207,19 @@ public class SettingsL10nTest {
     }
 
     private static java.io.File tableFile(String language, String extension) {
-        java.io.File file = new java.io.File(l10nDirectory(), language + extension);
-        return file.isFile() ? file : null;
+        String target = language + extension;
+        java.io.File dir = l10nDirectory();
+        java.io.File exact = new java.io.File(dir, target);
+        if (exact.isFile()) return exact;
+        java.io.File[] files = dir.listFiles();
+        if (files != null) {
+            for (java.io.File file : files) {
+                if (file.isFile() && file.getName().equalsIgnoreCase(target)) {
+                    return file;
+                }
+            }
+        }
+        return null;
     }
 
     /** The keys are English text, so the base is a list of source strings, not a translation. */

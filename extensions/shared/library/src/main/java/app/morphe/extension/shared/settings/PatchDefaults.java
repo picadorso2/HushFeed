@@ -20,7 +20,7 @@ import java.math.BigDecimal;
 import org.json.JSONObject;
 
 /** Defaults supplied by native Morphe patch options; never writes user preferences. */
-final class PatchDefaults {
+public final class PatchDefaults {
     private static final String ASSET = "hushfeed-defaults-v1.json";
     private static JSONObject defaults;
 
@@ -70,6 +70,11 @@ final class PatchDefaults {
 
     /** {@link #resolve(String, Object)} read through {@code context}, before the settings context exists. */
     static <T> T resolve(@Nullable Context context, String key, T stock) {
+        return resolve(defaults(context), key, stock);
+    }
+
+    /** Public string-typed variant of {@link #resolve(Context, String, Object)} for early L10n lookup. */
+    public static String resolveString(@Nullable Context context, String key, String stock) {
         return resolve(defaults(context), key, stock);
     }
 

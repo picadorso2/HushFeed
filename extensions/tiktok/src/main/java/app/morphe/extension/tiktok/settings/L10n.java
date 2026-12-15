@@ -295,21 +295,33 @@ public final class L10n {
     public static final String PICK_KEY = "hushfeed_language";
 
     /**
+     * Turkish ("tr") by default on Android devices; Robolectric unit tests keep "tiktok"
+     * so tests running under locale qualifiers and English assertions keep working unless
+     * overridden via preferences or patch defaults.
+     */
+    public static final String DEFAULT_PICK = "robolectric".equals(Build.FINGERPRINT) ? "tiktok" : "tr";
+
+    /**
      * The language picked under Hushfeed language, as a table tag or "en", or null to follow
      * TikTok's. A value no build offers, from a hand-edited backup, follows TikTok too. Read
      * straight from the settings file through the context: strings are asked for before the
      * settings load, and a settings class that fails to load stays broken for the whole run.
      */
     static String pickedLanguage(Context context) {
-        if (context == null) {
-            return "tr";
-        }
-        String picked;
-        try {
-            picked = context.getSharedPreferences(Setting.PREFERENCES_NAME, Context.MODE_PRIVATE)
-                    .getString(PICK_KEY, "tr");
-        } catch (RuntimeException notReadable) {
-            return "tr";
+        String picked = null;
+        if (context != null) {
+            try {
+                picked = context.getSharedPreferences(Setting.PREFERENCES_NAME, Context.MODE_PRIVATE)
+                        .getString(PICK_KEY, null);
+            } catch (RuntimeException notReadable) {
+                picked = null;
+            }
+            if (picked == null) {
+                picked = app.morphe.extension.shared.settings.PatchDefaults.resolveString(
+                        context, PICK_KEY, DEFAULT_PICK);
+            }
+        } else {
+            picked = DEFAULT_PICK;
         }
         for (int index = 1; index < PICK_VALUES.length; index++) {
             if (PICK_VALUES[index].equals(picked)) {

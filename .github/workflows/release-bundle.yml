@@ -58,7 +58,7 @@ jobs:
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :extensions:tiktok:test :patches:test --no-daemon
+        run: ./gradlew :extensions:tiktok:test :patches:test --continue --no-daemon
 
       - name: Sürüm dosyalarını hazırla ve GitHub Release yayınla
         env:
