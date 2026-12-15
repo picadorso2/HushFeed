@@ -56,12 +56,14 @@ public class SettingsBackupTest {
         // write then had its override quietly dropped, so the operation succeeded and the test
         // failed asking where its exception went. Which class that hit depended on run order.
         for (Setting<?> setting : Setting.allLoadedSettings()) setting.resetToDefault();
+        AbstractPreferenceFragment.restartPending.clear();
         Utils.setContext(RuntimeEnvironment.getApplication());
     }
     @Before public void setup() throws Exception {
         Utils.setContext(RuntimeEnvironment.getApplication());
         Settings.REGION_SPOOF.get();
         for (Setting<?> setting : Setting.allLoadedSettings()) setting.resetToDefault();
+        AbstractPreferenceFragment.restartPending.clear();
         FeatureGateLabStore.resetAllLabData();
         AtomicFile journal = new AtomicFile(new File(Utils.getContext().getFilesDir(), SettingsOperationJournal.FILE_NAME));
         journal.delete();

@@ -137,7 +137,7 @@ class AccentColorWallpaperTest {
         val option = accentColorPatch.options["followWallpaper"]
         assertNotNull(option)
         assertEquals(false, option!!.default)
-        assertTrue(accentColorPatch.description!!.contains("wallpaper"))
+        assertTrue(accentColorPatch.description!!.contains("duvar kağıdı"))
     }
 
     /**

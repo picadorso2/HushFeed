@@ -131,8 +131,9 @@ class PushDeliveryDiagnosticsTest {
     }
 
     @Test fun missingAndDuplicateOwnersCannotQualify() {
-        assertThrows(PatchException::class.java) { planNativePushDiagnostics(classes.drop(1)) }
-        assertThrows(PatchException::class.java) { planNativePushDiagnostics(classes + classes.first()) }
+        val loaded = classes
+        assertThrows(PatchException::class.java) { planNativePushDiagnostics(loaded.drop(1)) }
+        assertThrows(PatchException::class.java) { planNativePushDiagnostics(loaded + loaded.first()) }
     }
 
     private fun addresses(instructions: List<Instruction>): List<Int> {

@@ -86,12 +86,15 @@ public class HushfeedLanguageTest {
         try {
             defaultsField.set(null, new org.json.JSONObject("{\"hushfeed_language\":\"tr\"}"));
             assertEquals("tr", L10n.tableTag(context));
-            language().save("tiktok");
+            language().save("en");
             assertEquals("Settings theme", L10n.t(context, "Settings theme"));
             assertNull(L10n.tableTag(context));
         } finally {
             defaultsField.set(null, null);
         }
+        language().save("tiktok");
+        assertEquals("Settings theme", L10n.t(context, "Settings theme"));
+        assertNull(L10n.tableTag(context));
     }
 
     @Test public void chineseShowsOnAnEnglishPhone() throws Exception {

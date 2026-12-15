@@ -282,6 +282,8 @@ val customLauncherIconPatch = patch(
 internal fun notificationIcon(raw: String?): NotificationIcon {
     val key = raw?.trim().orEmpty()
     if (key.isEmpty()) return NotificationIcon.TIKTOK
+    if (key.equals("TikTok's note", ignoreCase = true)) return NotificationIcon.TIKTOK
+    if (key.equals("Hushfeed's H", ignoreCase = true)) return NotificationIcon.HUSHFEED
     return NotificationIcon.entries.firstOrNull { it.key.equals(key, ignoreCase = true) || it.label.equals(key, ignoreCase = true) }
         ?: throw PatchException(
             "Custom launcher icon: \"$key\" isn't a notification icon. Pick one of " +
@@ -303,6 +305,12 @@ internal fun renamedIconPathsRefusal(collisions: Int) =
 /** The chosen style, or a refusal that names the ones there are. */
 internal fun iconStyle(raw: String?): IconStyle {
     val key = raw?.trim().orEmpty()
+    when (key.lowercase(Locale.ROOT)) {
+        "tiktok colors" -> return IconStyle.TIKTOK
+        "black background" -> return IconStyle.BLACK
+        "white on black" -> return IconStyle.WHITE_ON_BLACK
+        "black on white" -> return IconStyle.BLACK_ON_WHITE
+    }
     return IconStyle.entries.firstOrNull { it.key.equals(key, ignoreCase = true) || it.label.equals(key, ignoreCase = true) }
         ?: throw PatchException(
             "Custom launcher icon: \"$key\" isn't a style. Pick one of " +

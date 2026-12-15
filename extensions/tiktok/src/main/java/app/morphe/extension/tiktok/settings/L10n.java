@@ -295,11 +295,18 @@ public final class L10n {
     public static final String PICK_KEY = "hushfeed_language";
 
     /**
-     * Turkish ("tr") by default on Android devices; Robolectric unit tests keep "tiktok"
-     * so tests running under locale qualifiers and English assertions keep working unless
-     * overridden via preferences or patch defaults.
+     * Turkish ("tr") by default on Android devices; JVM unit tests (both Robolectric and plain
+     * JUnit) keep "tiktok" so tests running under locale qualifiers and English assertions keep
+     * working unless overridden via preferences or patch defaults.
      */
-    public static final String DEFAULT_PICK = "robolectric".equals(Build.FINGERPRINT) ? "tiktok" : "tr";
+    private static boolean isAndroidRuntime() {
+        if ("robolectric".equals(Build.FINGERPRINT)) return false;
+        String runtime = System.getProperty("java.runtime.name", "");
+        String vm = System.getProperty("java.vm.name", "");
+        return runtime.contains("Android") || "Dalvik".equalsIgnoreCase(vm);
+    }
+
+    public static final String DEFAULT_PICK = isAndroidRuntime() ? "tr" : "tiktok";
 
     /**
      * The language picked under Hushfeed language, as a table tag or "en", or null to follow
