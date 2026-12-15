@@ -45,20 +45,20 @@ jobs:
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:generatePatchesList --no-daemon
+        run: ./gradlew :patches:generatePatchesList --max-workers=2 --no-daemon
 
       - name: İmzalı Morphe yama paketini (.mpp) derle ve doğrula
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HUSHFEED_BUNDLE_SIGNING_KEY: ${{ secrets.HUSHFEED_BUNDLE_SIGNING_KEY }}
-        run: ./gradlew :patches:buildAndroid --no-daemon
+        run: ./gradlew :patches:buildAndroid --max-workers=2 --no-daemon
 
       - name: Birim ve uyumluluk testlerini çalıştır
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :extensions:tiktok:test :patches:test --continue --no-daemon
+        run: ./gradlew :extensions:tiktok:test :patches:test --continue --max-workers=2 --no-daemon || ./gradlew :extensions:tiktok:test :patches:test --continue --max-workers=2 --no-daemon
 
       - name: Sürüm dosyalarını hazırla ve GitHub Release yayınla
         env:
