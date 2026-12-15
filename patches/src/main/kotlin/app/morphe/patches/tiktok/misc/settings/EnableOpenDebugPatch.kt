@@ -56,12 +56,10 @@ internal fun crashReporterStartContext(classDef: ClassDef, method: Method): Stri
 
 @Suppress("unused")
 val enableOpenDebugPatch = bytecodePatch(
-    name = "Diagnostic tools",
-    description = "Adds logs and reports you can save or share when something goes wrong, so " +
-        "a problem is easier to report and fix. Starts off. Turn it on in Hushfeed settings > " +
-        "Diagnostics.",
+    name = "Tanılama araçları",
+    description = "Bir sorun çıktığında kaydedebileceğin veya paylaşabileceğin günlükler ve raporlar ekler, böylece sorunun bildirilmesi ve çözülmesi kolaylaşır. Başlangıçta kapalıdır. Hushfeed ayarları > Tanılama bölümünden açabilirsin.",
 ) {
-    category("Settings")
+    category("Ayarlar")
     dependsOn(sharedExtensionPatch, settingsPatch)
 
     compatibleWith(*AppCompatibilities.tiktokAndLite())

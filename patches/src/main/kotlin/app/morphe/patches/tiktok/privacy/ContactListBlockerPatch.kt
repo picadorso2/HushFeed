@@ -17,12 +17,10 @@ private const val RESOLVER = "Landroid/content/ContentResolver;"
 
 @Suppress("unused")
 val contactListBlockerPatch = bytecodePatch(
-    name = "Block contact list access",
-    description = "Gives TikTok an empty contact list when it tries to read your phone's " +
-        "contacts, so it can't use them to suggest friends. Starts off. Turn it on in Hushfeed " +
-        "settings > Privacy.",
+    name = "Kişi listesi erişimini engelle",
+    description = "TikTok telefonundaki kişileri okumaya çalıştığında boş bir kişi listesi verir, böylece bunları arkadaş önermek için kullanamaz. Başlangıçta kapalıdır. Hushfeed ayarları > Gizlilik bölümünden açabilirsin.",
 ) {
-    category("Privacy")
+    category("Gizlilik")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktokAndLite())
 

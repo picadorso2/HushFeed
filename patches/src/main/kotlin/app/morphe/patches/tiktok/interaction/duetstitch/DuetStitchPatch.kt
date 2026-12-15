@@ -89,13 +89,10 @@ private object AllowAddingToStoryFingerprint : Fingerprint(
 
 @Suppress("unused")
 val duetStitchPatch = bytecodePatch(
-    name = "Allow Duet and Stitch",
-    description = "Shows the Duet and Stitch buttons on videos whose creator turned them off, " +
-        "so you can still make one, and Add to Story in the share sheet and on stories when the " +
-        "creator turned off content reuse. TikTok may still refuse some videos or the upload. Starts " +
-        "off. Turn it on in Hushfeed settings > Share sheet.",
+    name = "Düet ve Birleştirme izni ver",
+    description = "İçerik üreticisinin kapattığı videolarda bile Düet ve Birleştirme düğmelerini gösterir, böylece yine oluşturabilirsin; ayrıca içerik üreticisi yeniden kullanımı kapattığında paylaşım menüsünde ve hikayelerde Hikayeye Ekle seçeneğini sunar. TikTok yine de bazı videoları veya yüklemeyi reddedebilir. Başlangıçta kapalıdır. Hushfeed ayarları > Paylaşım menüsü bölümünden açabilirsin.",
 ) {
-    category("Downloads")
+    category("İndirmeler")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

@@ -77,16 +77,11 @@ internal fun ClassDef.itemViewField(): Field? = fields.singleOrNull {
 
 @Suppress("unused")
 val showFollowStatusPatch = bytecodePatch(
-    name = "Show follow status",
-    description = "Shows on a profile whether that person follows you back, and marks " +
-        "accounts in your follow lists that don't. On by default. Turn it off in Hushfeed " +
-        "settings > App. Separate switches add the month an account was made and what changed " +
-        "on a profile since your last visit. Optional local " +
-        "counts and appearance controls apply to your own profile, and local edits to " +
-        "other people's profiles show only on this phone.",
+    name = "Takip durumunu göster",
+    description = "Bir profilde o kişinin seni geri takip edip etmediğini gösterir ve takip listelerinde seni takip etmeyen hesapları işaretler. Varsayılan olarak açıktır. Hushfeed ayarları > Uygulama bölümünden kapatabilirsin. Ayrı anahtarlarla hesabın açıldığı ayı ve son ziyaretinden bu yana profilde nelerin değiştiğini de gösterir; kendi profilin ve başkalarının profilleri için yalnızca bu telefonda görünen yerel düzenlemeler sunar.",
     default = true,
 ) {
-    category("Interaction")
+    category("Etkileşim")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

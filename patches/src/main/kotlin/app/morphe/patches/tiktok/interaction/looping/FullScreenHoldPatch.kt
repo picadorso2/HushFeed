@@ -36,13 +36,11 @@ internal object LandscapeAutoPlayGateFingerprint : Fingerprint(
 
 @Suppress("unused")
 val fullScreenHoldPatch = bytecodePatch(
-    name = "Stay on the video in full screen",
-    description = "When a video ends in TikTok's full screen view, it stays on that video " +
-        "instead of moving to the next one. Swiping still moves on. Starts off. Turn it on in " +
-        "Hushfeed settings > Playback.",
+    name = "Tam ekranda videoda kal",
+    description = "TikTok'un tam ekran görünümünde bir video bittiğinde sonrakine geçmek yerine o videoda kalır. Kaydırarak yine geçebilirsin. Başlangıçta kapalıdır. Hushfeed ayarları > Oynatma bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Playback")
+    category("Oynatma")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

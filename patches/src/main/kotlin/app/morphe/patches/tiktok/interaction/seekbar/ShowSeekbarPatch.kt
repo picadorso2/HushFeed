@@ -92,14 +92,11 @@ internal fun MutableMethod.hookSeekbarTypeRefresh() {
 
 @Suppress("unused")
 val showSeekbarPatch = bytecodePatch(
-    name = "Show the progress bar",
-    description = "Shows the progress bar on videos where TikTok hides it, so you can see how " +
-        "long a video is and skip around. On by default. Turn it off in Hushfeed settings > " +
-        "Playback, where you can also show the time beside the bar or give it a bigger handle. " +
-        "Seek bars for video stories and sound previews are there too.",
+    name = "İlerleme çubuğunu göster",
+    description = "TikTok'un gizlediği videolarda ilerleme çubuğunu gösterir, böylece videonun uzunluğunu görüp ileri geri sarabilirsin. Varsayılan olarak açıktır. Hushfeed ayarları > Oynatma bölümünden kapatabilir, çubuğun yanında süreyi gösterebilir veya tutamacı büyütebilirsin. Video hikayeleri ve ses önizlemeleri için sarma çubukları da buradadır.",
     default = true,
 ) {
-    category("Playback")
+    category("Oynatma")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())
@@ -201,12 +198,11 @@ val showSeekbarPatch = bytecodePatch(
 
 @Suppress("unused")
 val showSeekbarThumbnailPatch = bytecodePatch(
-    name = "Show the progress bar thumbnail",
-    description = "Shows a small preview picture while you drag the progress bar, so you can " +
-        "find the part you want. On by default. Turn it off in Hushfeed settings > Playback.",
+    name = "İlerleme çubuğu küçük resmini göster",
+    description = "İlerleme çubuğunu sürüklerken istediğin bölümü bulabilmen için küçük bir önizleme resmi gösterir. Varsayılan olarak açıktır. Hushfeed ayarları > Oynatma bölümünden kapatabilirsin.",
     default = true,
 ) {
-    category("Playback")
+    category("Oynatma")
     dependsOn(sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

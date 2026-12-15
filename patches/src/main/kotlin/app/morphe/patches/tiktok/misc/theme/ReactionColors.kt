@@ -20,8 +20,8 @@ internal const val TIKTOK_SAVE = "#FACE15"
 internal val LIKE_PRESETS: Map<String, String> = ACCENT_PRESETS
 
 /** The save color's presets: TikTok's yellow first, then the accent's colors and TikTok's red. */
-internal val SAVE_PRESETS: Map<String, String> = linkedMapOf("TikTok original" to TIKTOK_SAVE) +
-    ACCENT_PRESETS.filterKeys { it != "TikTok original" } + ("Red" to TIKTOK_ACCENT)
+internal val SAVE_PRESETS: Map<String, String> = linkedMapOf("TikTok orijinali" to TIKTOK_SAVE) +
+    ACCENT_PRESETS.filterKeys { it != "TikTok orijinali" } + ("Kırmızı" to TIKTOK_ACCENT)
 
 /**
  * The files that draw one reaction's filled icon on a build (#369). [rawIcons] and [drawables] are

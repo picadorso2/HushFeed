@@ -199,14 +199,11 @@ private fun MutableMethod.checkCameraPathRun(fieldIndex: Int) {
 
 @Suppress("unused")
 val downloadsPatch = bytecodePatch(
-    name = "Downloads",
-    description = "Saves videos and photos without TikTok's watermark, even when the creator " +
-        "turned downloads off. You can also choose the folders and file names. In TikTok Lite, " +
-        "Lite's own save works on those videos too, and its copies come without the watermark. " +
-        "On by default. Turn it off in Hushfeed settings > Downloads.",
+    name = "İndirmeler",
+    description = "Videoları ve fotoğrafları, içerik üreticisi indirmeyi kapatmış olsa bile TikTok filigranı olmadan kaydeder. Klasör ve dosya adlarını da seçebilirsin. TikTok Lite'ta Lite'ın kendi kaydetme düğmesi de bu videolarda çalışır ve filigransız kaydeder. Varsayılan olarak açıktır. Hushfeed ayarları > İndirilenler bölümünden kapatabilirsin.",
     default = true,
 ) {
-    category("Downloads")
+    category("İndirmeler")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktokAndLite())

@@ -22,7 +22,7 @@ public final class LicenseNotice {
 
     /** Where the full licence text lives, for the button beside the notice. */
     public static final String LICENSE_URL =
-            "https://github.com/SysAdminDoc/hushfeed/blob/main/LICENSE";
+            "https://github.com/picadorso2/HushFeed/blob/main/LICENSE";
 
     /** The NOTICE file, verbatim. */
     public static final String TEXT =

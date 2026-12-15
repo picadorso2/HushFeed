@@ -12,12 +12,11 @@ import app.morphe.util.returnEarly
 
 @Suppress("unused")
 val disableLoginRequirementPatch = bytecodePatch(
-    name = "Disable login requirement",
-    description = "Stops TikTok from forcing you to sign in before you can keep browsing. " +
-        "Works as soon as you patch it in, with no switch.",
+    name = "Giriş zorunluluğunu devre dışı bırak",
+    description = "TikTok'un gezinmeye devam etmeden önce seni giriş yapmaya zorlamasını durdurur. Yama uygulandığı anda anahtar olmadan çalışır.",
     default = true,
 ) {
-    category("Settings")
+    category("Ayarlar")
     // Only so Build details can list it: the patch itself runs no extension code.
     dependsOn(sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())

@@ -43,12 +43,11 @@ private object FeedFavoriteStateFingerprint : Fingerprint(
 
 @Suppress("unused")
 val hideFeedSaveButtonPatch = bytecodePatch(
-    name = "Hide feed save button",
-    description = "Removes the save button from the right side of the feed, for a cleaner " +
-        "screen. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+    name = "Akıştaki kaydet düğmesini gizle",
+    description = "Daha temiz bir ekran için akışın sağ tarafındaki kaydet (yer imi) düğmesini kaldırır. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Feed")
+    category("Akış")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

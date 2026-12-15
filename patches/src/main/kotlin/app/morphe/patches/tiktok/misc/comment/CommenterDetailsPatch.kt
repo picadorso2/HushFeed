@@ -90,12 +90,10 @@ internal object CommentTimeWriteFingerprint : Fingerprint(
 
 @Suppress("unused")
 val commenterDetailsPatch = bytecodePatch(
-    name = "Show commenter handle and region",
-    description = "Shows a commenter's @username in place of their display name and the country " +
-        "their account is set to after the comment's time. It can also give each commenter's name " +
-        "a color of its own. Each starts off. Turn them on in Hushfeed settings > Comments.",
+    name = "Yorum yapanın kullanıcı adını ve bölgesini göster",
+    description = "Yorumda görünen ad yerine yorum yapanın @kullanıcı adını ve yorum saatinin ardından hesabının bağlı olduğu ülkeyi gösterir. Ayrıca her yorumcunun adına ayrı bir renk verebilir. Hepsi kapalı başlar. Hushfeed ayarları > Yorumlar bölümünden açabilirsin.",
 ) {
-    category("Comments")
+    category("Yorumlar")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

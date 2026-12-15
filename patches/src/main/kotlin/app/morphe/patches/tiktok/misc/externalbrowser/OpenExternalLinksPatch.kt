@@ -24,13 +24,11 @@ private const val EXTENSION_CLASS_DESCRIPTOR =
 
 @Suppress("unused")
 val openExternalLinksPatch = bytecodePatch(
-    name = "Open external links directly",
-    description = "Opens website links from profiles and stories in your phone's own browser " +
-        "instead of TikTok's built-in one. On by default. Turn it off in Hushfeed settings > " +
-        "Privacy.",
+    name = "Dış bağlantıları doğrudan aç",
+    description = "Profillerden ve hikayelerden açılan web sitesi bağlantılarını TikTok'un yerleşik tarayıcısı yerine telefonunun kendi tarayıcısında açar. Varsayılan olarak açıktır. Hushfeed ayarları > Gizlilik bölümünden kapatabilirsin.",
     default = true,
 ) {
-    category("Interaction")
+    category("Etkileşim")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

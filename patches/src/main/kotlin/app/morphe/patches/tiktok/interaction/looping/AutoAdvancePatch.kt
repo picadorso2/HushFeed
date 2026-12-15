@@ -374,13 +374,10 @@ private fun MutableMethod.answerSearchFlag() {
 
 @Suppress("unused")
 val autoAdvancePatch = bytecodePatch(
-    name = "Automatic video advance",
-    description = "Moves on to the next video by itself when one ends, so you can watch " +
-        "hands-free. It can also turn on TikTok's auto scroll in search results, or only put TikTok's " +
-        "Auto scroll in the press-and-hold menu. Starts off. Turn " +
-        "it on in Hushfeed settings > Playback.",
+    name = "Otomatik video ilerletme",
+    description = "Bir video bittiğinde kendiliğinden sonraki videoya geçer, böylece eller serbest izleyebilirsin. Ayrıca arama sonuçlarında TikTok'un otomatik kaydırmasını açabilir veya yalnızca basılı tutma menüsüne Otomatik kaydırma seçeneğini ekleyebilir. Başlangıçta kapalıdır. Hushfeed ayarları > Oynatma bölümünden açabilirsin.",
 ) {
-    category("Playback")
+    category("Oynatma")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
     execute {

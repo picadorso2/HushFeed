@@ -24,7 +24,7 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
-private const val PATCH = "Stop search autoplay"
+private const val PATCH = "Aramada otomatik oynatmayı durdur"
 private const val EXTENSION = "Lapp/morphe/extension/tiktok/search/SearchAutoplay;"
 
 /**
@@ -125,12 +125,10 @@ internal fun MutableMethod.holdSearchPlayRequests(hold: SearchPlayHold) {
 
 @Suppress("unused")
 val stopSearchAutoplayPatch = bytecodePatch(
-    name = PATCH,
-    description = "Stops videos in search results from playing by themselves. Each one shows " +
-        "its cover until you open it, so searching stays quiet. Starts off. Turn it on in " +
-        "Hushfeed settings > App.",
+    name = "Aramada otomatik oynatmayı durdur",
+    description = "Arama sonuçlarındaki videoların kendiliğinden oynamasını durdurur. Sen açana kadar her biri kapak resmini gösterir, böylece arama sessiz kalır. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
 ) {
-    category("Search")
+    category("Arama")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

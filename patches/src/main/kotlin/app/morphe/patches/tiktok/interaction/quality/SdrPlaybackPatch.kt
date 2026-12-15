@@ -70,12 +70,11 @@ internal val adaptiveModelSetters = listOf(
 
 @Suppress("unused")
 val sdrPlaybackPatch = bytecodePatch(
-    name = "Play SDR instead of HDR",
-    description = "Plays the normal version of HDR videos, so your screen doesn't suddenly " +
-        "jump to full brightness. Starts off. Turn it on in Hushfeed settings > Playback.",
+    name = "HDR yerine SDR oynat",
+    description = "HDR videoların normal sürümünü oynatır, böylece ekran parlaklığın aniden en yüksek seviyeye fırlamaz. Başlangıçta kapalıdır. Hushfeed ayarları > Oynatma bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Playback")
+    category("Oynatma")
     compatibleWith(*AppCompatibilities.tiktok())
     // Player layers hands each layer the player hangs to SdrPlayback.holdLayer (#575).
     dependsOn(settingsPatch, sharedExtensionPatch, playerLayerPatch)

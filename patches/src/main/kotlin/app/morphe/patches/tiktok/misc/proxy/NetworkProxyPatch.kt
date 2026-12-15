@@ -120,14 +120,10 @@ internal fun proxyInstallIndex(method: Method): Int {
 
 @Suppress("unused")
 val networkProxyPatch = bytecodePatch(
-    name = "Network proxy",
-    description = "Sends TikTok's feed, search and comments through a proxy server you set " +
-        "up. Videos and LIVEs still load directly, and so do Hushfeed's own saves and short-link " +
-        "lookups. HTTP and SOCKS5 both work, with or without a password. Other apps aren't " +
-        "affected. Starts off. Turn it on in Hushfeed settings > " +
-        "Region, then restart TikTok.",
+    name = "Ağ vekil sunucusu (Proxy)",
+    description = "TikTok'un akış, arama ve yorum isteklerini kurduğun bir proxy sunucusu üzerinden geçirir. Videolar, CANLI yayınlar, Hushfeed indirmeleri ve kısa bağlantı çözümleri doğrudan bağlanmaya devam eder. HTTP ve SOCKS5, şifreli veya şifresiz desteklenir. Diğer uygulamalar etkilenmez. Başlangıçta kapalıdır. Hushfeed ayarları > Bölge bölümünden açıp TikTok'u yeniden başlat.",
 ) {
-    category("Settings")
+    category("Ayarlar")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

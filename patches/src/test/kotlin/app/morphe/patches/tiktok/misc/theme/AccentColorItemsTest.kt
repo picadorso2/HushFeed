@@ -78,8 +78,8 @@ class AccentColorItemsTest {
 
     @Test
     fun `the presets are TikTok original and five colors, each a solid code`() {
-        assertEquals(listOf("TikTok original", "Blue", "Green", "Purple", "Orange", "Teal"), ACCENT_PRESETS.keys.toList())
-        assertEquals(TIKTOK_ACCENT, ACCENT_PRESETS.getValue("TikTok original"))
+        assertEquals(listOf("TikTok orijinali", "Mavi", "Yeşil", "Mor", "Turuncu", "Deniz mavisi"), ACCENT_PRESETS.keys.toList())
+        assertEquals(TIKTOK_ACCENT, ACCENT_PRESETS.getValue("TikTok orijinali"))
         ACCENT_PRESETS.values.forEach { assertEquals(it, solidAccent(it)) }
     }
 

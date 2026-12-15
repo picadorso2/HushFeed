@@ -50,18 +50,26 @@ fun configurableResourcePatch(
 
 internal val defaultSettingsCatalog: JsonObject by lazy {
     val stream = object {}.javaClass.getResourceAsStream("/settings-defaults.json")
-        ?: throw PatchException("Missing settings defaults catalog")
+        ?: throw PatchException("Varsayılan ayar kataloğu eksik")
+    stream.bufferedReader(StandardCharsets.UTF_8).use { JsonParser.parseReader(it).asJsonObject }
+}
+
+internal val defaultSettingsTitlesTr: JsonObject by lazy {
+    val stream = object {}.javaClass.getResourceAsStream("/settings-defaults-tr.json")
+        ?: return@lazy JsonObject()
     stream.bufferedReader(StandardCharsets.UTF_8).use { JsonParser.parseReader(it).asJsonObject }
 }
 
 private fun PatchDefinition.addDefaultSettings(patchName: String) {
     val keys = defaultSettingsCatalog.getAsJsonObject("patches").getAsJsonArray(patchName) ?: return
     val settings = defaultSettingsCatalog.getAsJsonObject("settings")
+    val titlesTr = defaultSettingsTitlesTr
     val configured = keys.map { entry ->
         val key = entry.asString
         val setting = settings.getAsJsonObject(key)
         val stock = setting.getAsJsonPrimitive("default")
-        val title = "Default: " + key.replace('_', ' ')
+        val trTitle = titlesTr.get(key)?.asString
+        val title = "Varsayılan: " + (trTitle ?: key.replace('_', ' '))
         val option: Option<*> = when (setting["type"].asString) {
             "boolean" -> booleanOption(key, stock.asBoolean, title = title)
             "integer" -> intOption(key, stock.asInt, title = title,
@@ -72,7 +80,7 @@ private fun PatchDefinition.addDefaultSettings(patchName: String) {
             "enum", "string" -> stringOption(key, stock.asString, title = title,
                 values = setting.getAsJsonArray("values")?.associate { it.asString to it.asString },
                 validator = { it == null || validDefault(setting, it) })
-            else -> throw PatchException("Unsupported setting type: $key")
+            else -> throw PatchException("Desteklenmeyen ayar türü: $key")
         }
         Triple(key, stock, option)
     }
@@ -81,7 +89,7 @@ private fun PatchDefinition.addDefaultSettings(patchName: String) {
     dependsOn(patch {
         execute {
             if (DEFAULT_SETTINGS_ASSET in listApkEntries(DEFAULT_SETTINGS_ASSET)) {
-                throw PatchException("Settings defaults already exist in the input APK; use an unpatched APK")
+                throw PatchException("Girdi APK'sında varsayılan ayarlar zaten mevcut; yamalanmamış bir APK kullanın")
             }
             val overrides = JsonObject()
             configured.forEach { (key, stock, option) ->
@@ -90,7 +98,7 @@ private fun PatchDefinition.addDefaultSettings(patchName: String) {
                     is Boolean -> JsonPrimitive(value)
                     is Number -> JsonPrimitive(value)
                     is String -> JsonPrimitive(value)
-                    else -> throw PatchException("Unsupported setting value: $key")
+                    else -> throw PatchException("Desteklenmeyen ayar değeri: $key")
                 }
                 if (encoded != stock) overrides.add(key, encoded)
             }
@@ -127,16 +135,16 @@ internal fun mergeDefaultSettings(output: File, overrides: JsonObject, patchName
     val merged = if (output.isFile) JsonParser.parseString(output.readText(Charsets.UTF_8)).asJsonObject else JsonObject()
     overrides.entrySet().forEach { (key, value) ->
         if (merged.has(key) && merged[key] != value) {
-            throw PatchException("$patchName: conflicting defaults for $key; use the same value in every patch that shares it")
+            throw PatchException("$patchName: $key için çakışan varsayılanlar; bunu paylaşan her yamada aynı değeri kullanın")
         }
         merged.add(key, value)
     }
     val sorted = JsonObject().apply { merged.keySet().sorted().forEach { add(it, merged[it]) } }
     val encoded = sorted.toString() + "\n"
     if (encoded.toByteArray(StandardCharsets.UTF_8).size > 8 * 1024 * 1024) {
-        throw PatchException("$patchName: settings defaults exceed the 8 MB asset limit")
+        throw PatchException("$patchName: varsayılan ayarlar 8 MB dosya sınırını aşıyor")
     }
-    val parent = output.absoluteFile.parentFile ?: throw PatchException("Settings defaults asset has no parent")
-    check(parent.isDirectory || parent.mkdirs()) { "Cannot create settings defaults asset" }
+    val parent = output.absoluteFile.parentFile ?: throw PatchException("Varsayılan ayarlar dosyasının üst klasörü yok")
+    check(parent.isDirectory || parent.mkdirs()) { "Varsayılan ayarlar klasörü oluşturulamıyor" }
     output.writeText(encoded, Charsets.UTF_8)
 }

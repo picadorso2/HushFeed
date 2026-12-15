@@ -50,12 +50,10 @@ internal fun screenTransitionsInstallIndex(method: Method): Int {
  */
 @Suppress("unused")
 val turnOffScreenTransitionsPatch = bytecodePatch(
-    name = "Turn off screen transitions",
-    description = "Opens and closes TikTok's screens without the sliding animation, so moving " +
-        "around feels quicker. Swipes still follow your finger. Starts off. Turn it on in " +
-        "Hushfeed settings > App.",
+    name = "Ekran geçiş animasyonlarını kapat",
+    description = "TikTok ekranlarını kayma animasyonu olmadan açıp kapatır, böylece gezinmek daha hızlı hissettirir. Kaydırmalar yine parmağını takip eder. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
 ) {
-    category("Interface")
+    category("Arayüz")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

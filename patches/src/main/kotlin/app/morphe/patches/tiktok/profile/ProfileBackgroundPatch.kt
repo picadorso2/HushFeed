@@ -127,14 +127,11 @@ private class ProfileBackgroundGateFingerprint(key: String) : Fingerprint(
 @Suppress("unused")
 val profileBackgroundPatch = bytecodePatch(
     // A literal, not PATCH: the README and default-selection tests find patches by reading it.
-    name = "Profile background",
-    description = "Opens TikTok's own profile background editor in Edit profile on accounts TikTok " +
-        "hasn't offered it to yet, and shows the backgrounds other profiles have set. TikTok's " +
-        "servers may still refuse to save one for such an account. Starts off. Turn it on in " +
-        "Hushfeed settings > App.",
+    name = "Profil arka planı",
+    description = "TikTok'un henüz sunmadığı hesaplar için Profili düzenle içinde profil arka planı düzenleyicisini açar ve diğer profillerin ayarladığı arka planları gösterir. TikTok sunucuları yine de kaydetmeyi reddedebilir. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Interaction")
+    category("Etkileşim")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

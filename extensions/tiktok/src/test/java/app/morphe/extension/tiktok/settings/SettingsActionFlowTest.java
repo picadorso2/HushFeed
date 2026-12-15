@@ -383,7 +383,7 @@ public class SettingsActionFlowTest {
         Intent opened = Shadows.shadowOf(RuntimeEnvironment.getApplication()).getNextStartedActivity();
         assertNotNull("clicking the about row launched nothing", opened);
         assertEquals(Intent.ACTION_VIEW, opened.getAction());
-        assertEquals("https://github.com/SysAdminDoc/hushfeed", opened.getDataString());
+        assertEquals("https://github.com/picadorso2/HushFeed", opened.getDataString());
         assertTrue((opened.getFlags() & Intent.FLAG_ACTIVITY_NEW_TASK) != 0);
     }
 

@@ -31,12 +31,10 @@ private object DislikeRequestFactoryFingerprint : Fingerprint(
 
 @Suppress("unused")
 val notInterestedPatch = bytecodePatch(
-    name = "Not interested button",
-    description = "Adds a button on videos that tells TikTok you're not interested in one " +
-        "tap, so it can show you fewer like it. Starts off. Turn it on in Hushfeed settings > " +
-        "Feed screen.",
+    name = "İlgilenmiyorum düğmesi",
+    description = "Videoların üzerine tek dokunuşla TikTok'a ilgilenmediğini bildiren bir düğme ekler, böylece benzerlerini daha az gösterir. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden açabilirsin.",
 ) {
-    category("Feed")
+    category("Akış")
     dependsOn(settingsPatch, sharedExtensionPatch, blockAuthorPatch)
     compatibleWith(*AppCompatibilities.tiktok())
     execute {

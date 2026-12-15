@@ -40,13 +40,11 @@ private const val CERTIFICATES = "certificates"
  */
 @Suppress("unused")
 val trustUserCertificatesPatch = patch(
-    name = "Trust user certificates",
-    description = "Lets TikTok trust security certificates you install yourself, so a tool " +
-        "like mitmproxy can show what the app sends. The risk: anyone who gets a certificate onto " +
-        "your phone can read TikTok's traffic too. Use it only on a test phone.",
+    name = "Kullanıcı sertifikalarına güven",
+    description = "TikTok'un senin yüklediğin güvenlik sertifikalarına güvenmesini sağlar, böylece mitmproxy gibi araçlarla uygulamanın ne gönderdiğini inceleyebilirsin. Risk: telefonuna sertifika yükleyebilen herkes TikTok trafiğini okuyabilir. Yalnızca test telefonunda kullan.",
     default = false,
 ) {
-    category("Privacy")
+    category("Gizlilik")
     compatibleWith(*AppCompatibilities.tiktokAndLite())
     dependsOn(buildDetailsPatch)
 

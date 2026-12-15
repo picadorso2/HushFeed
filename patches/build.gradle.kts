@@ -313,11 +313,11 @@ group = "app.morphe"
 patches {
     about {
         name = "Hushfeed"
-        description = "Hushfeed patches for TikTok 48.2.3 and a first few for TikTok Lite 47.8.2, built for Morphe. Fewer accidental taps, less noise, more control over the feed, inbox, comments and downloads."
-        source = "https://github.com/SysAdminDoc/hushfeed"
-        author = "SysAdminDoc"
-        contact = "https://github.com/SysAdminDoc/hushfeed/issues"
-        website = "https://github.com/SysAdminDoc/hushfeed"
+        description = "Morphe için hazırlanmış, TikTok 48.2.3 ve kısmen TikTok Lite 47.8.2 uyumlu Türkçe Hushfeed yamaları. Daha az yanlış dokunma, daha az gürültü; akış, gelen kutusu, yorumlar ve indirmeler üzerinde tam kontrol."
+        source = "https://github.com/picadorso2/HushFeed"
+        author = "SysAdminDoc (Türkçe: picadorso2)"
+        contact = "https://github.com/picadorso2/HushFeed/issues"
+        website = "https://github.com/picadorso2/HushFeed"
         license = "GNU General Public License v3.0, with additional GPL section 7 requirements"
     }
 }

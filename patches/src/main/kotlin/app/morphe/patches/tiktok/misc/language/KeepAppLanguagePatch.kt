@@ -128,13 +128,10 @@ internal fun Method.calls(definingClass: String, name: String, returnType: Strin
 @Suppress("unused")
 val keepAppLanguagePatch = bytecodePatch(
     // A literal, not PATCH: DefaultSelectionPolicyTest reads the declarations as text.
-    name = "Keep the app language",
-    description = "Lets you keep the language you picked in TikTok's own settings. When TikTok " +
-        "starts and decides the phone's language changed, it drops that pick and follows the " +
-        "phone, which can leave it in the wrong language after a reboot. Starts off. Turn it on " +
-        "in Hushfeed settings > App.",
+    name = "Uygulama dilini koru",
+    description = "TikTok'un kendi ayarlarından seçtiğin dili korumanı sağlar. TikTok başladığında telefonun dilinin değiştiğine karar verirse seçtiğin dili sıfırlayıp telefonu izler ve yeniden başlatma sonrası yanlış dilde açılabilir. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
 ) {
-    category("Settings")
+    category("Ayarlar")
     dependsOn(sharedExtensionPatch, settingsPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

@@ -21,12 +21,11 @@ private const val STOPPED_VIDEO_SCREEN =
 
 @Suppress("unused")
 val stopVideoLoopingPatch = bytecodePatch(
-    name = "Stop video looping",
-    description = "Stops a video at its end instead of playing it again. Starts off. Turn it " +
-        "on in Hushfeed settings > Playback.",
+    name = "Video döngüsünü durdur",
+    description = "Bir videoyu tekrar oynatmak yerine sonunda durdurur. Başlangıçta kapalıdır. Hushfeed ayarları > Oynatma bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Playback")
+    category("Oynatma")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

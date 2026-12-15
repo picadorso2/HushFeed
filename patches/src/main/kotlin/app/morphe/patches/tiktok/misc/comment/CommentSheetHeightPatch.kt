@@ -345,12 +345,10 @@ internal fun sheetModeCall(height: Method): MethodReference =
 
 @Suppress("unused")
 val commentSheetHeightPatch = bytecodePatch(
-    name = "Open the comments at full height",
-    description = "Opens the comment sheet at the full height of the screen instead of part " +
-        "way up, or at a height you pick from 40 to 90 percent of it. Starts off. Turn it on in " +
-        "Hushfeed settings > Comments.",
+    name = "Yorumları tam yükseklikte aç",
+    description = "Yorum penceresini yarı yükseklikte değil ekranın tamamını kaplayacak şekilde veya ekranın %40 ile %90'ı arasında seçtiğin bir yükseklikte açar. Başlangıçta kapalıdır. Hushfeed ayarları > Yorumlar bölümünden açabilirsin.",
 ) {
-    category("Comments")
+    category("Yorumlar")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

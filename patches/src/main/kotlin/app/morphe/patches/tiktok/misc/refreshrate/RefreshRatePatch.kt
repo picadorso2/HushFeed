@@ -96,13 +96,10 @@ internal fun routeRefreshRateWrites(): List<String> {
 
 @Suppress("unused")
 val refreshRatePatch = bytecodePatch(
-    name = "Keep the screen's refresh rate",
-    description = "Stops TikTok slowing your screen down to the video's frame rate, so " +
-        "scrolling stays smooth on 90 or 120 Hz phones. TikTok doesn't ask on every phone, " +
-        "and where it doesn't, this changes nothing. Starts off. Turn it on in Hushfeed " +
-        "settings > App.",
+    name = "Ekran yenileme hızını koru",
+    description = "TikTok'un ekran hızını videonun kare hızına düşürmesini durdurur, böylece 90 veya 120 Hz telefonlarda kaydırma akıcı kalır. TikTok her telefonda bunu istemez; istemediği telefonlarda bir şey değişmez. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
 ) {
-    category("Playback")
+    category("Oynatma")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

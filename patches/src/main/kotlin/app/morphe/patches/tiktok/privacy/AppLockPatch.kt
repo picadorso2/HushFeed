@@ -46,12 +46,10 @@ internal fun appLockInstallIndex(method: Method): Int {
 
 @Suppress("unused")
 val appLockPatch = bytecodePatch(
-    name = "App lock",
-    description = "Asks for your fingerprint, face or PIN before TikTok opens, and again when " +
-        "you come back after a time you pick, so nobody else can open it on your phone. Starts " +
-        "off. Turn it on in Hushfeed settings > Privacy.",
+    name = "Uygulama kilidi",
+    description = "TikTok açılmadan önce ve seçtiğin bir sürenin ardından geri döndüğünde parmak izini, yüzünü veya PIN kodunu ister; böylece telefonunda başka kimse uygulamayı açamaz. Başlangıçta kapalıdır. Hushfeed ayarları > Gizlilik bölümünden açabilirsin.",
 ) {
-    category("Privacy")
+    category("Gizlilik")
     // The bridge lets the lock stop the video on screen, which plays on under the prompt.
     dependsOn(settingsPatch, sharedExtensionPatch, sessionPlaybackBridgePatch)
     compatibleWith(*AppCompatibilities.tiktok())

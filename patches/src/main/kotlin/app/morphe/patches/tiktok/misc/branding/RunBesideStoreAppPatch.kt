@@ -192,13 +192,11 @@ private fun MutableMethod.swapAfterLoad(index: Int, method: String) {
 
 @Suppress("unused")
 val runBesideStoreAppPatch = bytecodePatch(
-    name = "Run beside the store app",
-    description = "Lets a renamed copy of TikTok, made with Morphe's Clone app patch, sign in " +
-        "while the regular TikTok stays installed. It does nothing unless Clone app renamed the " +
-        "package. If Google sign-in fails in the copy, use email or phone.",
+    name = "Mağaza uygulamasının yanında çalıştır",
+    description = "Morphe'nin Uygulama klonlama (Clone app) yamasıyla yeniden adlandırılan bir TikTok kopyasının, normal TikTok yüklü kalırken giriş yapabilmesini sağlar. Clone app paket adını değiştirmediyse bir etkisi olmaz. Kopyada Google girişi başarısız olursa e-posta veya telefon kullan.",
     default = true,
 ) {
-    category("Settings")
+    category("Ayarlar")
     dependsOn(sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

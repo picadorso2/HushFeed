@@ -147,12 +147,10 @@ internal fun extUpdateArguments(method: Method): Triple<String, String, String> 
 
 @Suppress("unused")
 val keepUnsentMessagesPatch = bytecodePatch(
-    name = "Keep unsent messages",
-    description = "Keeps a message in your chat when the other person unsends it, instead of " +
-        "removing it, and can mark it as unsent. A button removes the kept messages. Messages you " +
-        "unsend yourself are still removed. Starts off. Turn it on in Hushfeed settings > Inbox.",
+    name = "Geri alınan mesajları koru",
+    description = "Karşı taraf bir mesajı geri aldığında sohbette silmek yerine korur ve geri alındığını işaretleyebilir. Bir düğme ile saklanan mesajları silebilirsin. Senin geri aldığın mesajlar yine silinir. Başlangıçta kapalıdır. Hushfeed ayarları > Gelen Kutusu bölümünden açabilirsin.",
 ) {
-    category("Inbox")
+    category("Gelen Kutusu")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

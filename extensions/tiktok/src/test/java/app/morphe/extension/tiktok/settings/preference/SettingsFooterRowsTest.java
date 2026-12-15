@@ -34,7 +34,7 @@ import org.robolectric.annotation.Config;
 @Config(sdk = 28)
 @SuppressWarnings("deprecation")
 public class SettingsFooterRowsTest {
-    private static final String ISSUE_FORM = "https://github.com/SysAdminDoc/HushFeed/issues/new?template=bug_report.yml&";
+    private static final String ISSUE_FORM = "https://github.com/picadorso2/HushFeed/issues/new?template=bug_report.yml&";
 
     @Rule public final SettingsContextRule settingsContext = new SettingsContextRule();
 

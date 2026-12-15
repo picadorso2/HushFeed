@@ -80,13 +80,10 @@ internal fun isPasskeyDeviceSupportCheck(method: Method): Boolean =
 
 @Suppress("unused")
 val skipPasskeySignInPatch = bytecodePatch(
-    name = "Skip passkey sign-in",
-    description = "Lets you sign in another way, like your password or a code by email or text, " +
-        "when TikTok wants a passkey. Password managers won't hand a passkey to a patched app, " +
-        "so that step can't finish here. With the switch on, TikTok treats your phone as one " +
-        "without passkeys. Starts on. Turn it off in Hushfeed settings > App.",
+    name = "Geçiş anahtarı (passkey) ile girişi atla",
+    description = "TikTok geçiş anahtarı istediğinde şifre veya e-posta/SMS kodu gibi başka bir yöntemle giriş yapmanı sağlar. Şifre yöneticileri yamalı bir uygulamaya geçiş anahtarı vermediği için bu adım burada tamamlanamaz. Anahtar açıkken TikTok telefonunu geçiş anahtarsız sayar. Başlangıçta açıktır. Hushfeed ayarları > Uygulama bölümünden kapatabilirsin.",
 ) {
-    category("Settings")
+    category("Ayarlar")
     dependsOn(sharedExtensionPatch, settingsPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

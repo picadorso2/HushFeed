@@ -57,13 +57,11 @@ internal fun isCustomOfflineOptionConstructor(instruction: Instruction, optionEn
 
 @Suppress("unused")
 val customOfflineVideosLimitPatch = bytecodePatch(
-    name = "Custom offline videos limit",
-    description = "Lets you pick how many videos TikTok saves for watching offline, from 1 to " +
-        "10,000, and keep them until you delete them. Handy when you're often without internet. " +
-        "Starts off. Turn it on in Hushfeed settings > Downloads.",
+    name = "Özel çevrimdışı video sınırı",
+    description = "TikTok'un çevrimdışı izlemek için 1 ile 10.000 arasında kaç video kaydedeceğini seçmeni ve sen silene kadar saklamasını sağlar. İnternetin sık sık olmadığı durumlar için kullanışlıdır. Başlangıçta kapalıdır. Hushfeed ayarları > İndirilenler bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Feed")
+    category("Akış")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

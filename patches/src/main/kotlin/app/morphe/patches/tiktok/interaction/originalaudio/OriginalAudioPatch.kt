@@ -306,12 +306,10 @@ internal fun MutableMethod.passTranslatedVideoThroughExtension() = beforeEachRet
 @Suppress("unused")
 val originalAudioPatch = bytecodePatch(
     // The README table check reads this literal; PATCH carries the same text for the messages.
-    name = "Play original audio",
-    description = "Plays videos and mini dramas with their original audio instead of TikTok's " +
-        "AI dub in your app language. Captions and translations stay as they are. Starts off. " +
-        "Turn it on in Hushfeed settings > Playback.",
+    name = "Orijinal sesi oynat",
+    description = "Videoları ve mini dizileri, TikTok'un uygulama dilindeki yapay zeka dublajı yerine kendi orijinal sesiyle oynatır. Altyazılar ve çeviriler olduğu gibi kalır. Başlangıçta kapalıdır. Hushfeed ayarları > Oynatma bölümünden açabilirsin.",
 ) {
-    category("Playback")
+    category("Oynatma")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

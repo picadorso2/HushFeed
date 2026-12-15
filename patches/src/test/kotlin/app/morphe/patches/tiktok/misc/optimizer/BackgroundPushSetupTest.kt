@@ -48,7 +48,7 @@ class BackgroundPushSetupTest {
 
     @Test
     fun `the push choice stays off under All and the patch joins the default selection`() {
-        assertEquals("Limit background traffic", networkTrafficGovernorPatch.name)
+        assertEquals("Arka plan trafiğini sınırla", networkTrafficGovernorPatch.name)
         assertTrue("its switch starts off, so simple mode can pick it", networkTrafficGovernorPatch.default)
         val option = networkTrafficGovernorPatch.options["skipPushSetup"]
         assertEquals(false, option.default)

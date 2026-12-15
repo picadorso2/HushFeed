@@ -48,13 +48,11 @@ private val FORMATTER_CALLS = setOf(
 
 @Suppress("unused")
 val alwaysShowPublishDatePatch = bytecodePatch(
-    name = "Always show publish date",
-    description = "Shows the date a video was posted next to the creator's name, so you can " +
-        "tell how old it is. It can also show the exact time, dates and lengths on profile grids, hide the view counts there, sort the videos a grid has loaded, start your Liked grid at a year or month you pick, or add a drag handle and jump buttons to long grids. Its date options can cover the dates on comments, chats and search results too. On by " +
-        "default. Turn it off in Hushfeed settings > Feed screen.",
+    name = "Yayın tarihini her zaman göster",
+    description = "Bir videonun ne kadar eski olduğunu görebilmen için üreticinin adının yanında paylaşım tarihini gösterir. Ayrıca tam saati, profil ızgaralarında tarih ve süreleri gösterebilir, oradaki izlenme sayılarını gizleyebilir, yüklenen videoları sıralayabilir, Beğenilenler ızgarasını seçtiğin yıl/aydan başlatabilir veya uzun ızgaralara sürükleme tutamacı ve atlama düğmeleri ekleyebilir. Tarih seçenekleri yorumlar, sohbetler ve arama sonuçlarındaki tarihleri de kapsayabilir. Varsayılan olarak açıktır. Hushfeed ayarları > Akış ekranı bölümünden kapatabilirsin.",
     default = true,
 ) {
-    category("Feed")
+    category("Akış")
     // The grid cell's count comes with the grid patch, which Show engagement rate shares. Lite's
     // author row is hooked once for this and Show author region.
     dependsOn(settingsPatch, sharedExtensionPatch, profileGridCountPatch, liteAuthorRowPatch)

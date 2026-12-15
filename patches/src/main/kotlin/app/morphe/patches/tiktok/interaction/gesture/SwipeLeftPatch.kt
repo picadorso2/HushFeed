@@ -106,12 +106,10 @@ internal fun Method.childScrollChecks(): List<Int> {
 
 @Suppress("unused")
 val swipeLeftPatch = bytecodePatch(
-    name = "Swipe-left controls",
-    description = "Lets a left swipe on a video open its comments, open the popup that saves it " +
-        "to one of your collections, or do nothing, instead of opening the creator's profile. " +
-        "Starts off. Pick an action in Hushfeed settings > Feed screen.",
+    name = "Sola kaydırma kontrolleri",
+    description = "Bir videoyu sola kaydırdığında üreticinin profilini açmak yerine yorumları açmasını, koleksiyona kaydetme penceresini açmasını veya hiçbir şey yapmamasını sağlar. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden bir eylem seçebilirsin.",
 ) {
-    category("Interaction")
+    category("Etkileşim")
     compatibleWith(*AppCompatibilities.tiktok())
     // Double-tap controls registers the comment buttons that "Open comments" presses.
     dependsOn(settingsPatch, sharedExtensionPatch, blockAuthorPatch, doubleTapPatch)

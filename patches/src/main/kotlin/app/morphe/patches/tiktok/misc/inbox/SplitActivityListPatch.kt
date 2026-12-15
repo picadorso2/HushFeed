@@ -90,13 +90,10 @@ internal fun ClassDef.isTypeListPager() = superclass == FRAME_LAYOUT &&
 
 @Suppress("unused")
 val splitActivityListPatch = bytecodePatch(
-    name = "Split activity list",
-    description = "Shows the Inbox's Activity page as two lists, your newest comments on top and " +
-        "likes below, each scrolling on its own, with a bar between them that swaps them or " +
-        "hides the lower one. " +
-        "Starts off. Turn it on in Hushfeed settings > Inbox.",
+    name = "Etkinlik listesini böl",
+    description = "Gelen Kutusu'ndaki Etkinlik sayfasını, üstte en yeni yorumların ve altta beğenilerin olduğu iki ayrı kaydırılabilir liste halinde gösterir; aradaki çubuk ikisinin yerini değiştirebilir veya alttakini gizleyebilir. Başlangıçta kapalıdır. Hushfeed ayarları > Gelen Kutusu bölümünden açabilirsin.",
 ) {
-    category("Inbox")
+    category("Gelen Kutusu")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

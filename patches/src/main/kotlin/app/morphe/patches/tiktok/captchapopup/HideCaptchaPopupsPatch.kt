@@ -110,13 +110,11 @@ private fun dismissCall(type: String, name: String): String {
 
 @Suppress("unused")
 val hideCaptchaPopupsPatch = bytecodePatch(
-    name = "Hide CAPTCHA popups",
-    description = "Skips the puzzle TikTok shows while you're just browsing. A puzzle right after " +
-        "you like, follow, comment or repost still shows, and so do sign-in, SMS and two-step " +
-        "checks. Starts off. Turn it on in Hushfeed settings > Feed screen, then restart TikTok.",
+    name = "CAPTCHA pencerelerini gizle",
+    description = "Sadece gezinirken TikTok'un gösterdiği doğrulama bulmacasını atlar. Beğeni, takip, yorum veya yeniden paylaşımın hemen ardından çıkan bulmacalar ile giriş, SMS ve iki adımlı doğrulamalar yine gösterilir. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden açıp TikTok'u yeniden başlat.",
     default = true,
 ) {
-    category("Feed")
+    category("Akış")
     dependsOn(settingsPatch, sharedExtensionPatch, captchaRequestRecorderPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

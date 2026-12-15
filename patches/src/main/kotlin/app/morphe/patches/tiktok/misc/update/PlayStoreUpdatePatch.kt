@@ -56,13 +56,11 @@ internal val PACKAGE_INFO_READS = setOf(
 
 @Suppress("unused")
 val hidePlayStoreUpdatePatch = patch(
-    name = "Hide Play Store update offer",
-    description = "Stops the Play Store offering to swap the patched TikTok for the store " +
-        "version. The catch: a build with a lower version number won't install over it, and " +
-        "uninstalling to go back can erase TikTok's data on your phone.",
+    name = "Play Store güncelleme teklifini gizle",
+    description = "Play Store'un yamalı TikTok'u mağaza sürümüyle değiştirmeyi önermesini durdurur. Dikkat: daha düşük sürüm kodlu bir derleme bunun üzerine kurulmaz ve geri dönmek için uygulamayı kaldırmak telefonundaki TikTok verilerini silebilir.",
     default = false,
 ) {
-    category("Performance")
+    category("Performans")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(buildChoicePatch(BuildChoice.VERSION_CODE), sharedExtensionPatch)
 

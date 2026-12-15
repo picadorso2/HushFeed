@@ -196,12 +196,10 @@ internal object LikeViewFingerprint : Fingerprint(
  */
 @Suppress("unused")
 val longPressPatch = bytecodePatch(
-    name = "Long-press controls",
-    description = "Lets a long press on a video like it, open the comments, copy the link, save " +
-        "the sound or the frame on screen, name the song with Shazam, or set a sleep timer, and can " +
-        "give a creator's videos For You's full long-press menu. Starts off. Pick an action in Hushfeed settings > Feed screen.",
+    name = "Uzun basma kontrolleri",
+    description = "Bir videoya uzun basıldığında videoyu beğenmeyi, yorumları açmayı, bağlantıyı kopyalamayı, sesi veya ekrandaki kareyi kaydetmeyi, Shazam ile şarkıyı bulmayı ya da uyku zamanlayıcısı kurmayı sağlar; ayrıca üretici videolarına Sizin İçin'in tam uzun basma menüsünü verebilir. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden bir eylem seçebilirsin.",
 ) {
-    category("Interaction")
+    category("Etkileşim")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(settingsPatch, blockAuthorPatch, doubleTapPatch)
 

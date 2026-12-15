@@ -105,11 +105,10 @@ private fun MutableMethod.swapExactly(expected: Int) {
 
 @Suppress("unused")
 val effectDevicePatch = bytecodePatch(
-    name = "Report a newer phone to effects",
-    description = "Tells TikTok's effects server you have a newer phone, so effects it turns down " +
-        "on older phones get another chance. Starts off. Turn it on in Hushfeed settings > App.",
+    name = "Efektlere daha yeni bir telefon bildir",
+    description = "TikTok'un efekt sunucusuna daha yeni bir telefonun olduğunu söyler, böylece eski telefonlarda devre dışı bırakılan efektler tekrar denenir. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
 ) {
-    category("Interface")
+    category("Arayüz")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

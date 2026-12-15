@@ -105,13 +105,11 @@ internal fun ShareLinkSite.hook() {
 
 @Suppress("unused")
 val sanitizeShareUrlsPatch = bytecodePatch(
-    name = "Sanitize sharing links",
-    description = "Removes the tracking codes from TikTok links you share, so the link " +
-        "carries less about you. It can also swap tiktok.com for another site. On by default. " +
-        "Turn it off in Hushfeed settings > Privacy.",
+    name = "Paylaşım bağlantılarını temizle",
+    description = "Paylaştığın TikTok bağlantılarından izleme kodlarını kaldırır, böylece bağlantı senin hakkında daha az bilgi taşır. Ayrıca tiktok.com alan adını başka bir siteyle değiştirebilir. Varsayılan olarak açıktır. Hushfeed ayarları > Gizlilik bölümünden kapatabilirsin.",
     default = true,
 ) {
-    category("Interaction")
+    category("Etkileşim")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktokAndLite())

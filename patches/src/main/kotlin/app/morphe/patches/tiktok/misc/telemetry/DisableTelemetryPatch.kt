@@ -74,12 +74,10 @@ private fun Method.returnEarlyIfTelemetryDisabled(disabledInstructions: (registe
 
 @Suppress("unused")
 val disableTelemetryPatch = bytecodePatch(
-    name = "Disable telemetry",
-    description = "Stops TikTok sending usage statistics and crash reports to TikTok and the " +
-        "tracking services it uses, so less of what you do in the app leaves your phone. Starts " +
-        "off. Turn it on in Hushfeed settings > Privacy. TikTok can see this one.",
+    name = "Telemetriyi devre dışı bırak",
+    description = "TikTok'un kullanım istatistiklerini ve çökme raporlarını TikTok'a ve kullandığı izleme servislerine göndermesini durdurur, böylece uygulamada yaptıklarının daha azı telefonundan çıkar. Başlangıçta kapalıdır. Hushfeed ayarları > Gizlilik bölümünden açabilirsin. TikTok bunu görebilir.",
 ) {
-    category("Privacy")
+    category("Gizlilik")
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,

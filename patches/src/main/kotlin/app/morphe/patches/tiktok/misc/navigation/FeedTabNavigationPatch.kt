@@ -287,15 +287,11 @@ internal fun MutableMethod.offerBottomTabIcons() {
 
 @Suppress("unused")
 val feedTabNavigationPatch = bytecodePatch(
-    name = "Feed tab navigation",
-    description = "Lets you hide feed and bottom tabs you don't use, put Discover or Community in the " +
-        "bottom bar and Friends in the top tabs, rename the bottom tabs, pick the bottom bar's icons and height, " +
-        "choose the tab TikTok opens on, stop For You reloading when you tap Home and hold " +
-        "Profile to open your Watch history. In TikTok Lite, it can hide feed and bottom tabs. Starts off, " +
-        "except holding Home to open Hushfeed settings. Find it in Hushfeed settings > Feed tabs.",
+    name = "Akış sekmesi gezinmesi",
+    description = "Kullanmadığın akış ve alt sekmeleri gizlemeni, alt çubuğa Keşfet veya Topluluk ve üst sekmelere Arkadaşlar eklemeni, alt sekmeleri yeniden adlandırmanı, simgeleri ve çubuk yüksekliğini seçmeni, TikTok'un açılacağı sekmeyi belirlemeni, Ana Sayfa'ya basınca Sizin İçin'in yenilenmesini durdurmanı ve İzleme geçmişi için Profil'e uzun basmanı sağlar. TikTok Lite'ta da akış ve alt sekmeleri gizleyebilir. Ana Sayfa'ya basılı tutup Hushfeed ayarlarını açma dışında her şey kapalı başlar. Hushfeed ayarları > Akış sekmeleri bölümünde bulabilirsin.",
     default = true,
 ) {
-    category("Settings")
+    category("Ayarlar")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktokAndLite())

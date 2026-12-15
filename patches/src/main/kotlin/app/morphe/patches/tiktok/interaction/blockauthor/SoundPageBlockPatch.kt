@@ -29,12 +29,10 @@ internal object MusicDetailActivityOnResumeFingerprint : Fingerprint(
 
 @Suppress("unused")
 val soundPageBlockPatch = bytecodePatch(
-    name = "Block sound on sound pages",
-    description = "Adds a Block sound button under Save on a sound's page, the one the spinning " +
-        "record on a video opens, so you can skip every video using that sound from the sound " +
-        "itself. Needs Feed filter. On by default. Turn it off in Hushfeed settings > Feed screen.",
+    name = "Ses sayfalarında sesi engelle",
+    description = "Videodaki dönen plağın açtığı ses sayfasında Kaydet'in altına Sesi engelle düğmesi ekler, böylece o sesi kullanan tüm videoları doğrudan ses sayfasından atlayabilirsin. Akış filtresi yamasını gerektirir. Varsayılan olarak açıktır. Hushfeed ayarları > Akış ekranı bölümünden kapatabilirsin.",
 ) {
-    category("Interaction")
+    category("Etkileşim")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

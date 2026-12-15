@@ -106,12 +106,11 @@ private fun resolveSearchEnabledBoundary(): MutableMethod {
 
 @Suppress("unused")
 val hideFeedSearchButtonPatch = bytecodePatch(
-    name = "Hide feed search button",
-    description = "Removes the search button from the top right of the feed and the one over " +
-        "the video while comments are open. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+    name = "Akıştaki arama düğmesini gizle",
+    description = "Akışın sağ üstündeki arama düğmesini ve yorumlar açıkken videonun üzerinde çıkan arama düğmesini kaldırır. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Feed")
+    category("Akış")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

@@ -58,12 +58,10 @@ internal object OptimizedChunkStoreFingerprint : Fingerprint(
 @Suppress("unused")
 val freezeRemoteConfigPatch = bytecodePatch(
     // A literal, not PATCH: DefaultSelectionPolicyTest reads the declarations as text.
-    name = "Freeze TikTok's experiments",
-    description = "Lets you keep the settings TikTok's servers sent it so far. TikTok tests new " +
-        "layouts and features on people by sending new ones all the time, and with this on it " +
-        "ignores them. Starts off. Turn it on in Hushfeed settings > App.",
+    name = "TikTok deneylerini dondur",
+    description = "TikTok sunucularının şimdiye kadar gönderdiği ayarları korumanı sağlar. TikTok sürekli yeni ayarlar göndererek kullanıcılar üzerinde yeni düzen ve özellikler dener; bu ayar açıkken yenilerini yok sayar. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
 ) {
-    category("Settings")
+    category("Ayarlar")
     dependsOn(sharedExtensionPatch, settingsPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

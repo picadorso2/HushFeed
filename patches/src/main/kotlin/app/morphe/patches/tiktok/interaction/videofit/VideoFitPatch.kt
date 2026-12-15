@@ -146,14 +146,10 @@ private fun Method.isAdaptionHelper(parameters: Int): Boolean {
 
 @Suppress("unused")
 val videoFitPatch = bytecodePatch(
-    name = "Fit the video to the screen",
-    description = "Shows the whole video instead of cutting off its sides on folding phones, " +
-        "squarer screens and split screen, and fits photo slideshows whole on squarer screens. " +
-        "Four more switches cover the whole screen instead. One crops the video, one stretches it, " +
-        "one does a little of each and one keeps the middle at its own shape and stretches only " +
-        "the top and bottom. Starts off. Turn it on in Hushfeed settings > Playback.",
+    name = "Videoyu ekrana sığdır",
+    description = "Katlanabilir telefonlarda, kareye yakın ekranlarda ve bölünmüş ekranda kenarları kesmek yerine videonun tamamını gösterir; fotoğraf slayt gösterilerini de tam sığdırır. Dört ek anahtar tüm ekranı kaplama seçenekleri sunar: kırpma, uzatma, ikisinden biraz ve ortayı orijinal oranında tutup yalnızca üstü ve altı uzatma. Başlangıçta kapalıdır. Hushfeed ayarları > Oynatma bölümünden açabilirsin.",
 ) {
-    category("Playback")
+    category("Oynatma")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

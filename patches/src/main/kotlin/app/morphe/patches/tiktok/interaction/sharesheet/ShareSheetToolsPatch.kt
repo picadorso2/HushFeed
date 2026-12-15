@@ -20,12 +20,10 @@ private const val EXTENSION_CLASS_DESCRIPTOR =
 
 @Suppress("unused")
 val shareSheetToolsPatch = bytecodePatch(
-    name = "Share sheet tools",
-    description = "Lets you hide people, apps and buttons you don't use from the share sheet, " +
-        "add apps you do use, and copy a video's link with one press on Share. Starts off. " +
-        "Turn it on in Hushfeed settings > Share sheet.",
+    name = "Paylaşım menüsü araçları",
+    description = "Paylaşım menüsünden kullanmadığın kişileri, uygulamaları ve İlgilenmiyorum gibi düğmeleri gizlemeni, kullandığın uygulamaları eklemeni ve Paylaş'a tek dokunuşla video bağlantısını kopyalamanı sağlar. Başlangıçta kapalıdır. Hushfeed ayarları > Paylaşım menüsü bölümünden açabilirsin.",
 ) {
-    category("Interaction")
+    category("Etkileşim")
     dependsOn(settingsPatch, sharedExtensionPatch, ownedShareActionsPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

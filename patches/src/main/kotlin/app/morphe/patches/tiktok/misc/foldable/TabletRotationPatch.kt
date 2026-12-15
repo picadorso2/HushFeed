@@ -162,12 +162,10 @@ internal fun landscapeBridge(stub: Method, check: Method): MutableMethod {
 
 @Suppress("unused")
 val tabletRotationPatch = bytecodePatch(
-    name = "Turn profiles and comment pictures on tablets",
-    description = "On a tablet where TikTok lets its main screen turn, a profile opened from " +
-        "search and a comment's picture turn with it instead of flipping the screen to portrait. " +
-        "Works as soon as you patch it in, with no switch.",
+    name = "Tabletlerde profilleri ve yorum resimlerini döndür",
+    description = "TikTok'un ana ekranının dönebildiği tabletlerde, aramadan açılan bir profil ve yorum resmi ekranı dikeye çevirmek yerine ekranla birlikte döner. Yama uygulandığı anda anahtar olmadan çalışır.",
 ) {
-    category("Interface")
+    category("Arayüz")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(sharedExtensionPatch, settingsPatch)
     execute {

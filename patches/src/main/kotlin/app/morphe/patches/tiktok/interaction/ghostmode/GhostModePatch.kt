@@ -694,15 +694,10 @@ internal fun MutableMethod.returnBeforeReporting(guard: String): Boolean {
  */
 @Suppress("unused")
 val ghostModePatch = bytecodePatch(
-    name = "Ghost mode",
-    description = "Stops TikTok telling people you viewed their story or profile, or that " +
-        "you're typing. What TikTok already recorded stays. Each of the three has its own switch " +
-        "under it, and separate ones hide your online status, let you watch LIVEs unseen, " +
-        "keep your likes on the phone and open shared links without saying who shared them. " +
-        "Starts off. Turn it on in Hushfeed settings > Privacy. TikTok can see all of these but " +
-        "keeping your likes on the phone.",
+    name = "Hayalet mod",
+    description = "TikTok'un hikayelerini veya profillerini görüntülediğini ya da mesaj yazdığını başkalarına bildirmesini durdurur. TikTok'un önceden kaydettikleri kalır. Üçünün de altında kendi anahtarı vardır; ayrıca çevrimiçi durumunu gizleyen, CANLI yayınları görünmeden izleten, beğenilerini yalnızca telefonda tutan ve paylaşılan bağlantıları kimin paylaştığını bildirmeden açan ayrı anahtarlar da sunar. Başlangıçta kapalıdır. Hushfeed ayarları > Gizlilik bölümünden açabilirsin. Beğenileri telefonda tutma dışındakileri TikTok görebilir.",
 ) {
-    category("Privacy")
+    category("Gizlilik")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktokAndLite())

@@ -24,11 +24,10 @@ private const val LISTENER = "Landroid/location/LocationListener;"
 
 @Suppress("unused")
 val locationGovernorPatch = bytecodePatch(
-    name = "Location access governor",
-    description = "Gives TikTok no location when it asks, so it can't see where you are from " +
-        "your phone's location services. Starts off. Turn it on in Hushfeed settings > Privacy.",
+    name = "Konum erişim denetleyicisi",
+    description = "TikTok konum istediğinde bilgi vermez, böylece telefonunun konum servislerinden nerede olduğunu göremez. Başlangıçta kapalıdır. Hushfeed ayarları > Gizlilik bölümünden açabilirsin.",
 ) {
-    category("Privacy")
+    category("Gizlilik")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

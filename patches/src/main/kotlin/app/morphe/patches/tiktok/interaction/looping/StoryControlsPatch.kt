@@ -94,13 +94,11 @@ internal fun Iterable<com.android.tools.smali.dexlib2.iface.instruction.Instruct
 
 @Suppress("unused")
 val storyControlsPatch = bytecodePatch(
-    name = "Story controls",
-    description = "Lets a story replay when it ends instead of moving on and keeps a photo " +
-        "story on screen until you tap or swipe. It can also show the like count under the like " +
-        "button on someone else's story. Starts off. Turn it on in Hushfeed settings > Playback.",
+    name = "Hikaye kontrolleri",
+    description = "Bir hikayenin bittiğinde sonrakine geçmek yerine yeniden oynamasını sağlar ve fotoğraf hikayelerini sen dokunup kaydırana kadar ekranda tutar. Ayrıca başkasının hikayesindeki beğen düğmesinin altında beğeni sayısını gösterebilir. Başlangıçta kapalıdır. Hushfeed ayarları > Oynatma bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Playback")
+    category("Oynatma")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

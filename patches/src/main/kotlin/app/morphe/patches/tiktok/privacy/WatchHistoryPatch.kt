@@ -160,12 +160,10 @@ internal fun MutableMethod.skipWhenWatchHistoryOff() = guardAtEntry(
  */
 @Suppress("unused")
 val watchHistoryPatch = bytecodePatch(
-    name = "Stop recording watch history",
-    description = "Stops TikTok adding the videos you watch to your Watch history. The catch: " +
-        "your views stop counting, and For You learns less about what you like. Starts off. Turn " +
-        "it on in Hushfeed settings > Privacy. TikTok can see this one.",
+    name = "İzleme geçmişi kaydını durdur",
+    description = "TikTok'un izlediğin videoları İzleme geçmişine eklemesini durdurur. Dikkat: izlenmelerin sayılmayı bırakır ve Sizin İçin sevdiklerini daha az öğrenir. Başlangıçta kapalıdır. Hushfeed ayarları > Gizlilik bölümünden açabilirsin. TikTok bunu görebilir.",
 ) {
-    category("Privacy")
+    category("Gizlilik")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

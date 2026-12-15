@@ -18,13 +18,11 @@ private const val FEATURE_CONTROLS_DESCRIPTOR =
 
 @Suppress("unused")
 val hideQuickCommentReactionsPatch = bytecodePatch(
-    name = "Hide comment typing suggestions",
-    description = "Hides the emoji and sticker suggestions that pop up above the comment box " +
-        "while you type. The emoji and sticker buttons still work. Starts off. Turn it on in " +
-        "Hushfeed settings > Comments.",
+    name = "Yorum yazma önerilerini gizle",
+    description = "Yazarken yorum kutusunun üzerinde açılan emoji ve çıkartma önerilerini gizler. Emoji ve çıkartma düğmeleri çalışmaya devam eder. Başlangıçta kapalıdır. Hushfeed ayarları > Yorumlar bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Comments")
+    category("Yorumlar")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

@@ -78,12 +78,11 @@ internal fun List<Instruction>.topPageRead(): Pair<Int, Int>? {
 
 @Suppress("unused")
 val commentSendFixPatch = bytecodePatch(
-    name = "Comment send fix",
-    description = "Fixes comments that TikTok sometimes drops without any message, so the " +
-        "comment you send actually posts. Works as soon as you patch it in, with no switch.",
+    name = "Yorum gönderme düzeltmesi",
+    description = "TikTok'un bazen hiçbir mesaj vermeden düşürdüğü yorumları düzeltir, böylece yazdığın yorum gerçekten gönderilir. Yama uygulandığı anda anahtar olmadan çalışır.",
     default = true,
 ) {
-    category("Comments")
+    category("Yorumlar")
     // The diagnostics number the entry's exits first, so an exit keeps its number here.
     dependsOn(sharedExtensionPatch, commentPublishDiagnosticsPatch)
     compatibleWith(*AppCompatibilities.tiktok())

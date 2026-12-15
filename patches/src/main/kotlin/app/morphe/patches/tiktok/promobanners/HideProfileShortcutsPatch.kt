@@ -57,18 +57,11 @@ private const val PATCH_NAME = "Hide profile shortcuts"
 
 @Suppress("unused")
 val hideProfileShortcutsPatch = bytecodePatch(
-    name = "Hide profile shortcuts",
-    description = "Hides the shortcuts you pick from the row under a profile's bio, like " +
-        "TikTok Studio or Your orders, and the profile tabs you pick, like Reposts or Liked " +
-        "videos, with the tabs that stay in your order. It can hide the Thoughts bubble, the " +
-        "Add bio and Add college prompts and the tip bubbles on your own profile, plus Balance and the TikTok " +
-        "Minis icons in your profile's menu, and close the Get Coins page and coin package " +
-        "sheets as they open. It can " +
-        "also turn Thoughts on for accounts " +
-        "TikTok left out. Starts off. Turn it on in Hushfeed settings > App, then restart TikTok.",
+    name = "Profil kısayollarını gizle",
+    description = "Profil biyografisinin altındaki satırdan seçtiğin kısayolları (TikTok Studio veya Siparişlerin gibi) ve seçtiğin profil sekmelerini (Yeniden paylaşımlar veya Beğenilen videolar gibi) gizler; kalan sekmeleri sıralamana izin verir. Ayrıca Düşünceler balonunu, biyografi/üniversite ekleme istemlerini, ipucu balonlarını, Bakiye ve TikTok Minis simgelerini gizleyebilir, Jeton Al sayfalarını otomatik kapatabilir. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açıp TikTok'u yeniden başlat.",
     default = true,
 ) {
-    category("Feed")
+    category("Akış")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

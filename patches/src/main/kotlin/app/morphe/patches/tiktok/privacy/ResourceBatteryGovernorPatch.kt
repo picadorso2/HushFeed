@@ -61,12 +61,10 @@ internal fun hookPuzzleSensors(method: MutableMethod, certificate: String, call:
 
 @Suppress("unused")
 val resourceBatteryGovernorPatch = bytecodePatch(
-    name = "Resource and battery governor",
-    description = "Stops TikTok reading your phone's motion sensors, which it can use to " +
-        "identify your phone, and stops a background speed test that can use a lot of memory. " +
-        "Starts off. Turn it on in Hushfeed settings > Privacy.",
+    name = "Kaynak ve pil denetleyicisi",
+    description = "TikTok'un telefonunu tanımlamak için kullanabileceği hareket sensörlerini okumasını ve çok bellek kullanabilen arka plan hız testini durdurur. Başlangıçta kapalıdır. Hushfeed ayarları > Gizlilik bölümünden açabilirsin.",
 ) {
-    category("Privacy")
+    category("Gizlilik")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

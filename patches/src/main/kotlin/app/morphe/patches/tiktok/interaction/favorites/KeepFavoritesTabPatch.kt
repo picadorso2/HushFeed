@@ -110,15 +110,11 @@ internal fun Method.quickFavoritePanelField(classOf: (String) -> ClassDef?): Fie
  */
 @Suppress("unused")
 val keepFavoritesTabPatch = bytecodePatch(
-    name = "Keep the Favorites tab",
-    description = "Keeps the Favorites tab and your saved videos on your profile when TikTok " +
-        "tries out a version of the app that hides them, and makes the collections popup you " +
-        "get by holding the Favorites button dark when TikTok is. Both are on by default. Turn " +
-        "them off in Hushfeed settings > App, where you can also add a search field to the " +
-        "Add to collection sheet.",
+    name = "Favoriler sekmesini koru",
+    description = "TikTok profildeki Favoriler sekmesini ve kayıtlı videolarını gizleyen bir sürüm denediğinde bunları korur; ayrıca Favoriler düğmesine basılı tutunca açılan koleksiyon penceresini TikTok karanlık moddayken koyu yapar. İkisi de varsayılan olarak açıktır. Hushfeed ayarları > Uygulama bölümünden kapatabilir, Koleksiyona ekle sayfasına arama alanı da ekleyebilirsin.",
     default = true,
 ) {
-    category("Settings")
+    category("Ayarlar")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

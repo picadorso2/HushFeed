@@ -73,9 +73,13 @@ public class HushfeedLanguageTest {
         language().resetToDefault();
     }
 
-    @Test public void matchTikTokIsTheDefaultAndFollowsTikToksLanguage() throws Exception {
+    @Test public void turkishIsTheDefaultAndMatchTikTokFollowsTikToksLanguage() throws Exception {
         Context context = RuntimeEnvironment.getApplication();
-        assertEquals("tiktok", language().defaultValue);
+        context.getSharedPreferences(app.morphe.extension.shared.settings.Setting.PREFERENCES_NAME, Context.MODE_PRIVATE)
+                .edit().remove(L10n.PICK_KEY).commit();
+        assertEquals("tr", language().defaultValue);
+        assertEquals("tr", L10n.tableTag(context));
+        language().save("tiktok");
         assertEquals("Settings theme", L10n.t(context, "Settings theme"));
         assertNull(L10n.tableTag(context));
     }

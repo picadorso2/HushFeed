@@ -124,12 +124,10 @@ internal object StreakInlineMessageFingerprint : Fingerprint(
 
 @Suppress("unused")
 val notificationControlsPatch = bytecodePatch(
-    name = "Notification controls",
-    description = "Lets you turn off new follower notifications and streak reminders, which " +
-        "TikTok has no switch for, or turn off TikTok's notifications altogether. Starts off. " +
-        "Turn it on in Hushfeed settings > Inbox.",
+    name = "Bildirim kontrolleri",
+    description = "TikTok'un kendi anahtarı olmayan yeni takipçi bildirimlerini ve seri hatırlatıcılarını kapatmanı ya da TikTok bildirimlerini tamamen kapatmanı sağlar. Başlangıçta kapalıdır. Hushfeed ayarları > Gelen Kutusu bölümünden açabilirsin.",
 ) {
-    category("Inbox")
+    category("Gelen Kutusu")
     // The notify filter carries the drawer half of Turn off push notifications.
     dependsOn(
         settingsPatch, sharedExtensionPatch, notificationFilterPatch, notificationReplyPatch,

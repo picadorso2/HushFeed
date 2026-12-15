@@ -2850,19 +2850,10 @@ private fun wrapped(instructions: List<Instruction>, at: Int, result: Int): Bool
 
 @Suppress("unused")
 val liveControlsPatch = bytecodePatch(
-    name = "LIVE controls",
-    description = "Stops a LIVE in the feed from opening by itself after a countdown. It can " +
-        "show a LIVE's exact viewer count and battle scores instead of rounded ones, offer a quality choice and " +
-        "clear screen in more LIVE rooms, hide the chat that scrolls over a LIVE, keep your quality pick " +
-        "after TikTok restarts, and " +
-        "line up the LIVEs you swipe to after one from the Following row in that row's order. " +
-        "Starts off. Turn it on in Hushfeed settings > Playback. " +
-        "It also keeps a LIVE in the feed from showing the Service+ row of the LIVE before it " +
-        "(or hides that row altogether), can hide the AI summary on LIVE previews, " +
-        "can have a LIVE preview play the stream instead of a highlight from earlier in it, " +
-        "and can add a Record button to a LIVE room that saves what you watch from when you tap it.",
+    name = "CANLI yayın kontrolleri",
+    description = "Akıştaki bir CANLI yayının geri sayım sonrası kendiliğinden açılmasını durdurur. Yuvarlanmış sayılar yerine tam izleyici sayısını ve düello puanlarını gösterebilir, daha fazla CANLI odasında kalite seçimi ve temiz ekran sunabilir, akan sohbeti gizleyebilir, seçtiğin kaliteyi koruyabilir, Takip Edilenler satırındaki CANLI yayınları sırasıyla dizebilir, önceki odanın Service+ satırını ve yapay zeka özetini gizleyebilir, CANLI önizlemede özet yerine canlı yayını oynatabilir ve izlediğin yayını kaydeden bir Kaydet düğmesi ekleyebilir. Başlangıçta kapalıdır. Hushfeed ayarları > Oynatma bölümünden açabilirsin.",
 ) {
-    category("Playback")
+    category("Oynatma")
     dependsOn(settingsPatch, sharedExtensionPatch, ownedShareActionsPatch, screenRecordManifestPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

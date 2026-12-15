@@ -229,11 +229,10 @@ internal fun MutableMethod.hookCardOpened(unit: String) {
 
 @Suppress("unused")
 val hideReadReceiptsPatch = bytecodePatch(
-    name = "Hide read receipts",
-    description = "Stops TikTok telling people you've read their messages. Your own unread badges still " +
-        "clear as usual. Starts off. Turn it on in Hushfeed settings > Inbox. TikTok can see this one.",
+    name = "Okundu bilgisini gizle",
+    description = "TikTok'un mesajları okuduğunu karşı tarafa bildirmesini durdurur. Kendi okunmamış rozetlerin her zamanki gibi temizlenir. Başlangıçta kapalıdır. Hushfeed ayarları > Gelen Kutusu bölümünden açabilirsin. TikTok bunu görebilir.",
 ) {
-    category("Inbox")
+    category("Gelen Kutusu")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

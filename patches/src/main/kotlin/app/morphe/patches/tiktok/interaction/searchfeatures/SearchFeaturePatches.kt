@@ -51,12 +51,11 @@ private fun patchBooleanGate(
 
 @Suppress("unused")
 val enableNonPersonalizedSearchPatch = bytecodePatch(
-    name = "Use non-personalized search",
-    description = "Shows search results that aren't tailored to your account. Starts off. " +
-        "Turn it on in Hushfeed settings > App.",
+    name = "Kişiselleştirilmemiş arama kullan",
+    description = "Hesabına göre özelleştirilmemiş arama sonuçlarını gösterir. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Search")
+    category("Arama")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 
@@ -77,12 +76,11 @@ val enableNonPersonalizedSearchPatch = bytecodePatch(
 
 @Suppress("unused")
 val enableLiveSearchPatch = bytecodePatch(
-    name = "Show LIVE search",
-    description = "Adds TikTok's search button inside the LIVE section where TikTok supports " +
-        "it, so you can look for LIVEs. Starts off. Turn it on in Hushfeed settings > App.",
+    name = "CANLI aramayı göster",
+    description = "CANLI yayınları arayabilmen için TikTok'un desteklediği yerlerde CANLI bölümünün içine arama düğmesini ekler. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Search")
+    category("Arama")
     dependsOn(sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

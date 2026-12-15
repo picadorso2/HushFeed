@@ -74,13 +74,11 @@ internal fun requirePlayerGearSetter(method: Method) {
 
 @Suppress("unused")
 val h264PlaybackPatch = bytecodePatch(
-    name = "Prefer H.264 playback",
-    description = "Plays videos in an older format your phone decodes more easily, which can " +
-        "help older phones play smoothly and run cooler. Videos without it play as before. Starts " +
-        "off. Turn it on in Hushfeed settings > Playback.",
+    name = "H.264 oynatmayı tercih et",
+    description = "Videoları telefonunun daha kolay çözebildiği eski bir biçimde oynatır; eski telefonların daha akıcı oynamasına ve daha serin çalışmasına yardımcı olabilir. Bu biçimi olmayan videolar eskisi gibi oynar. Başlangıçta kapalıdır. Hushfeed ayarları > Oynatma bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Playback")
+    category("Oynatma")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(settingsPatch, sharedExtensionPatch)
     execute {

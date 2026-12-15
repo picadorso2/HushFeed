@@ -87,12 +87,10 @@ private fun Instruction.firstRegister(): Int? = when (this) {
 
 @Suppress("unused")
 val schedulePostsPatch = bytecodePatch(
-    name = "Schedule posts",
-    description = "Shows TikTok's own Schedule option on the post page for accounts TikTok hasn't " +
-        "offered it to, so you can pick a date and time for a post. TikTok's servers still decide " +
-        "whether a scheduled post goes up. Starts off. Turn it on in Hushfeed settings > App.",
+    name = "Gönderi planla",
+    description = "TikTok'un henüz sunmadığı hesaplar için gönderi sayfasında Planla seçeneğini gösterir, böylece tarih ve saat seçebilirsin. Planlanan gönderinin yayınlanıp yayınlanmayacağına yine TikTok sunucuları karar verir. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
 ) {
-    category("Interaction")
+    category("Etkileşim")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

@@ -52,9 +52,9 @@ import app.morphe.extension.tiktok.settings.preference.SettingsUi;
  * is kept before the request goes out, so a failed one waits its day too.
  */
 public final class UpdateNotice {
-    static final String LATEST_RELEASE = "https://api.github.com/repos/SysAdminDoc/HushFeed/releases/latest";
+    static final String LATEST_RELEASE = "https://api.github.com/repos/picadorso2/HushFeed/releases/latest";
     /** The release page for a tag. Built from the tag, never taken from the answer. */
-    static final String RELEASE_PAGE = "https://github.com/SysAdminDoc/HushFeed/releases/tag/";
+    static final String RELEASE_PAGE = "https://github.com/picadorso2/HushFeed/releases/tag/";
     static final String MANAGER = "app.morphe.manager";
     static final long INTERVAL_MS = TimeUnit.DAYS.toMillis(1);
     static final int TIMEOUT_MS = 10_000;

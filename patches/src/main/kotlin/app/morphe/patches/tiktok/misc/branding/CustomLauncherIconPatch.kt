@@ -84,10 +84,10 @@ internal const val ICON_GLYPH_COLOR = "hushfeed_launcher_glyph"
  * and up; older launchers keep TikTok's own PNGs.
  */
 internal enum class IconStyle(val key: String, val label: String, val background: String?, val glyph: String?) {
-    TIKTOK("tiktok", "TikTok colors", null, null),
-    BLACK("black", "Black background", "#ff000000", null),
-    WHITE_ON_BLACK("white-on-black", "White on black", "#ff000000", "#ffffffff"),
-    BLACK_ON_WHITE("black-on-white", "Black on white", "#ffffffff", "#ff000000"),
+    TIKTOK("tiktok", "TikTok renkleri", null, null),
+    BLACK("black", "Siyah arka plan", "#ff000000", null),
+    WHITE_ON_BLACK("white-on-black", "Siyah üstüne beyaz", "#ff000000", "#ffffffff"),
+    BLACK_ON_WHITE("black-on-white", "Beyaz üstüne siyah", "#ffffffff", "#ff000000"),
     MATERIAL_YOU("material-you", "Material You", "@color/$ICON_BACKGROUND_COLOR", "@color/$ICON_GLYPH_COLOR"),
 }
 
@@ -111,8 +111,8 @@ internal const val STATUS_ICON = "status_icon_l"
 
 /** What the status bar shows for TikTok's notifications (Discussion #114). */
 internal enum class NotificationIcon(val key: String, val label: String) {
-    TIKTOK("tiktok", "TikTok's note"),
-    HUSHFEED("hushfeed", "Hushfeed's H"),
+    TIKTOK("tiktok", "TikTok notası"),
+    HUSHFEED("hushfeed", "Hushfeed H simgesi"),
 }
 
 /**
@@ -129,65 +129,59 @@ internal const val HUSHFEED_STATUS_ICON =
 
 @Suppress("unused")
 val customLauncherIconPatch = patch(
-    name = "Custom launcher icon",
-    description = "Gives TikTok's home screen icon a themed version that takes your " +
-        "wallpaper's color on Android 13 and up. The options can also make it black, plain, " +
-        "Material You, any background color or your own picture, and put Hushfeed's H in the " +
-        "status bar. Only patching again without it puts the old icons back.",
+    name = "Özel başlatıcı simgesi",
+    description = "TikTok'un ana ekran simgesine Android 13 ve üzerinde duvar kağıdının rengini alan temalı bir sürüm kazandırır. Seçeneklerle siyah, düz, Material You, istediğin bir arka plan rengi veya kendi resmini kullanabilir ve durum çubuğuna Hushfeed'in H simgesini koyabilirsin. Eski simgelere dönmek için yalnızca bu yama olmadan yeniden yamalaman gerekir.",
     default = false,
 ) {
-    category("Interface")
+    category("Arayüz")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(buildDetailsPatch)
     val style by stringOption(
         key = "iconStyle",
         default = IconStyle.TIKTOK.key,
         values = IconStyle.entries.associate { it.label to it.key },
-        title = "Icon style",
-        description = "TikTok colors keeps the icon as it is. Black background puts TikTok's note " +
-            "on pure black, and the two plain styles draw only the note in one color. Material " +
-            "You colors the note and its background from your wallpaper on Android 12 and up, " +
-            "light or dark with the system, even with themed icons off, and is white on black " +
-            "before that. Every style gets the themed icon.",
+        title = "Simge stili",
+        description = "TikTok renkleri simgeyi olduğu gibi bırakır. Siyah arka plan TikTok notasını " +
+            "saf siyah üzerine koyar, iki düz stil ise notayı tek renkte çizer. Material You " +
+            "Android 12 ve üzerinde duvar kağıdından renk alır (temalı simgeler kapalı olsa bile) " +
+            "ve sistemle açık/koyu değişir; önceki sürümlerde siyah üstüne beyazdır.",
         required = true,
     )
     val backgroundColor by stringOption(
         key = "iconBackground",
         default = null,
-        title = "Icon background color",
-        description = "A color like #1E88E5 to put behind the note, or behind your picture, " +
-            "instead of the style's own. Leave it empty to keep the style's.",
+        title = "Simge arka plan rengi",
+        description = "Notanın veya kendi resminin arkasına konulacak #1E88E5 gibi bir renk kodu. " +
+            "Stilin kendi rengini korumak için boş bırakın.",
         required = false,
     )
     val pictureFile by stringOption(
         key = "iconPicture",
         default = null,
-        title = "Icon picture",
-        description = "Where to find a square PNG picture of your own, $MIN_PICTURE_SIDE to " +
-            "$MAX_PICTURE_SIDE pixels on each side, to use instead of TikTok's note. Home screens " +
-            "trim icons to their own shape, so keep what matters in the middle two thirds. With " +
-            "a picture, the style only sets the color behind it and there's no themed icon. " +
-            "A folder works too when the picture is the only PNG in it or is named icon.png. " +
-            "Leave it empty to keep the note.",
+        title = "Simge resmi",
+        description = "TikTok notası yerine kullanılacak $MIN_PICTURE_SIDE ile $MAX_PICTURE_SIDE piksel " +
+            "arası kare PNG resmin dosya yolu. Başlatıcılar simgeleri kendi şekillerine göre kırptığı " +
+            "için önemli kısmı ortadaki üçte ikilik alanda tutun. Resim seçildiğinde stil yalnızca " +
+            "arka plan rengini belirler. İçinde tek PNG veya icon.png bulunan bir klasör de yazılabilir. " +
+            "Notayı korumak için boş bırakın.",
         required = false,
     )
     val notification by stringOption(
         key = "notificationIcon",
         default = NotificationIcon.TIKTOK.key,
         values = NotificationIcon.entries.associate { it.label to it.key },
-        title = "Notification icon",
-        description = "The small icon TikTok's notifications show in the status bar. TikTok's " +
-            "note keeps it as it is. Hushfeed's H swaps it for a sharp H on every screen.",
+        title = "Bildirim simgesi",
+        description = "TikTok bildirimlerinin durum çubuğunda gösterdiği küçük simge. TikTok notası " +
+            "olduğu gibi bırakır. Hushfeed H simgesi her ekranda keskin bir H ile değiştirir.",
         required = false,
     )
     val iconPicker by booleanOption(
         key = "iconPicker",
         default = false,
-        title = "Pick the icon in Hushfeed",
-        description = "Puts every icon style in Hushfeed's settings under Appearance, so you can " +
-            "switch the home screen icon without patching again. A picture or background color " +
-            "you set here shows up there as Your icon and starts as the one in use. Android 8 " +
-            "and up. Some home screens drop the icon when it changes, so add it back from the app list.",
+        title = "Simgeyi Hushfeed içinden seç",
+        description = "Tüm simge stillerini Hushfeed ayarları > Görünüm altına ekler, böylece " +
+            "yeniden yamalamadan ana ekran simgesini değiştirebilirsiniz. Burada belirlediğiniz bir " +
+            "resim veya arka plan rengi orada Simgeniz olarak görünür. Android 8 ve üzeri gerekir.",
         required = false,
     )
     dependsOn(appIconPickerPatch { iconPicker == true })

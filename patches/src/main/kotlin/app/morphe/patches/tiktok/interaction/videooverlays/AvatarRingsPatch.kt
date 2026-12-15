@@ -147,14 +147,11 @@ internal fun liveAdapterAnchors(adapter: ClassDef, classOf: (String) -> ClassDef
 
 @Suppress("unused")
 val avatarRingsPatch = bytecodePatch(
-    name = "Remove avatar rings",
-    description = "Takes the story and LIVE rings off profile pictures, so tapping a picture " +
-        "opens the profile instead of a story or LIVE. It can also open a LIVE creator's Story " +
-        "from their profile picture or their chat in the Inbox. Starts off. Turn it on in " +
-        "Hushfeed settings > Feed screen.",
+    name = "Avatar halkalarını kaldır",
+    description = "Profil fotoğraflarından hikaye ve CANLI yayın halkalarını kaldırır, böylece fotoğrafa dokunmak hikaye veya CANLI yerine doğrudan profili açar. Ayrıca CANLI yayındaki bir üreticinin profil fotoğrafından veya Gelen Kutusu sohbetinden Hikayesini açabilir. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Feed")
+    category("Akış")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(settingsPatch, sharedExtensionPatch)
     execute {

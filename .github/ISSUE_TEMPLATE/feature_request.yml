@@ -1,74 +1,65 @@
-name: ⭐ Feature request
-description: Create a detailed request for a new feature.
+name: ⭐ Özellik isteği
+description: Yeni bir özellik için ayrıntılı istek oluşturun.
 title: "feat: "
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        # Hushfeed feature request
+        # Hushfeed özellik isteği
 
-        Before creating a new feature request, please keep the following in mind:
+        Yeni bir özellik isteği oluşturmadan önce lütfen şunları kontrol edin:
 
-        - **Do not submit a duplicate feature request**: Search for existing feature requests [here](https://github.com/SysAdminDoc/hushfeed/issues?q=is%3Aissue%20label%3Aenhancement). If yours was closed and you have something to add, comment on it and we'll reopen it. GitHub doesn't let the person who asked reopen it.
-        - **Review the contribution guidelines**: Make sure your feature request adheres to them. You can find the guidelines [here](https://github.com/SysAdminDoc/hushfeed/blob/main/CONTRIBUTING.md).
+        - **Mükerrer istek açmayın**: Mevcut [özellik isteklerini](https://github.com/picadorso2/HushFeed/issues?q=is%3Aissue%20label%3Aenhancement) arayın.
+        - **Katkı rehberini inceleyin**: [CONTRIBUTING.md](https://github.com/picadorso2/HushFeed/blob/main/CONTRIBUTING.md) kurallarına uyun.
   - type: textarea
     id: requested_behavior
     attributes:
-      label: Requested behavior and trigger
-      description: |
-        Describe the behavior you want, what starts it, and what should remain unchanged.
-        Add images, videos, links, examples, or references when they help.
+      label: İstenen davranış ve tetikleyici
+      description: İstediğiniz davranışı, neyin başlattığını ve nelerin değişmeden kalması gerektiğini açıklayın.
     validations:
       required: true
   - type: dropdown
     id: affected_surface
     attributes:
-      label: Affected surface
-      description: Choose where the feature should appear.
+      label: Etkilenen alan
+      description: Özelliğin nerede görüneceğini seçin.
       options:
-        - Feed
-        - Following
-        - Search
-        - Inbox
-        - Profile
-        - Comments
-        - Downloads
-        - Share sheet
-        - Settings
-        - Notifications
-        - Other
+        - Akış
+        - Takip Edilenler
+        - Arama
+        - Gelen Kutusu
+        - Profil
+        - Yorumlar
+        - İndirilenler
+        - Paylaşım menüsü
+        - Ayarlar
+        - Bildirimler
+        - Diğer
     validations:
       required: true
   - type: textarea
     id: current_behavior
     attributes:
-      label: Current behavior
-      description: Explain what Hushfeed or TikTok does today and how the requested behavior differs.
+      label: Mevcut davranış
+      description: Hushfeed veya TikTok'un şu anda nasıl davrandığını açıklayın.
     validations:
       required: true
   - type: textarea
     id: motivation
     attributes:
-      label: Motivation
-      description: |
-        A strong motivation is necessary for a feature request to be considered.
-
-        - Why should this feature be implemented? 
-        - What is the explicit use case?
-        - What are the benefits?
-        - What makes this feature important?
+      label: Neden gerekli?
+      description: Kullanım senaryosunu ve faydalarını açıklayın.
     validations:
       required: true
   - type: checkboxes
     id: acknowledgements
     attributes:
-      label: Acknowledgements
-      description: Your feature request will be closed if you don't follow the checklist below.
+      label: Onaylar
       options:
-        - label: I have checked all open and closed feature requests and this is not a duplicate
+        - label: Mevcut istekleri kontrol ettim, bu istek daha önce açılmamış
           required: true
-        - label: I have chosen an appropriate title.
+        - label: Uygun bir başlık seçtim
           required: true
-        - label: All requested information has been provided properly.
+        - label: Gerekli tüm bilgileri eksiksiz sağladım
           required: true

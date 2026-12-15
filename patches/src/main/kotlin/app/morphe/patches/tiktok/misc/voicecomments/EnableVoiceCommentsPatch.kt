@@ -22,12 +22,10 @@ internal const val VOICE_COMMENTS_SWITCH = "Lapp/morphe/extension/tiktok/comment
  */
 @Suppress("unused")
 val enableVoiceCommentsPatch = bytecodePatch(
-    name = "Enable voice comments",
-    description = "Lets you turn on TikTok's voice comments, so you can record and post a " +
-        "spoken comment, for accounts that don't have them yet. Other people can play the ones " +
-        "you post. Starts off. Turn it on in Hushfeed settings > Comments.",
+    name = "Sesli yorumları aç",
+    description = "Henüz bu özelliğe sahip olmayan hesaplar için sesli yorum kaydedip gönderebilmeni sağlar. Diğer kullanıcılar gönderdiğin sesli yorumları dinleyebilir. Başlangıçta kapalıdır. Hushfeed ayarları > Yorumlar bölümünden açabilirsin.",
 ) {
-    category("Comments")
+    category("Yorumlar")
     dependsOn(sharedExtensionPatch, settingsPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

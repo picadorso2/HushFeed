@@ -187,11 +187,10 @@ internal fun MutableMethod.keepFlashBrightness(patch: String) {
 
 @Suppress("unused")
 val cameraBrightnessPatch = bytecodePatch(
-    name = "Keep the screen's brightness in the camera",
-    description = "Stops TikTok from turning your screen brighter while you film, edit or " +
-        "post a video. Starts off. Turn it on in Hushfeed settings > App.",
+    name = "Kamerada ekran parlaklığını koru",
+    description = "Video çekerken, düzenlerken veya paylaşırken TikTok'un ekran parlaklığını artırmasını durdurur. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
 ) {
-    category("Interface")
+    category("Arayüz")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

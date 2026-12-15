@@ -92,12 +92,10 @@ internal val sessionPlaybackBridgePatch = bytecodePatch {
 
 @Suppress("unused")
 val blockAuthorPatch = bytecodePatch(
-    name = "Block author button",
-    description = "Adds buttons on videos to block the creator, hide them only on your phone, " +
-        "or block the sound, so you can get rid of what you don't want in one tap. Starts off. " +
-        "Turn it on in Hushfeed settings > Feed screen.",
+    name = "Üreticiyi engelle düğmesi",
+    description = "İstemediğin içeriklerden tek dokunuşla kurtulabilmen için videolara üreticiyi engelleme, yalnızca kendi telefonunda gizleme veya sesi engelleme düğmeleri ekler. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden açabilirsin.",
 ) {
-    category("Interaction")
+    category("Etkileşim")
     dependsOn(settingsPatch, sharedExtensionPatch, sessionPlaybackBridgePatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

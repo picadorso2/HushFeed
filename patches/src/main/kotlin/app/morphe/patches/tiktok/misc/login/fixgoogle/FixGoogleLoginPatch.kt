@@ -12,12 +12,11 @@ import app.morphe.util.returnEarly
 
 @Suppress("unused")
 val fixGoogleLoginPatch = bytecodePatch(
-    name = "Fix Google login",
-    description = "Makes Sign in with Google work in the patched app, where it would " +
-        "otherwise fail. Works as soon as you patch it in, with no switch.",
+    name = "Google ile girişi düzelt",
+    description = "Aksi halde başarısız olacak olan Google ile giriş yapma özelliğinin yamalı uygulamada çalışmasını sağlar. Yama uygulandığı anda anahtar olmadan çalışır.",
     default = true,
 ) {
-    category("Settings")
+    category("Ayarlar")
     // Only so Build details can list it: the patch itself runs no extension code.
     dependsOn(sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())

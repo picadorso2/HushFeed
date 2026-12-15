@@ -60,14 +60,10 @@ private const val PATCH_NAME = "Hide video overlays"
 
 @Suppress("unused")
 val hideVideoOverlaysPatch = bytecodePatch(
-    name = "Hide video overlays",
-    description = "Lets you hide clutter over videos, like the caption, the music line, " +
-        "buttons on the right, surveys and location labels, so you see more of the video. It can " +
-        "also make the music disc spin again or keep it still. Each has its own switch. In TikTok " +
-        "Lite, it can hide the buttons on the right, their counts, the caption and the search " +
-        "suggestion under a video. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+    name = "Video üstü katmanları gizle",
+    description = "Videoyu daha rahat görebilmen için açıklama, müzik satırı, sağdaki düğmeler, anketler ve konum etiketleri gibi video üstündeki kalabalığı gizlemeni sağlar. Ayrıca müzik diskinin dönmesini yeniden başlatabilir veya durdurabilir. Her öğenin kendi anahtarı vardır. TikTok Lite'ta sağdaki düğmeleri, sayılarını, açıklamayı ve videonun altındaki arama önerisini gizleyebilir. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden açabilirsin.",
 ) {
-    category("Feed")
+    category("Akış")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktokAndLite())

@@ -396,12 +396,10 @@ internal fun MutableMethod.handConfigurationChangesToSplitView() = addInstructio
 
 @Suppress("unused")
 val foldableSplitViewPatch = bytecodePatch(
-    name = "Foldable split comment view",
-    description = "On a folding phone or tablet, shows comments beside the video instead of " +
-        "over it when the screen is wide enough. Starts off. Turn it on in Hushfeed settings > " +
-        "App.",
+    name = "Katlanabilir ekranda bölünmüş yorum görünümü",
+    description = "Katlanabilir telefonda veya tablette ekran yeterince geniş olduğunda yorumları videonun üzerine değil yanına açar. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
 ) {
-    category("Comments")
+    category("Yorumlar")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(sharedExtensionPatch, settingsPatch)
     execute {

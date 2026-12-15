@@ -43,10 +43,10 @@ class DefaultSettingsTest {
 
     @Test
     fun `numeric ranges and country options refuse invalid defaults`() {
-        val patch = bytecodePatch(name = "Foldable split comment view")
+        val patch = bytecodePatch(name = "Katlanabilir ekranda bölünmüş yorum görünümü")
         assertThrows(Exception::class.java) { patch.options["foldable_split_view_min_width_dp"] = 0 }
         patch.options["foldable_split_view_min_width_dp"] = 800
-        val sim = bytecodePatch(name = "SIM spoof")
+        val sim = bytecodePatch(name = "SIM sahteciliği")
         assertThrows(Exception::class.java) { sim.options["simspoof_iso"] = "ZZ" }
         assertThrows(Exception::class.java) { sim.options["simspoof_mccmnc"] = "abc" }
         sim.options["simspoof_iso"] = "US"

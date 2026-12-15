@@ -61,14 +61,11 @@ internal fun isToolbarEnabledCheck(method: Method): Boolean =
 
 @Suppress("unused")
 val hideFeedLiveButtonPatch = bytecodePatch(
-    name = "Hide feed LIVE button",
-    description = "Removes the LIVE button and the side menu button from the top left of the " +
-        "feed, for a cleaner screen, and can stop a right swipe on For You from opening the side " +
-        "menu. Each has its own switch, and all start off. Turn them on in Hushfeed settings > " +
-        "Feed screen.",
+    name = "Akıştaki CANLI düğmesini gizle",
+    description = "Daha temiz bir ekran için akışın sol üstündeki CANLI düğmesini ve yan menü düğmesini kaldırır; ayrıca Sizin İçin'de sağa kaydırmanın yan menüyü açmasını durdurabilir. Her birinin kendi anahtarı vardır ve hepsi kapalı başlar. Hushfeed ayarları > Akış ekranı bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Feed")
+    category("Akış")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

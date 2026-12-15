@@ -44,11 +44,10 @@ private const val UPDATE_CHECKS = "Skip update checks"
 
 @Suppress("unused")
 val instantLaunchSplashBlockerPatch = bytecodePatch(
-    name = "Skip the splash ad",
-    description = "Lets you stop the full-screen ad TikTok can show while it starts up. Starts " +
-        "off. Turn it on in Hushfeed settings > App.",
+    name = "Açılış reklamını atla",
+    description = "TikTok açılırken gösterebildiği tam ekran açılış reklamını durdurmanı sağlar. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
 ) {
-    category("Performance")
+    category("Performans")
     dependsOn(sharedExtensionPatch, settingsPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 
@@ -124,22 +123,20 @@ internal fun installSplashAdSwitch() {
 
 @Suppress("unused")
 val networkTrafficGovernorPatch = bytecodePatch(
-    name = "Limit background traffic",
-    description = "Lets you stop TikTok loading upcoming videos ahead of time, which uses less " +
-        "data in the background, but videos may take a moment longer to start. Starts off. Turn " +
-        "it on in Hushfeed settings > App.",
+    name = "Arka plan trafiğini sınırla",
+    description = "TikTok'un sıradaki videoları önceden yüklemesini durdurur; arka planda daha az veri kullanır ama videoların başlaması bir an daha uzun sürebilir. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
 ) {
-    category("Performance")
+    category("Performans")
     dependsOn(sharedExtensionPatch, settingsPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 
     val skipPushSetup by booleanOption(
         "skipPushSetup",
         default = false,
-        title = "Skip notification setup",
-        description = "With this on, the Limit background traffic switch in Hushfeed settings " +
-            "also stops TikTok setting up notifications, so you won't get any, messages included. " +
-            "Turn the switch off or pause Hushfeed to get them back.",
+        title = "Bildirim kurulumunu atla",
+        description = "Bu açıkken Hushfeed ayarlarındaki Arka plan trafiğini sınırla anahtarı " +
+            "TikTok'un bildirim kurulumunu da durdurur; mesajlar dahil hiçbir bildirim almazsın. " +
+            "Geri almak için anahtarı kapat veya Hushfeed'i duraklat.",
         required = false,
     )
 
@@ -174,12 +171,10 @@ internal fun limitBackgroundTraffic(skipPushSetup: Boolean) {
 
 @Suppress("unused")
 val runtimeMemoryGovernorPatch = bytecodePatch(
-    name = "Drop the animated image cache",
-    description = "Lets you make TikTok decode animated stickers and GIFs one frame at a time as " +
-        "they play, instead of a few frames ahead, so they use a little less memory. Starts off. " +
-        "Turn it on in Hushfeed settings > App.",
+    name = "Hareketli görsel önbelleğini kaldır",
+    description = "TikTok'un hareketli çıkartmaları ve GIF'leri birkaç kare önceden değil oynarken kare kare çözmesini sağlar, böylece biraz daha az bellek kullanır. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
 ) {
-    category("Performance")
+    category("Performans")
     dependsOn(sharedExtensionPatch, settingsPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 
@@ -237,12 +232,10 @@ internal fun passThrough(register: Int, bridge: String): String {
 
 @Suppress("unused")
 val updatePromptSuppressorPatch = bytecodePatch(
-    name = "Skip update checks",
-    description = "Lets you stop two background tasks TikTok uses to check for updates, one of " +
-        "them when your phone starts. Some in-app update prompts may stop. Play Store updates " +
-        "still work. Starts off. Turn it on in Hushfeed settings > App.",
+    name = "Güncelleme kontrollerini atla",
+    description = "TikTok'un güncelleme kontrolü için kullandığı (biri telefon açılışında çalışan) iki arka plan görevini durdurmanı sağlar. Uygulama içi güncelleme uyarıları durabilir. Play Store güncellemeleri çalışmaya devam eder. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
 ) {
-    category("Performance")
+    category("Performans")
     dependsOn(sharedExtensionPatch, settingsPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

@@ -30,24 +30,20 @@ import org.w3c.dom.Element
 
 @Suppress("unused")
 val amoledThemePatch = resourcePatch(
-    name = "AMOLED dark theme",
-    description = "Makes TikTok's dark mode backgrounds pure black, or a dark color you pick " +
-        "in this patch's options. Black lets OLED screens switch those pixels off. Light mode " +
-        "doesn't change. Turn it on with the AMOLED dark mode switch in Hushfeed settings > App. " +
-        "It starts off, so TikTok keeps its own dark grays until you do, and a phone that " +
-        "already had it on keeps it on.",
+    name = "AMOLED koyu tema",
+    description = "TikTok'un karanlık mod arka planlarını saf siyah veya bu yamanın seçeneklerinden belirlediğin koyu bir renk yapar. Siyah renk OLED ekranlarda piksellerin kapanmasını sağlar. Açık mod değişmez. Hushfeed ayarları > Uygulama içindeki AMOLED koyu mod anahtarıyla açabilirsin. Başlangıçta kapalıdır, sen açana kadar TikTok kendi koyu grilerini korur; daha önce açmış olan telefonlarda açık kalır.",
     default = true,
 ) {
-    category("Interface")
+    category("Arayüz")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(buildChoicePatch(BuildChoice.AMOLED))
     val inAppSwitch by booleanOption(
         key = "inAppSwitch",
         default = true,
-        title = "Switch in Hushfeed settings",
-        description = "Adds AMOLED dark mode to Hushfeed settings > App, so you can go back to " +
-            "TikTok's own dark grays without patching again. Turn this off if a 32-bit Morphe " +
-            "Manager runs out of memory: AMOLED then stays on, and the switch is left out.",
+        title = "Hushfeed ayarlarında anahtar",
+        description = "Hushfeed ayarları > Uygulama bölümüne AMOLED koyu mod anahtarı ekler, böylece " +
+            "yeniden yamalamadan TikTok'un kendi koyu grilerine dönebilirsin. 32-bit Morphe Manager " +
+            "bellek yetersizliği hatası verirse bunu kapat: AMOLED açık kalır ve anahtar eklenmez.",
         required = false,
     )
     // The switch in Hushfeed settings: the hooks that put TikTok's own grays back while it's off (#372).
@@ -55,10 +51,10 @@ val amoledThemePatch = resourcePatch(
     val background by colorOption(
         key = "backgroundColor",
         default = "#000000",
-        title = "Dark background color",
-        description = "Pick a color, or type a solid color code like #000000. Black lets " +
-            "OLED screens turn those pixels off completely.",
-        values = mapOf("Black" to "#000000", "Mocha" to "#181825", "Dark gray" to "#121212"),
+        title = "Koyu arka plan rengi",
+        description = "Bir renk seçin veya #000000 gibi düz bir renk kodu yazın. Siyah, " +
+            "OLED ekranların bu pikselleri tamamen kapatmasını sağlar.",
+        values = mapOf("Siyah" to "#000000", "Mocha" to "#181825", "Koyu gri" to "#121212"),
     )
     // The cards on TikTok's Compose settings pages come from a palette in code, not resources (#152).
     dependsOn(amoledComposeCardsPatch { background })

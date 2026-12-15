@@ -64,16 +64,10 @@ internal fun MutableMethod.installInboxLayoutFilter() {
 
 @Suppress("unused")
 val inboxFilterPatch = bytecodePatch(
-    name = "Hide inbox items",
-    description = "Lets you hide Inbox rows you don't use, like message requests, TikTok Shop, " +
-        "the stories row and the On this day memory and Thoughts in it, the Create a story page at the end of the stories, plus call buttons, sticker suggestions, TikTok's tips and the shortcuts above the message box in chats. Each has its own " +
-        "switch, and kinds of notification you pick, like LIVE or system notices, can stay out of the Inbox. The stories trays at the top of the Inbox and the Following feed can show only stories or only LIVEs, with smaller or larger circles, and the ring around an unseen story can take another color. Also offers search in loaded Activity notifications and TikTok's Main, Requests, " +
-        "Unread and Starred tabs on any account, a way to rebuild message search, room to pin " +
-        "more than 5 chats, the time under each chat message and a way to keep your place in a " +
-        "chat you scrolled up in. Starts off. " +
-        "Turn it on in Hushfeed settings > Inbox.",
+    name = "Gelen Kutusu öğelerini gizle",
+    description = "Mesaj istekleri, TikTok Shop, hikayeler satırı, O gün anısı ve Düşünceler, Hikaye oluştur sayfası, arama düğmeleri, çıkartma önerileri, sohbet içi ipuçları ve mesaj kutusu üstü kısayollar gibi kullanmadığın Gelen Kutusu öğelerini gizlemeni sağlar. Bildirim türlerini filtreleyebilir, hikaye tepsilerini yalnızca hikaye/CANLI gösterecek şekilde ayarlayabilir, okunmamış halka rengini değiştirebilir, etkinlik araması, sekme filtreleri, 5'ten fazla sohbet sabitleme ve mesaj saatlerini kullanabilirsin. Başlangıçta kapalıdır. Hushfeed ayarları > Gelen Kutusu bölümünden açabilirsin.",
 ) {
-    category("Inbox")
+    category("Gelen Kutusu")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

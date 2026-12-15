@@ -22,13 +22,11 @@ import app.morphe.patches.tiktok.shared.PatcherMath
 
 @Suppress("unused")
 val p2pRelayBlockerPatch = patch(
-    name = "Block P2P video relay",
-    description = "Removes the files TikTok uses to pass videos on to other viewers through " +
-        "your phone's internet connection. The app gets about 4.5 MB smaller. It's built in while " +
-        "patching, so only patching again without it brings them back.",
+    name = "P2P video aktarımını engelle",
+    description = "TikTok'un videoları senin internet bağlantın üzerinden diğer izleyicilere aktarmak için kullandığı dosyaları kaldırır. Uygulama yaklaşık 4,5 MB küçülür. Yama sırasında uygulanır; geri getirmek için bu yama olmadan yeniden yamalaman gerekir.",
     default = false,
 ) {
-    category("Performance")
+    category("Performans")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(buildChoicePatch(BuildChoice.P2P))
 
@@ -59,13 +57,11 @@ val p2pRelayBlockerPatch = patch(
 
 @Suppress("unused")
 val coreAssetDebloatPatch = patch(
-    name = "Remove content credential and card scanner assets",
-    description = "Removes TikTok's payment card scanner and content credential files, saving " +
-        "about 11 MB of storage. Anything in TikTok that needs them may stop working. Only " +
-        "patching again without it brings them back.",
+    name = "İçerik kimlik bilgisi ve kart tarayıcı dosyalarını kaldır",
+    description = "TikTok'un ödeme kartı tarayıcısı ve içerik kimlik bilgisi dosyalarını kaldırarak yaklaşık 11 MB depolama alanı kazandırır. Bunlara ihtiyaç duyan TikTok özellikleri çalışmayı durdurabilir. Geri getirmek için bu yama olmadan yeniden yamalaman gerekir.",
     default = false,
 ) {
-    category("Performance")
+    category("Performans")
     compatibleWith(*AppCompatibilities.tiktok())
     // The guard keeps the content credential service from loading the emptied C2PA library
     // when a comment reply opens the photo picker (#211).
@@ -105,20 +101,18 @@ val coreAssetDebloatPatch = patch(
 
 @Suppress("unused")
 val languagePackPurgerPatch = patch(
-    name = "Remove unused language packs",
-    description = "Removes the app languages you don't list in this patch's options, saving " +
-        "up to about 26 MB of storage. English is always kept. With no list it keeps them all. " +
-        "Only patching again brings removed ones back.",
+    name = "Kullanılmayan dil paketlerini kaldır",
+    description = "Bu yamanın seçeneklerinde listelemediğin uygulama dillerini kaldırarak yaklaşık 26 MB'a kadar depolama alanı kazandırır. İngilizce her zaman korunur. Liste boş bırakılırsa tüm diller korunur. Kaldırılanları geri getirmek için yeniden yamalaman gerekir.",
     default = false,
 ) {
-    category("Performance")
+    category("Performans")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(buildChoicePatch(BuildChoice.LANGUAGES))
     val targetLocales by stringOption(
         key = "locales",
-        title = "Languages to keep",
-        description = "The languages to keep, as short codes separated by commas, like en, es, " +
-            "pt, fr or de. Type all to keep every language. English is always kept.",
+        title = "Korunacak diller",
+        description = "Korunacak dillerin virgülle ayrılmış kısa kodları, örneğin tr, en, de veya " +
+            "es. Tüm dilleri korumak için all yazın. İngilizce her zaman korunur.",
         // Keep native translations unless the user chooses which languages to remove (#67).
         default = "all",
         required = false,
@@ -157,13 +151,11 @@ val languagePackPurgerPatch = patch(
 
 @Suppress("unused")
 val studioCreationDebloatPatch = patch(
-    name = "Remove creation tools",
-    description = "Removes two effects engine libraries TikTok doesn't load for the camera, effects, " +
-        "Retouch or the video editor, saving about 45 MB. Those all keep working. If a creation " +
-        "tool ever closes TikTok, repatch without this one.",
+    name = "Oluşturma araçlarını kaldır",
+    description = "TikTok'un kamera, efektler, Rötuş veya video düzenleyici için yüklemediği iki efekt motoru kütüphanesini kaldırarak yaklaşık 45 MB yer kazandırır. Bu araçlar çalışmaya devam eder. Bir oluşturma aracı TikTok'u kapatırsa bu yama olmadan yeniden yamala.",
     default = false,
 ) {
-    category("Performance")
+    category("Performans")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(buildChoicePatch(BuildChoice.CREATION))
 
@@ -187,13 +179,11 @@ val studioCreationDebloatPatch = patch(
 
 @Suppress("unused")
 val liveStreamSuiteOptimizerPatch = patch(
-    name = "Remove LIVE extras",
-    description = "Removes the script for games inside LIVEs and turns off animated gift effects. " +
-        "It saves very little space. The catch: LIVE games and animated gifts may stop working. " +
-        "Co-hosting, joining a LIVE as a guest, invitations and battle scores aren't touched.",
+    name = "CANLI ekstralarını kaldır",
+    description = "CANLI yayınların içindeki oyun betiklerini kaldırır ve hareketli hediye efektlerini kapatır. Çok az alan kazandırır. Dikkat: CANLI oyunları ve hareketli hediyeler çalışmayı durdurabilir. Ortak yayın, konuk olarak katılma, davetler ve düello puanlarına dokunulmaz.",
     default = false,
 ) {
-    category("Performance")
+    category("Performans")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(buildChoicePatch(BuildChoice.LIVE), liveGiftEffectOptimizerPatch)
 
@@ -214,14 +204,11 @@ val liveStreamSuiteOptimizerPatch = patch(
 
 @Suppress("unused")
 val voiceToolsDebloatPatch = patch(
-    name = "Remove voice tools",
-    description = "Removes TikTok's speech recognition files, saving about 16 MB of storage. The " +
-        "catch: voice search, naming a song by listening, talking to TikTok's AI assistant and " +
-        "TikTok's music check on videos you post all stop working. Only patching again without it " +
-        "brings them back.",
+    name = "Ses araçlarını kaldır",
+    description = "TikTok'un konuşma tanıma dosyalarını kaldırarak yaklaşık 16 MB depolama alanı kazandırır. Dikkat: sesli arama, dinleyerek şarkı bulma, TikTok yapay zeka asistanıyla konuşma ve yüklediğin videolardaki müzik kontrolü çalışmayı durdurur. Geri getirmek için bu yama olmadan yeniden yamalaman gerekir.",
     default = false,
 ) {
-    category("Performance")
+    category("Performans")
     compatibleWith(*AppCompatibilities.tiktok())
     // The guard keeps TikTok's speech engine from loading the emptied libraries the first time
     // anything asks for it (#213).

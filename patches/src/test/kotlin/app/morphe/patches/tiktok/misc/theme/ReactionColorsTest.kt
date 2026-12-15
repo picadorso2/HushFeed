@@ -168,8 +168,8 @@ class ReactionColorsTest {
             assertTrue(refusal.message, refusal.message!!.contains("TikTok 47.6.3") && refusal.message!!.contains("Like color"))
         }
         assertEquals(LIKE_FILES.keys, SAVE_FILES.keys)
-        assertEquals(TIKTOK_SAVE, SAVE_PRESETS.getValue("TikTok original"))
-        assertEquals(TIKTOK_ACCENT, LIKE_PRESETS.getValue("TikTok original"))
+        assertEquals(TIKTOK_SAVE, SAVE_PRESETS.getValue("TikTok orijinali"))
+        assertEquals(TIKTOK_ACCENT, LIKE_PRESETS.getValue("TikTok orijinali"))
         assertNotNull(checkedAccent("#ff8b5cf6", "Save color"))
         try {
             checkedAccent("#8b5cf680", "Save color")

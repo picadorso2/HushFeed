@@ -35,74 +35,73 @@ internal const val TIKTOK_ACCENT = "#FE2C55"
  * The option's presets, in the order Manager lists them. Each is dark enough that the white label
  * TikTok puts on a primary button keeps at least 3:1 contrast, as its own red does (3.7:1).
  */
+internal val ACCENT_PICK_KEYS: Map<String, String> = linkedMapOf(
+    "tiktok" to TIKTOK_ACCENT,
+    "blue" to "#2D7FF9",
+    "green" to "#1DA153",
+    "purple" to "#8B5CF6",
+    "orange" to "#F26411",
+    "teal" to "#0F9E8E",
+)
+
 internal val ACCENT_PRESETS: Map<String, String> = linkedMapOf(
-    "TikTok original" to TIKTOK_ACCENT,
-    "Blue" to "#2D7FF9",
-    "Green" to "#1DA153",
-    "Purple" to "#8B5CF6",
-    "Orange" to "#F26411",
-    "Teal" to "#0F9E8E",
+    "TikTok orijinali" to TIKTOK_ACCENT,
+    "Mavi" to "#2D7FF9",
+    "Yeşil" to "#1DA153",
+    "Mor" to "#8B5CF6",
+    "Turuncu" to "#F26411",
+    "Deniz mavisi" to "#0F9E8E",
 )
 
 @Suppress("unused")
 val accentColorPatch = resourcePatch(
-    name = "Accent color",
-    description = "Swaps the red of TikTok's main buttons and red text for blue, green, purple, " +
-        "orange, teal or a color code you type in this patch's options, or for the color of the " +
-        "phone's wallpaper theme on Android 12 and up. Unread dots and counts change with it. " +
-        "Warnings stay red, and so can icons with the red drawn in. The feed's like heart and save " +
-        "bookmark can take colors of their own. The buttons and red text can switch between " +
-        "TikTok's red, the five colors and a color of your own later in Hushfeed settings > App, " +
-        "without patching again, and so can the follow plus, the unread dots, the like heart, the " +
-        "save bookmark and the text on Lynx pages.",
+    name = "Vurgu rengi",
+    description = "TikTok'un ana düğmelerindeki ve kırmızı metinlerindeki kırmızıyı mavi, yeşil, mor, turuncu, deniz mavisi, yama seçeneklerine yazdığın bir renk kodu veya Android 12 ve üzerinde telefonun duvar kağıdı temasının rengiyle değiştirir. Okunmamış noktalar ve sayılar da bununla birlikte değişir. Uyarılar ve içine kırmızı çizilmiş simgeler kırmızı kalabilir. Akıştaki beğeni kalbi ve kaydetme yer imi kendi renklerini alabilir. Düğmeler, kırmızı metinler, takip artısı, okunmamış noktalar, beğeni kalbi, kaydetme yer imi ve Lynx sayfalarındaki metinler daha sonra yeniden yamalamadan Hushfeed ayarları > Uygulama üzerinden değiştirilebilir.",
     default = false,
 ) {
-    category("Interface")
+    category("Arayüz")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(buildDetailsPatch)
     val accent by colorOption(
         key = "accentColor",
         default = TIKTOK_ACCENT,
-        title = "Accent color",
-        description = "Pick a preset, or type a solid color code like #2D7FF9. TikTok original " +
-            "leaves the red as it is. TikTok's lighter and darker reds follow the color you pick.",
+        title = "Vurgu rengi",
+        description = "Bir hazır renk seçin veya #2D7FF9 gibi düz bir renk kodu yazın. TikTok " +
+            "orijinali kırmızıyı olduğu gibi bırakır. TikTok'un açık ve koyu kırmızı tonları seçtiğiniz rengi izler.",
         values = ACCENT_PRESETS,
     )
     val likeColor by colorOption(
         key = "likeColor",
         default = TIKTOK_ACCENT,
-        title = "Like color",
-        description = "The heart on a video you liked, in the feed and in its tap animation. " +
-            "TikTok original leaves it red. It works in light, dark and AMOLED alike, with or " +
-            "without a new accent.",
+        title = "Beğeni rengi",
+        description = "Beğendiğiniz videodaki kalp simgesi (akışta ve dokunma animasyonunda). " +
+            "TikTok orijinali kırmızı bırakır. Açık, koyu ve AMOLED modlarda aynı şekilde çalışır.",
         values = LIKE_PRESETS,
     )
     val saveColor by colorOption(
         key = "saveColor",
         default = TIKTOK_SAVE,
-        title = "Save color",
-        description = "The bookmark on a video you saved to Favorites, in the feed and in its " +
-            "animation. TikTok original leaves it yellow.",
+        title = "Kaydetme rengi",
+        description = "Favorilere eklediğiniz videodaki yer imi simgesi (akışta ve animasyonunda). " +
+            "TikTok orijinali sarı bırakır.",
         values = SAVE_PRESETS,
     )
     val followWallpaper by booleanOption(
         key = "followWallpaper",
         default = false,
-        title = "Follow the wallpaper",
-        description = "On Android 12 and up, buttons and red text take the color of the phone's " +
-            "wallpaper theme and change when the wallpaper does, and the color above is not used. " +
-            "Android 11 and older keep TikTok's red. The soft see-through reds stay as they are.",
+        title = "Duvar kağıdını takip et",
+        description = "Android 12 ve üzerinde düğmeler ile kırmızı metinler telefonun duvar kağıdı " +
+            "temasının rengini alır ve duvar kağıdı değiştikçe değişir; yukarıdaki renk kullanılmaz. " +
+            "Android 11 ve öncesinde TikTok kırmızısı kalır.",
         required = false,
     )
     val inAppPicker by booleanOption(
         key = "inAppPicker",
         default = true,
-        title = "Picker in Hushfeed settings",
-        description = "Adds Accent color, Lynx text color, Like color and Save color to Hushfeed " +
-            "settings > App, so the buttons, the red text, the follow plus, the unread dots, the text " +
-            "on Lynx pages, the like heart and the save bookmark can take TikTok's red, one of the five " +
-            "colors or a color of your own without patching again. Turn this off if a 32-bit Morphe " +
-            "Manager runs out of memory: the colors above then stay.",
+        title = "Hushfeed ayarlarında renk seçici",
+        description = "Hushfeed ayarları > Uygulama bölümüne Vurgu rengi, Lynx metin rengi, " +
+            "Beğeni rengi ve Kaydetme rengi seçeneklerini ekler, böylece yeniden yamalamadan " +
+            "değiştirebilirsiniz. 32-bit Morphe Manager bellek yetersizliği verirse kapatın.",
         required = false,
     )
     // The text on Lynx pages, the search page's suggested words among them, carries its own colors

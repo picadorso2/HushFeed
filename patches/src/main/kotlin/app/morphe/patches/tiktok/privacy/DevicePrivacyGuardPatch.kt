@@ -195,14 +195,10 @@ private fun answerReads(
 
 @Suppress("unused")
 val devicePrivacyGuardPatch = bytecodePatch(
-    name = "Device privacy guard",
-    description = "Stops TikTok reading what you copied and gives it a blank advertising ID. " +
-        "Can also hide a VPN connection and root status with details about root tools, " +
-        "and give TikTok a new device identity. " +
-        "Each switch starts off in Hushfeed settings > Privacy. Changing Hide root needs a restart. " +
-        "TikTok can see a new device identity.",
+    name = "Cihaz gizlilik koruması",
+    description = "TikTok'un panodan kopyaladıklarını okumasını durdurur ve boş bir reklam kimliği verir. Ayrıca VPN bağlantısını ve root araçlarıyla ilgili ayrıntılarla birlikte root durumunu gizleyebilir, TikTok'a yeni bir cihaz kimliği verebilir. Her anahtar Hushfeed ayarları > Gizlilik bölümünde kapalı başlar. Root gizlemeyi değiştirmek yeniden başlatma gerektirir. Yeni cihaz kimliğini TikTok görebilir.",
 ) {
-    category("Privacy")
+    category("Gizlilik")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

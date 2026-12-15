@@ -25,20 +25,18 @@ internal const val MAX_APP_NAME = 50
 
 @Suppress("unused")
 val changeAppNamePatch = patch(
-    name = "Change app name",
-    description = "Shows a name you choose under the app icon, so the patched TikTok is easy " +
-        "to tell apart from another copy. Type the name in this patch's options. Inside the app " +
-        "it still says TikTok.",
+    name = "Uygulama adını değiştir",
+    description = "Yamalı TikTok'u diğer kopyalardan kolayca ayırt edebilmen için uygulama simgesinin altında seçtiğin bir adı gösterir. Adı bu yamanın seçeneklerine yaz. Uygulamanın içinde yine TikTok yazar.",
     default = false,
 ) {
-    category("Interface")
+    category("Arayüz")
     compatibleWith(*AppCompatibilities.tiktokAndLite())
     dependsOn(buildDetailsPatch)
     val appName by stringOption(
         key = "appName",
         default = "Hushfeed",
-        title = "App name",
-        description = "The name shown under the app icon, up to $MAX_APP_NAME characters.",
+        title = "Uygulama adı",
+        description = "Uygulama simgesinin altında gösterilecek ad, en fazla $MAX_APP_NAME karakter.",
         required = true,
     )
 
@@ -54,13 +52,13 @@ val changeAppNamePatch = patch(
 /** The name as it will be written, or a refusal that says what to change. */
 internal fun checkedAppName(raw: String?): String {
     val name = raw?.trim().orEmpty()
-    if (name.isEmpty()) throw PatchException("Change app name: type the name to show in this patch's options.")
+    if (name.isEmpty()) throw PatchException("Uygulama adını değiştir: bu yamanın seçeneklerine gösterilecek adı yazın.")
     // Android reads a label that starts with either as a resource reference, not as text.
     if (name.startsWith("@") || name.startsWith("?")) {
-        throw PatchException("Change app name: the name can't start with @ or ?.")
+        throw PatchException("Uygulama adını değiştir: ad @ veya ? ile başlayamaz.")
     }
     if (name.length > MAX_APP_NAME) {
-        throw PatchException("Change app name: the name is ${name.length} characters, and the limit is $MAX_APP_NAME.")
+        throw PatchException("Uygulama adını değiştir: ad ${name.length} karakter, sınır $MAX_APP_NAME karakterdir.")
     }
     return name
 }

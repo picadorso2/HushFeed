@@ -23,13 +23,11 @@ private const val FEATURE_CONTROLS_DESCRIPTOR =
 
 @Suppress("unused")
 val disableLongPressQuickSharePatch = bytecodePatch(
-    name = "Disable the long press quick share",
-    description = "Stops a long press on Share from opening TikTok's quick share, so you " +
-        "don't send a video by accident. Starts off. Turn it on in Hushfeed settings > Feed " +
-        "screen.",
+    name = "Uzun basarak hızlı paylaşımı kapat",
+    description = "Paylaş düğmesine uzun basıldığında TikTok'un hızlı paylaşım menüsünün açılmasını durdurur, böylece yanlışlıkla video göndermezsin. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Interaction")
+    category("Etkileşim")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

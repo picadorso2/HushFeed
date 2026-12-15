@@ -579,33 +579,33 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
     }
 
     protected CharSequence initializationErrorTitle(@Nullable Context context) {
-        return "Settings couldn't open";
+        return "Ayarlar açılamadı";
     }
 
     protected CharSequence initializationErrorSummary(@Nullable Context context) {
-        return "Try again, or go back to TikTok.";
+        return "Tekrar deneyin veya TikTok'a geri dönün.";
     }
 
     protected CharSequence initializationBackLabel(@Nullable Context context) {
-        return "Back";
+        return "Geri";
     }
 
     protected CharSequence initializationRetryLabel(@Nullable Context context) {
-        return "Retry";
+        return "Yeniden dene";
     }
 
     protected CharSequence preferenceChangeRecoveredMessage(@Nullable Context context) {
-        return "The setting couldn't finish updating. Its saved value is shown.";
+        return "Ayar güncellemesi tamamlanamadı. Kayıtlı değer gösteriliyor.";
     }
 
     protected CharSequence preferenceChangeRecoveryFailedMessage(@Nullable Context context) {
-        return "Settings couldn't refresh completely. Reopen settings and try again.";
+        return "Ayarlar tamamen yenilenemedi. Ayarları kapatıp tekrar deneyin.";
     }
 
     public static void showRestartDialog(Context context) {
         Utils.verifyOnMainThread();
         CharSequence message = savedMessage == null
-                ? "Saved. Restart TikTok to apply this change."
+                ? "Kaydedildi. Bu değişikliği uygulamak için TikTok'u yeniden başlatın."
                 : savedMessage;
         RestartFeedbackPresenter presenter = restartFeedbackPresenter;
         if (presenter != null) {

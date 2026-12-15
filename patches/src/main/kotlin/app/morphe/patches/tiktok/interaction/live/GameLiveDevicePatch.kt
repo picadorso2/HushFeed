@@ -58,12 +58,10 @@ internal fun MutableMethod.reportGameLiveSetup() {
 
 @Suppress("unused")
 val gameLiveDevicePatch = bytecodePatch(
-    name = "Report a newer phone to game LIVE",
-    description = "Tells TikTok's LIVE server you have a newer phone while you set up a LIVE, so a " +
-        "game LIVE can offer qualities it holds back from some phones. Starts off. Turn it on in " +
-        "Hushfeed settings > App.",
+    name = "Oyun CANLI yayınına daha yeni bir telefon bildir",
+    description = "Bir CANLI yayın kurarken TikTok'un CANLI sunucusuna daha yeni bir telefonun olduğunu söyler, böylece oyun yayınında bazı telefonlardan gizlenen kalite seçenekleri açılır. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
 ) {
-    category("Interface")
+    category("Arayüz")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

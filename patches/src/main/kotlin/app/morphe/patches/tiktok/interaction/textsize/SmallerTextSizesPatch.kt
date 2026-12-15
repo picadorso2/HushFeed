@@ -29,12 +29,10 @@ import app.morphe.util.addInstruction
  */
 @Suppress("unused")
 val smallerTextSizesPatch = bytecodePatch(
-    name = "Smaller text sizes",
-    description = "Adds three stops below the smallest size on TikTok's own Text size slider, " +
-        "for smaller text and more on screen. Starts off. Turn it on in Hushfeed settings > App, " +
-        "then pick a stop in Settings and privacy > Accessibility > Text size and restart TikTok.",
+    name = "Daha küçük metin boyutları",
+    description = "TikTok'un kendi Metin boyutu kaydırıcısının en küçük boyutunun altına üç kademe daha ekler, böylece metinler ve arayüz daha küçük olur ve ekrana daha fazla içerik sığar. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden aç, ardından Ayarlar ve gizlilik > Erişilebilirlik > Metin boyutu içinden bir kademe seçip TikTok'u yeniden başlat.",
 ) {
-    category("Interface")
+    category("Arayüz")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

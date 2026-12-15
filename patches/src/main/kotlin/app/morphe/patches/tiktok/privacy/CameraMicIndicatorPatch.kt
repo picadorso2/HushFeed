@@ -47,12 +47,10 @@ private val MIC_STOP = setOf(
 
 @Suppress("unused")
 val cameraMicIndicatorPatch = bytecodePatch(
-    name = "Camera and microphone indicator",
-    description = "Shows a small mark in the top corner while TikTok is using the camera or " +
-        "microphone, so you always know when it is. Starts off. Turn it on in Hushfeed settings > " +
-        "Privacy.",
+    name = "Kamera ve mikrofon göstergesi",
+    description = "TikTok kamerayı veya mikrofonu kullanırken üst köşede küçük bir işaret gösterir, böylece ne zaman kullandığını her zaman bilirsin. Başlangıçta kapalıdır. Hushfeed ayarları > Gizlilik bölümünden açabilirsin.",
 ) {
-    category("Privacy")
+    category("Gizlilik")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktokAndLite())
 

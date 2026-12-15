@@ -134,13 +134,11 @@ private object SimSpoofTargetFingerprint : Fingerprint(
 
 @Suppress("unused")
 val simSpoofPatch = bytecodePatch(
-    name = "SIM spoof",
-    description = "Makes TikTok see the SIM country and carrier you choose. It may not change " +
-        "your region, since TikTok also goes by your internet connection and account. Starts off. " +
-        "Turn it on in Hushfeed settings > Region. TikTok can see this one.",
+    name = "SIM sahteciliği",
+    description = "TikTok'un seçtiğin SIM ülkesini ve operatörünü görmesini sağlar. TikTok internet bağlantına ve hesabına da baktığı için bölgeni tek başına değiştirmeyebilir. Başlangıçta kapalıdır. Hushfeed ayarları > Bölge bölümünden açabilirsin. TikTok bunu görebilir.",
     default = true,
 ) {
-    category("Settings")
+    category("Ayarlar")
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,

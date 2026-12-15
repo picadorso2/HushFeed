@@ -33,12 +33,10 @@ import app.morphe.util.findMutableMethodOf
  */
 @Suppress("unused")
 val uiScalePatch = bytecodePatch(
-    name = "UI scale",
-    description = "Makes TikTok's whole interface smaller, text and buttons alike, so more fits " +
-        "on screen. Starts at 100%, which changes nothing. Pick a size in Hushfeed settings > " +
-        "App, then restart TikTok.",
+    name = "Arayüz ölçeği",
+    description = "TikTok'un tüm arayüzünü (metinler ve düğmeler dahil) küçültür, böylece ekrana daha fazla içerik sığar. %100 ile başlar ve hiçbir şeyi değiştirmez. Hushfeed ayarları > Uygulama bölümünden bir boyut seçip TikTok'u yeniden başlat.",
 ) {
-    category("Interface")
+    category("Arayüz")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

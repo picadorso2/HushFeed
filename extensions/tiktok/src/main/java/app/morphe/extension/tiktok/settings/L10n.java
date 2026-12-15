@@ -302,14 +302,14 @@ public final class L10n {
      */
     static String pickedLanguage(Context context) {
         if (context == null) {
-            return null;
+            return "tr";
         }
         String picked;
         try {
             picked = context.getSharedPreferences(Setting.PREFERENCES_NAME, Context.MODE_PRIVATE)
-                    .getString(PICK_KEY, null);
+                    .getString(PICK_KEY, "tr");
         } catch (RuntimeException notReadable) {
-            return null;
+            return "tr";
         }
         for (int index = 1; index < PICK_VALUES.length; index++) {
             if (PICK_VALUES[index].equals(picked)) {

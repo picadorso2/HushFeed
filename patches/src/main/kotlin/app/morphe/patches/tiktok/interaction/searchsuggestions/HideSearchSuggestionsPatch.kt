@@ -388,12 +388,10 @@ internal fun MutableMethod.watchSearchPage() {
  */
 @Suppress("unused")
 val hideSearchSuggestionsPatch = bytecodePatch(
-    name = "Hide search suggestions",
-    description = "Hides the searches TikTok suggests before you type, and can hide the " +
-        "Popular LIVE list and the search rewards banner. Your own search history stays. Starts " +
-        "off. Turn it on in Hushfeed settings > App.",
+    name = "Arama önerilerini gizle",
+    description = "Yazmaya başlamadan önce TikTok'un önerdiği aramaları gizler; Popüler CANLI listesini ve arama ödülleri bandını da gizleyebilir. Kendi arama geçmişin kalır. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
 ) {
-    category("Search")
+    category("Arama")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

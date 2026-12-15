@@ -89,12 +89,11 @@ internal fun MutableMethod.raiseSavedStickersFirstRead() {
 
 @Suppress("unused")
 val loadAllSavedStickersPatch = bytecodePatch(
-    name = "Load all saved stickers",
-    description = "Loads every sticker you saved in one go when you open the sticker panel, " +
-        "instead of the first 100. Works as soon as you patch it in, with no switch.",
+    name = "Tüm kayıtlı çıkartmaları yükle",
+    description = "Çıkartma panelini açtığında ilk 100 yerine kaydettiğin tüm çıkartmaları tek seferde yükler. Yama uygulandığı anda anahtar olmadan çalışır.",
     default = true,
 ) {
-    category("Comments")
+    category("Yorumlar")
     dependsOn(sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

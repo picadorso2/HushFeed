@@ -63,12 +63,11 @@ private object ScreenCaptureCallbackFingerprint : Fingerprint(
  */
 @Suppress("unused")
 val antiRecordingPatch = bytecodePatch(
-    name = "Disable screen capture detection",
-    description = "Stops TikTok from noticing and reacting when you take a screenshot or " +
-        "record the screen. Works as soon as you patch it in, with no switch.",
+    name = "Ekran görüntüsü algılamasını devre dışı bırak",
+    description = "TikTok'un ekran görüntüsü aldığını veya ekran kaydı yaptığını fark edip tepki vermesini durdurur. Yama uygulandığı anda anahtar olmadan çalışır.",
     default = true,
 ) {
-    category("Downloads")
+    category("İndirmeler")
     // Only so Build details can list it: the patch itself runs no extension code.
     dependsOn(sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktokAndLite())

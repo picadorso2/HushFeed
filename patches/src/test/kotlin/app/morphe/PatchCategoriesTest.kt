@@ -17,8 +17,8 @@ import org.junit.Test
 class PatchCategoriesTest {
     /** One name per group, and no more than fits on a phone screen without scrolling. */
     private val taxonomy = setOf(
-        "Feed", "Playback", "Comments", "Downloads", "Interaction", "Interface",
-        "Inbox", "Privacy", "Search", "Settings", "Performance",
+        "Akış", "Oynatma", "Yorumlar", "İndirmeler", "Etkileşim", "Arayüz",
+        "Gelen Kutusu", "Gizlilik", "Arama", "Ayarlar", "Performans",
     )
 
     private fun shippedPatches() = run {

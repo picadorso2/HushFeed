@@ -26,13 +26,11 @@ private const val HOLD_PULL_GUARD = "Lapp/morphe/extension/tiktok/speed/HoldPull
 
 @Suppress("unused")
 val longPressSpeedLockPatch = bytecodePatch(
-    name = "Hold-and-slide 2x lock",
-    description = "Turns on TikTok's own gesture where you hold a video, slide down and let " +
-        "go to keep it playing fast without holding. Starts off. Turn it on in Hushfeed settings " +
-        "> Feed screen.",
+    name = "Basılı tut ve kaydır 2x kilidi",
+    description = "Bir videoya basılı tutup aşağı kaydırıp bıraktığında parmağını tutmadan hızlı oynatmaya devam etmeni sağlayan TikTok hareketini açar. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Playback")
+    category("Oynatma")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

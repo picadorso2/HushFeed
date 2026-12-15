@@ -303,7 +303,7 @@ public class UpdateNoticeTest {
             // Robolectric only refuses an activity it can't resolve once it's asked to.
             shadowOf(activity.getApplication()).checkActivities(true);
             Intent page = new Intent(Intent.ACTION_VIEW,
-                    Uri.parse("https://github.com/SysAdminDoc/HushFeed/releases/tag/v0.82.0"));
+                    Uri.parse("https://github.com/picadorso2/HushFeed/releases/tag/v0.82.0"));
             ResolveInfo browser = new ResolveInfo();
             browser.activityInfo = new ActivityInfo();
             browser.activityInfo.packageName = "com.example.browser";

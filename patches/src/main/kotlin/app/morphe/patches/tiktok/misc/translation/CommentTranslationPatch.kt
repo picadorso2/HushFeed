@@ -165,15 +165,11 @@ private fun ClassDef.holdsResultsAndTask(): Boolean {
 
 @Suppress("unused")
 val commentTranslationPatch = bytecodePatch(
-    name = "Translate comments",
-    description = "Translates comments as they load, using TikTok's own translator, so you " +
-        "don't have to tap Translate on each one. Starts off. Turn it on in Hushfeed settings > " +
-        "Comments, where more rows list languages TikTok's automatic translation should leave alone, " +
-        "keep videos in the language they were made in, pick the language translations come out in, " +
-        "and add TikTok's translate button beside the comment count.",
+    name = "Yorumları çevir",
+    description = "Her birinde Çevir'e dokunmana gerek kalmadan yorumları yüklenirken TikTok'un kendi çevirmeniyle çevirir. Başlangıçta kapalıdır. Hushfeed ayarları > Yorumlar bölümünden açabilirsin; buradaki ek satırlarla otomatik çevirinin dokunmayacağı dilleri seçebilir, videoları kendi dilinde tutabilir, çeviri dilini belirleyebilir ve yorum sayısının yanına çeviri düğmesi ekleyebilirsin.",
     default = true,
 ) {
-    category("Comments")
+    category("Yorumlar")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

@@ -474,12 +474,10 @@ private val pictureInPictureManifestPatch = patch {
 
 @Suppress("unused")
 val pictureInPicturePatch = bytecodePatch(
-    name = "Picture-in-picture",
-    description = "Keeps the video playing in a small window when you leave TikTok, so you " +
-        "can keep watching while you use other apps. Starts off. Turn it on in Hushfeed settings " +
-        "> Playback.",
+    name = "Resim içinde resim (PiP)",
+    description = "TikTok'tan çıktığında videoyu küçük bir pencerede oynatmaya devam eder, böylece diğer uygulamaları kullanırken izlemeye devam edebilirsin. Başlangıçta kapalıdır. Hushfeed ayarları > Oynatma bölümünden açabilirsin.",
 ) {
-    category("Playback")
+    category("Oynatma")
     // The player layer hook tells TikTok's LIVE window what size the LIVE player draws at (#554).
     dependsOn(settingsPatch, sharedExtensionPatch, sessionPlaybackBridgePatch, pictureInPictureManifestPatch, playerLayerPatch)
     compatibleWith(*AppCompatibilities.tiktok())

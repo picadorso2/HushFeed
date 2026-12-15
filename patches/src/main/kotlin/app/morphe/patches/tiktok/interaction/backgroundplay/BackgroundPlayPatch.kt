@@ -259,13 +259,10 @@ internal fun List<Instruction>.readsKevaBoolean(index: Int, key: String): Boolea
 
 @Suppress("unused")
 val backgroundPlayPatch = bytecodePatch(
-    name = "Keep playing in the background",
-    description = "Keeps the video playing when you leave TikTok or turn the screen off, with " +
-        "a notification to pause it. It can also start the video over when it ends. Handy for " +
-        "music and talks. If you only want it on some videos, a second switch adds TikTok's own row to the long-press menu. " +
-        "TikTok Lite gets the main switch and a notification of Hushfeed's own. Starts off. Turn it on in Hushfeed settings > Playback, then restart TikTok.",
+    name = "Arka planda oynatmaya devam et",
+    description = "TikTok'tan çıktığında veya ekranı kapattığında duraklatma bildirimiyle videoyu oynatmayı sürdürür. Video bittiğinde baştan da başlatabilir. Müzik ve sohbetler için kullanışlıdır. Yalnızca bazı videolarda istersen ikinci bir anahtar uzun basma menüsüne TikTok'un kendi satırını ekler. TikTok Lite'ta ana anahtar ve Hushfeed'in kendi bildirimi gelir. Başlangıçta kapalıdır. Hushfeed ayarları > Oynatma bölümünden açıp TikTok'u yeniden başlat.",
 ) {
-    category("Playback")
+    category("Oynatma")
     dependsOn(settingsPatch, sharedExtensionPatch, liteBackgroundPlayManifestPatch)
     compatibleWith(*AppCompatibilities.tiktokAndLite())
 

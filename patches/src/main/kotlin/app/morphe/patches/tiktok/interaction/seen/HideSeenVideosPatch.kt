@@ -35,13 +35,10 @@ private object PlayerProgressFingerprint : Fingerprint(
  */
 @Suppress("unused")
 val hideSeenVideosPatch = bytecodePatch(
-    name = "Hide already seen videos",
-    description = "Remembers the videos you've watched and hides them when the feed sends " +
-        "them again, so you only see new ones. It can also keep a watch history you can search " +
-        "and reopen videos from. Both stay on your phone. Starts off. Turn them on in Hushfeed " +
-        "settings > Feed filter.",
+    name = "Daha önce görülen videoları gizle",
+    description = "İzlediğin videoları hatırlar ve akış bunları tekrar gönderdiğinde gizler, böylece yalnızca yeni videolar görürsün. Ayrıca arama yapıp videoları yeniden açabileceğin bir yerel izleme geçmişi de tutabilir. İkisi de yalnızca telefonunda kalır. Başlangıçta kapalıdır. Hushfeed ayarları > Akış filtresi bölümünden açabilirsin.",
 ) {
-    category("Feed")
+    category("Akış")
     dependsOn(settingsPatch, sharedExtensionPatch, feedFilterPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

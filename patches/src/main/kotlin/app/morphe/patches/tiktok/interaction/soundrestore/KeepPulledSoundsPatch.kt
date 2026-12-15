@@ -110,12 +110,10 @@ internal fun MutableMethod.passMuteAnswersThroughExtension() {
 @Suppress("unused")
 val keepPulledSoundsPatch = bytecodePatch(
     // The README table check reads this literal; PATCH carries the same text for the messages.
-    name = "Keep pulled sounds",
-    description = "Plays the sound on videos TikTok muted for copyright or because of where " +
-        "you live. TikTok may still say the sound isn't available. Starts off. Turn it on in " +
-        "Hushfeed settings > Playback.",
+    name = "Kaldırılan sesleri koru",
+    description = "TikTok'un telif hakkı veya bulunduğun bölge nedeniyle sessize aldığı videolarda sesi çalar. TikTok yine de sesin kullanılamadığını yazabilir. Başlangıçta kapalıdır. Hushfeed ayarları > Oynatma bölümünden açabilirsin.",
 ) {
-    category("Playback")
+    category("Oynatma")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

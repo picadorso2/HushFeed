@@ -196,13 +196,11 @@ internal fun ClassDef.sharePackageField(): Field? = fields.singleOrNull {
 
 @Suppress("unused")
 val copyIdsPatch = bytecodePatch(
-    name = "Copy bio and IDs",
-    description = "Lets you long-press a bio to copy it, makes the @names in a bio open those " +
-        "profiles on a tap, and adds share sheet buttons that copy a display name, username, user ID or video " +
-        "ID. On a profile card inside a LIVE room, long-press the bio or the name to copy it, long-press the username for the user ID, or tap the copy mark by the username. On by default. Turn it off in Hushfeed settings > App.",
+    name = "Biyografi ve kimlikleri kopyala",
+    description = "Kopyalamak için biyografiye uzun basmanı sağlar, biyografideki @kullanıcı adlarını dokunulabilir profil bağlantısına dönüştürür ve paylaşım menüsüne görünen ad, kullanıcı adı, kullanıcı kimliği veya video kimliği kopyalama düğmeleri ekler. Bir CANLI oda içindeki profil kartında biyografiye veya ada uzun basarak kopyalayabilir, kullanıcı adına uzun basarak kullanıcı kimliğini alabilir veya yanındaki kopyalama işaretine dokunabilirsin. Varsayılan olarak açıktır. Hushfeed ayarları > Uygulama bölümünden kapatabilirsin.",
     default = true,
 ) {
-    category("Interaction")
+    category("Etkileşim")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

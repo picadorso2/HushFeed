@@ -377,12 +377,10 @@ internal val profileGridCountPatch = bytecodePatch {
 
 @Suppress("unused")
 val showEngagementRatePatch = bytecodePatch(
-    name = "Show engagement rate",
-    description = "Shows how many people liked, commented on, shared or saved a video " +
-        "compared with how many watched it, next to the creator's name. Starts off. Turn it on in " +
-        "Hushfeed settings > Feed screen.",
+    name = "Etkileşim oranını göster",
+    description = "İzleyenlere kıyasla kaç kişinin videoyu beğendiğini, yorum yaptığını, paylaştığını veya kaydettiğini içerik üreticisinin adının yanında gösterir. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden açabilirsin.",
 ) {
-    category("Feed")
+    category("Akış")
     // The author row install and the player's current video come with the row patch, the grid
     // cell's count with the grid patch.
     dependsOn(settingsPatch, sharedExtensionPatch, authorRowPatch, profileGridCountPatch)

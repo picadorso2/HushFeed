@@ -1,118 +1,110 @@
-name: 🐞 Bug report
-description: Something in Hushfeed doesn't work the way it should.
+name: 🐞 Hata bildirimi
+description: Hushfeed'de bir şey olması gerektiği gibi çalışmıyor.
 title: "bug: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        # Hushfeed bug report
+        # Hushfeed hata bildirimi
 
-        Thanks for taking the time to report this. Before you start:
+        Sorunu bildirmeye zaman ayırdığınız için teşekkürler. Başlamadan önce:
 
-        - **Check whether it's already reported.** Search the [open and closed bug reports](https://github.com/SysAdminDoc/hushfeed/issues?q=is%3Aissue%20label%3Abug). If yours was closed and it still happens, comment on it and we'll reopen it. GitHub doesn't let the person who reported something reopen it.
-        - **Not sure it's a bug?** Ask in [Discussions](https://github.com/SysAdminDoc/hushfeed/discussions/categories/q-a) instead.
+        - **Daha önce bildirilip bildirilmediğini kontrol edin.** [Açık ve kapalı hata bildirimlerinde](https://github.com/picadorso2/HushFeed/issues?q=is%3Aissue%20label%3Abug) arama yapın.
   - type: input
     id: versions
     attributes:
-      label: Hushfeed and TikTok versions
-      description: In Hushfeed settings, tap the status beside the title to show the full status card. Copy the version line here.
-      placeholder: Version 0.88.0 for TikTok 48.2.1
+      label: Hushfeed ve TikTok sürümleri
+      description: Hushfeed ayarlarında durum kartına dokunarak tam sürüm satırını kopyalayın.
+      placeholder: Sürüm 0.88.0 - TikTok 48.2.3
     validations:
       required: true
   - type: dropdown
     id: manager
     attributes:
-      label: What did you patch TikTok with?
+      label: TikTok'u ne ile yamaladınız?
       options:
-        - Morphe Manager (the Android app)
-        - morphe-desktop (on a computer)
+        - Morphe Manager (Android uygulaması)
+        - morphe-desktop (Bilgisayar)
         - Universal ReVanced Manager
-        - Something else
+        - Başka bir araç
     validations:
       required: true
   - type: input
     id: manager_version
     attributes:
-      label: Its version
-      description: Morphe Manager shows its version in its own settings. If you picked "Something else", name the program too.
+      label: Aracın sürümü
+      description: Morphe Manager sürümünü kendi ayarlarında gösterir.
       placeholder: Morphe Manager 2.11.0
     validations:
       required: true
   - type: input
     id: device
     attributes:
-      label: Phone and Android version
-      description: Both are in your phone's Settings, under About phone.
+      label: Telefon ve Android sürümü
+      description: Telefonun Ayarlar > Telefon hakkında bölümünde bulunur.
       placeholder: Samsung Galaxy S22, Android 15
     validations:
       required: true
   - type: textarea
     id: selected_patches
     attributes:
-      label: Which patches did you select?
-      description: If you kept the manager's own selection, just say so. Otherwise list what you added or removed.
-      placeholder: The default selection, plus AMOLED dark theme.
+      label: Hangi yamaları seçtiniz?
+      description: Varsayılan seçimi kullandıysanız belirtin. Aksi halde eklediklerinizi/çıkardıklarınızı yazın.
+      placeholder: Varsayılan seçim + AMOLED koyu tema.
     validations:
       required: true
   - type: dropdown
     id: affected_surface
     attributes:
-      label: Where did it happen?
+      label: Sorun nerede yaşandı?
       options:
-        - Feed
-        - Following
-        - Search
-        - Inbox
-        - Profile
-        - Comments
-        - Downloads
-        - Share sheet
-        - Hushfeed settings
-        - Notifications
-        - Other
+        - Akış
+        - Takip Edilenler
+        - Arama
+        - Gelen Kutusu
+        - Profil
+        - Yorumlar
+        - İndirilenler
+        - Paylaşım menüsü
+        - Hushfeed ayarları
+        - Bildirimler
+        - Diğer
     validations:
       required: true
   - type: textarea
     id: bug_description
     attributes:
-      label: What went wrong?
-      description: What happened, and what did you expect to happen instead? A screenshot or a screen recording helps a lot.
+      label: Ne ters gitti?
+      description: Ne oldu ve bunun yerine ne olmasını bekliyordunuz? Ekran görüntüsü çok yardımcı olur.
       placeholder: |
-        What happened:
-        What I expected:
+        Ne oldu:
+        Ne bekliyordum:
     validations:
       required: true
   - type: textarea
     id: reproduction
     attributes:
-      label: What did you tap, in order?
-      description: Start from opening TikTok. Include every Hushfeed switch you changed before it went wrong, and say whether it still happens after you close TikTok and open it again.
+      label: Adım adım neler yaptınız?
+      description: TikTok'u açmaktan başlayarak sırayla yazın.
       placeholder: |
-        1. Opened TikTok
-        2. Turned on Hide series in Hushfeed settings > Feed filter
-        3. Opened a creator's profile
-        4. The profile showed no videos
+        1. TikTok'u açtım
+        2. Hushfeed ayarları > Akış filtresi altında bir ayarı açtım
+        3. Profil açtım
+        4. Video görünmedi
     validations:
       required: true
   - type: textarea
     id: diagnostic_report
     attributes:
-      label: Diagnostic report
-      description: |
-        This file answers most of our questions, so please add it if you can. In TikTok, open Settings and privacy > Hushfeed > Diagnostics > Export diagnostic report and choose Save full report. Then drag the file into this box. It's in your phone's Downloads folder, under Morphe. Copy quick report works too: paste it here.
-        The Diagnostics controls are only there if Diagnostic tools was selected when you patched. The report is redacted, but please look it over before you post it.
+      label: Tanılama raporu (isteğe bağlı)
+      description: Duraklatma ve tanılama > Tanılama raporunu dışa aktar üzerinden kopyalayabilirsiniz.
+    validations:
+      required: false
   - type: textarea
     id: additional_context
     attributes:
-      label: Anything else?
-      description: A workaround you found, an older version where it still worked, or anything else that might help.
-  - type: checkboxes
-    id: acknowledgements
-    attributes:
-      label: Before you send it
-      options:
-        - label: I searched the open and closed bug reports and this isn't one of them.
-          required: true
-        - label: I answered every question above as well as I could.
-          required: true
+      label: Ek bilgiler
+      description: Önemli olduğunu düşündüğünüz diğer detayları ekleyin.
+    validations:
+      required: false

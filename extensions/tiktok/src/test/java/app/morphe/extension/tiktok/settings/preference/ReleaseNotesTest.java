@@ -322,7 +322,7 @@ public class ReleaseNotesTest {
                     .getNextStartedActivity();
             assertNotNull(opened);
             assertEquals(Intent.ACTION_VIEW, opened.getAction());
-            assertEquals("https://github.com/SysAdminDoc/hushfeed/blob/main/CHANGELOG.md", opened.getDataString());
+            assertEquals("https://github.com/picadorso2/HushFeed/blob/main/CHANGELOG.md", opened.getDataString());
             assertTrue(ReleaseNotes.pending(activity, newest));
             assertFalse(rowRemoved.get());
             assertEquals(null, activity.getSharedPreferences(ReleaseNotes.PREFS_NAME, Context.MODE_PRIVATE)

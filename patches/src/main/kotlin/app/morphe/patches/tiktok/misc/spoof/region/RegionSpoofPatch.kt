@@ -380,14 +380,11 @@ private object LocaleOrTimeZoneGetDefaultFingerprint : Fingerprint(
 
 @Suppress("unused")
 val regionSpoofPatch = bytecodePatch(
-    name = "Region spoof",
-    description = "Makes TikTok's region and time zone match the country you set for SIM " +
-        "spoof. It changes every region check, sign-in included, and its store region switch is " +
-        "experimental, so it isn't picked for you. Starts off. Turn it on in Hushfeed settings > " +
-        "Region. TikTok can see this one.",
+    name = "Bölge sahteciliği",
+    description = "TikTok'un bölgesini ve saat dilimini SIM sahteciliğinde belirlediğin ülkeyle eşleştirir. Giriş dahil her bölge kontrolünü değiştirir ve mağaza bölgesi anahtarı deneyseldir; bu yüzden varsayılan seçilmez. Başlangıçta kapalıdır. Hushfeed ayarları > Bölge bölümünden açabilirsin. TikTok bunu görebilir.",
     default = false,
 ) {
-    category("Settings")
+    category("Ayarlar")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(settingsPatch, simSpoofPatch)
     execute {

@@ -79,13 +79,11 @@ private object CreatorPlaylistKeyFingerprint : Fingerprint(
 @Suppress("unused")
 val enableCreatorPlaylistsPatch = bytecodePatch(
     // A literal, not PLAYLISTS_PATCH: the README and default-selection tests find patches by reading it.
-    name = "Enable creator playlists",
-    description = "Lets you turn on TikTok's own playlists, so you can group your videos into " +
-        "playlists on your profile, for accounts TikTok hasn't offered them to yet. TikTok's servers " +
-        "may still refuse to save one. Starts off. Turn it on in Hushfeed settings > App.",
+    name = "İçerik üreticisi oynatma listelerini aç",
+    description = "TikTok'un henüz sunmadığı hesaplar için profilinde videolarını oynatma listelerinde gruplayabileceğin özelliği açar. TikTok sunucuları yine de kaydetmeyi reddedebilir. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Interaction")
+    category("Etkileşim")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

@@ -126,14 +126,10 @@ private object CommentBindFingerprint : Fingerprint(
 
 @Suppress("unused")
 val doubleTapPatch = bytecodePatch(
-    name = "Double-tap controls",
-    description = "Lets a double tap on a video do nothing, open its comments, copy the link, save " +
-        "the sound or the frame on screen, name the song with Shazam, speed the video up, jump back or " +
-        "forward, or set a sleep timer instead of liking it, so you don't like videos by accident. " +
-        "Each corner of the video can get its own action too. In TikTok Lite, a double tap can do nothing " +
-        "instead of liking. Starts off. Pick an action in Hushfeed settings > Feed screen.",
+    name = "Çift dokunma kontrolleri",
+    description = "Videoya çift dokunmanın beğenmek yerine hiçbir şey yapmamasını, yorumları açmasını, bağlantıyı kopyalamasını, sesi veya ekrandaki kareyi kaydetmesini, Shazam ile şarkıyı bulmasını, videoyu hızlandırmasını, ileri/geri sarmasını veya uyku zamanlayıcısı kurmasını sağlar. Videonun her köşesine ayrı eylem de atanabilir. TikTok Lite'ta çift dokunma beğenmek yerine hiçbir şey yapmayabilir. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden bir eylem seçebilirsin.",
 ) {
-    category("Interaction")
+    category("Etkileşim")
     compatibleWith(*AppCompatibilities.tiktokAndLite())
     // The frame save the gestures offer reads the player's own layer where it draws into one.
     dependsOn(settingsPatch, sharedExtensionPatch, blockAuthorPatch, playerLayerPatch)

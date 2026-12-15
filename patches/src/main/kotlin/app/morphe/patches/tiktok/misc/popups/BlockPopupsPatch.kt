@@ -232,14 +232,11 @@ internal fun MutableMethod.returnEarlyWhen(switch: String, returning: String) {
 
 @Suppress("unused")
 val blockPopupsPatch = bytecodePatch(
-    name = "Block popups",
-    description = "Lets you stop TikTok's popups, like friend suggestions and offers. Each " +
-        "one joins a checklist after it first appears, and once ticked it won't come back. " +
-        "Sign-in, age and verification screens are never blocked. Starts off. Turn it on in " +
-        "Hushfeed settings > Feed screen.",
+    name = "Açılır pencereleri engelle",
+    description = "Arkadaş önerileri ve kampanyalar gibi TikTok açılır pencerelerini durdurmanı sağlar. Her pencere ilk kez göründükten sonra bir listeye eklenir ve işaretlediğinde bir daha çıkmaz. Giriş, yaş ve doğrulama ekranları asla engellenmez. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Feed")
+    category("Akış")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

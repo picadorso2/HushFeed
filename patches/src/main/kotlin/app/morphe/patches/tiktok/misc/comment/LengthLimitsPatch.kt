@@ -149,14 +149,11 @@ private fun MutableMethod.limitBefore(index: Int, register: Int, hook: String = 
 
 @Suppress("unused")
 val liftLengthLimitsPatch = bytecodePatch(
-    name = "Lift text length limits",
-    description = "Lets you write longer comments, repost notes and bios than the app " +
-        "normally allows, and put more hashtags in a post's caption than its cap. TikTok can " +
-        "still refuse a text that's too long or a post with too many hashtags. Starts off. Turn " +
-        "it on in Hushfeed settings > Comments.",
+    name = "Metin uzunluğu sınırlarını kaldır",
+    description = "Uygulamanın normalde izin verdiğinden daha uzun yorumlar, yeniden paylaşım notları ve biyografiler yazmanı ve gönderi açıklamasına sınırdan fazla hashtag eklemeni sağlar. TikTok sunucuları yine de çok uzun metinleri veya fazla hashtag'i reddedebilir. Başlangıçta kapalıdır. Hushfeed ayarları > Yorumlar bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Comments")
+    category("Yorumlar")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(settingsPatch, sharedExtensionPatch)
     execute {

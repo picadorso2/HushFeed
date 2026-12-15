@@ -113,13 +113,11 @@ internal fun MutableMethod.filterPanelSets() {
 
 @Suppress("unused")
 val hideTikTokStickerSetsPatch = bytecodePatch(
-    name = "Hide TikTok's sticker sets",
-    description = "Hides TikTok's own sticker sets in the sticker panel in comments and chats, " +
-        "the ones it adds for you and any from its sticker store. Sets you made stay. Starts off. " +
-        "Turn it on in Hushfeed settings > Comments.",
+    name = "TikTok'un çıkartma setlerini gizle",
+    description = "Yorum ve sohbetlerdeki çıkartma panelinde TikTok'un kendiliğinden eklediği veya çıkartma mağazasından gelen setleri gizler. Senin oluşturduğun setler kalır. Başlangıçta kapalıdır. Hushfeed ayarları > Yorumlar bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Comments")
+    category("Yorumlar")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

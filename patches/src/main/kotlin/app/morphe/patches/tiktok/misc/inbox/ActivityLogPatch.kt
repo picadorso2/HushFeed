@@ -56,13 +56,11 @@ private object ActivityStatusesReadFingerprint : Fingerprint(
 @Suppress("unused")
 val activityStatusLogPatch = bytecodePatch(
     // A literal, not ACTIVITY_LOG_PATCH: the README and default-selection tests find patches by reading it.
-    name = "Activity status log",
-    description = "Keeps a log of when TikTok showed people in your inbox as active, on this phone " +
-        "only, so you can look back at it. TikTok only shows this for people who share their " +
-        "activity status with you. Starts off. Turn it on in Hushfeed settings > Inbox.",
+    name = "Etkinlik durumu günlüğü",
+    description = "TikTok'un gelen kutundaki kişileri ne zaman aktif gösterdiğinin günlüğünü yalnızca bu telefonda tutar, böylece geriye dönüp bakabilirsin. TikTok bunu yalnızca etkinlik durumunu seninle paylaşan kişiler için gösterir. Başlangıçta kapalıdır. Hushfeed ayarları > Gelen Kutusu bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Inbox")
+    category("Gelen Kutusu")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

@@ -465,15 +465,11 @@ internal fun MutableMethod.addStickerCreatorButton() {
 
 @Suppress("unused")
 val createStickersPatch = bytecodePatch(
-    name = "Create stickers",
-    description = "Adds a Create button to the Saved page of the comment sticker panel. Pick a photo and " +
-        "it turns into one of your saved stickers. Make sticker in a video's share sheet opens TikTok's " +
-        "sticker editor for any video, or uses its cover when the editor can't open. Profiles that have " +
-        "stickers keep their Stickers tab, and it opens their sticker sets. Works as soon as you patch it " +
-        "in, with no switch.",
+    name = "Çıkartma oluştur",
+    description = "Yorum çıkartma panelindeki Kaydedilenler sayfasına Oluştur düğmesi ekler. Bir fotoğraf seçtiğinde kayıtlı çıkartmalarından birine dönüşür. Video paylaşım menüsündeki Çıkartma yap seçeneği her video için TikTok'un çıkartma düzenleyicisini açar (veya açılamazsa kapağı kullanır). Çıkartması olan profiller Çıkartmalar sekmesini korur ve çıkartma setlerini açar. Yama uygulandığı anda anahtar olmadan çalışır.",
     default = true,
 ) {
-    category("Comments")
+    category("Yorumlar")
     // The native Report carrier, for the share sheet's Make sticker (#88).
     dependsOn(sharedExtensionPatch, ownedShareActionsPatch)
     compatibleWith(*AppCompatibilities.tiktok())

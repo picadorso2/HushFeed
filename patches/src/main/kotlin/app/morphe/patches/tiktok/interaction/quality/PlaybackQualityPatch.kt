@@ -28,12 +28,10 @@ private class QualityGetter(owner: String, getter: String, result: String) : Fin
 
 @Suppress("unused")
 val playbackQualityPatch = bytecodePatch(
-    name = "Playback quality",
-    description = "Lets you choose the video quality, like highest, lowest or 720p, and set a " +
-        "lower quality for mobile data to use less data. Starts off. Pick a quality in Hushfeed " +
-        "settings > Playback.",
+    name = "Oynatma kalitesi",
+    description = "En yüksek, en düşük veya 720p gibi video kalitesini seçmeni ve daha az veri harcamak için mobil veride daha düşük bir kalite belirlemeni sağlar. Başlangıçta kapalıdır. Hushfeed ayarları > Oynatma bölümünden kalite seçebilirsin.",
 ) {
-    category("Playback")
+    category("Oynatma")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(settingsPatch, sharedExtensionPatch)
     execute {

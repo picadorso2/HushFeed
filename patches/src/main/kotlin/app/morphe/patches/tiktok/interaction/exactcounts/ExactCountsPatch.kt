@@ -164,12 +164,11 @@ internal fun Method.supporterScoreField(formatterClass: String): FieldReference?
 
 @Suppress("unused")
 val showExactCountsPatch = bytecodePatch(
-    name = "Show exact counts",
-    description = "Shows likes, comments and other counts as full numbers, like 1,234,567 " +
-        "instead of 1.2M. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+    name = "Tam sayıları göster",
+    description = "Beğeni, yorum ve diğer sayıları 1,2M yerine 1.234.567 gibi tam sayılar halinde gösterir. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Feed")
+    category("Akış")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

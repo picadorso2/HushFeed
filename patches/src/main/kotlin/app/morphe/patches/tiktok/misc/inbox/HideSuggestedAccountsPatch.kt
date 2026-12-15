@@ -38,13 +38,10 @@ private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/morphe/extension/tiktok/inb
  */
 @Suppress("unused")
 val hideSuggestedAccountsPatch = bytecodePatch(
-    name = "Hide suggested accounts",
-    description = "Hides TikTok's People you may like suggestions in the Inbox, on profiles, " +
-        "on the Friends tab and in the feed, and the Trending creators grid on an empty Following " +
-        "tab. It uses the same switch as Hide inbox items. Starts off. Turn it on in Hushfeed " +
-        "settings > Inbox.",
+    name = "Önerilen hesapları gizle",
+    description = "TikTok'un Gelen Kutusu'nda, profillerde, Arkadaşlar sekmesinde ve akışta gösterdiği Tanıyor olabileceğin kişiler önerilerini ve boş Takip Edilenler sekmesindeki Trend içerik üreticileri ızgarasını gizler. Gelen Kutusu öğelerini gizle ile aynı anahtarı kullanır. Başlangıçta kapalıdır. Hushfeed ayarları > Gelen Kutusu bölümünden açabilirsin.",
 ) {
-    category("Inbox")
+    category("Gelen Kutusu")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

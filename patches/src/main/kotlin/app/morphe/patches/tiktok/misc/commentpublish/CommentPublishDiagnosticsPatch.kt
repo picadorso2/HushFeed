@@ -92,13 +92,11 @@ internal object CommentPublishPartFingerprint : Fingerprint(
 
 @Suppress("unused")
 val commentPublishDiagnosticsPatch = bytecodePatch(
-    name = "Comment publish diagnostics",
-    description = "Adds a note to Hushfeed's diagnostic report about how far a comment got " +
-        "when it fails to post, which helps track down comments that vanish without an error. " +
-        "Works as soon as you patch it in, with no switch.",
+    name = "Yorum gönderme tanılaması",
+    description = "Bir yorum gönderilemediğinde sürecin nereye kadar ulaştığına dair Hushfeed tanılama raporuna not düşer; hata vermeden kaybolan yorumları bulmaya yardımcı olur. Yama uygulandığı anda anahtar olmadan çalışır.",
     default = true,
 ) {
-    category("Comments")
+    category("Yorumlar")
     dependsOn(sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

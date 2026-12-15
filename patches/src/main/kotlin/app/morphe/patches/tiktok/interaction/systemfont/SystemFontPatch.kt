@@ -83,13 +83,10 @@ private object WebViewPageCallbackFingerprint : Fingerprint(
 
 @Suppress("unused")
 val systemFontPatch = bytecodePatch(
-    name = "Use system font",
-    description = "Shows TikTok's text in your phone's own font, in one of 26 fonts that come " +
-        "with Hushfeed or in a .ttf or .otf font file you import, instead of TikTok's, and can " +
-        "use your phone's emoji too. Starts off. Turn it on in Hushfeed settings > App, then " +
-        "restart TikTok.",
+    name = "Sistem yazı tipini kullan",
+    description = "TikTok metinlerini kendi yazı tipi yerine telefonunun yazı tipinde, Hushfeed ile gelen 26 yazı tipinden birinde veya içe aktardığın .ttf/.otf dosyasında gösterir; telefonunun emojilerini de kullanabilir. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açıp TikTok'u yeniden başlat.",
 ) {
-    category("Interface")
+    category("Arayüz")
     dependsOn(settingsPatch, sharedExtensionPatch, builtInFontsPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

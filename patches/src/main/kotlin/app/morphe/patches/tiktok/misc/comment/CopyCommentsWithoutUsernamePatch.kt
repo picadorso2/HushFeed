@@ -74,12 +74,11 @@ internal val commentClipDataBuilderFingerprint = Fingerprint(
 
 @Suppress("unused")
 val copyCommentsWithoutUsernamePatch = bytecodePatch(
-    name = "Copy comments without username",
-    description = "When you copy a comment, you get just its text, without the username in " +
-        "front. On by default. Turn it off in Hushfeed settings > Comments.",
+    name = "Yorumları kullanıcı adı olmadan kopyala",
+    description = "Bir yorumu kopyaladığında başında kullanıcı adı olmadan yalnızca yorum metnini alırsın. Varsayılan olarak açıktır. Hushfeed ayarları > Yorumlar bölümünden kapatabilirsin.",
     default = true,
 ) {
-    category("Comments")
+    category("Yorumlar")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

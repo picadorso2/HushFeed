@@ -27,12 +27,10 @@ private const val EXTENSION_CLASS_DESCRIPTOR =
 
 @Suppress("unused")
 val commentSortControlsPatch = bytecodePatch(
-    name = "Comment sort controls",
-    description = "Shows TikTok's full comment sort menu on every video, with hot, newest, " +
-        "media and creator options, even when your account only got a cut-down version. Starts " +
-        "off. Turn it on in Hushfeed settings > Comments.",
+    name = "Yorum sıralama kontrolleri",
+    description = "Hesabına kısıtlı bir sürüm verilmiş olsa bile her videoda popüler, en yeni, medya ve içerik üreticisi seçenekleriyle tam yorum sıralama menüsünü gösterir. Başlangıçta kapalıdır. Hushfeed ayarları > Yorumlar bölümünden açabilirsin.",
 ) {
-    category("Comments")
+    category("Yorumlar")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

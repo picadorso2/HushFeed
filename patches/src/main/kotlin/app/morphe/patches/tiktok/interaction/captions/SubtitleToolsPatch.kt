@@ -42,14 +42,10 @@ private object ClearTransitionFingerprint : Fingerprint(
 
 @Suppress("unused")
 val subtitleToolsPatch = bytecodePatch(
-    name = "Subtitle tools",
-    description = "Lets you make captions bigger, change their background and keep them in " +
-        "clear display, bring back TikTok's captions switch where it's missing, skip the part of " +
-        "a video whose caption has a promo word you list, and save subtitle files with downloaded " +
-        "videos. Starts off. Turn it on in Hushfeed settings > Feed screen, Feed filter for promo " +
-        "words, and Downloads for subtitle files.",
+    name = "Altyazı araçları",
+    description = "Altyazıları büyütmeni, arka planlarını değiştirmeni, temiz ekranda da görünür tutmanı, eksik olduğu yerlerde TikTok'un altyazılar anahtarını geri getirmeni, altyazısında listelediğin reklam kelimesi geçen video bölümünü atlamanı ve indirilen videolarla birlikte altyazı dosyalarını kaydetmeni sağlar. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı, reklam kelimeleri için Akış filtresi, altyazı dosyaları için İndirilenler bölümünden açabilirsin.",
 ) {
-    category("Playback")
+    category("Oynatma")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(settingsPatch, sharedExtensionPatch, advancedDownloadsPatch, blockAuthorPatch)
     execute {

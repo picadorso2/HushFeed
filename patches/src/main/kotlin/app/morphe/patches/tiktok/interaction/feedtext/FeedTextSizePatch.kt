@@ -152,12 +152,10 @@ internal fun installFeedText() {
 
 @Suppress("unused")
 val feedTextSizePatch = bytecodePatch(
-    name = "Feed text sizes",
-    description = "Lets you make video descriptions, creator names and post dates bigger or smaller, " +
-        "or give them a color and a backdrop, so they're easier to read. Starts off. " +
-        "Pick them in Hushfeed settings > Feed screen.",
+    name = "Akış metin boyutları",
+    description = "Video açıklamalarını, içerik üreticisi adlarını ve paylaşım tarihlerini büyütmeni/küçültmeni ya da daha rahat okunmaları için renk ve arka plan vermeni sağlar. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden seçebilirsin.",
 ) {
-    category("Interface")
+    category("Arayüz")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(settingsPatch, sharedExtensionPatch)
     execute {

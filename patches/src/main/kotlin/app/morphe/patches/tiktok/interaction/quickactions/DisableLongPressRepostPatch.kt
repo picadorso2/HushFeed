@@ -20,12 +20,11 @@ private const val FEATURE_CONTROLS_DESCRIPTOR =
 
 @Suppress("unused")
 val disableLongPressRepostPatch = bytecodePatch(
-    name = "Disable the long press repost",
-    description = "Stops a long press on Like from opening TikTok's repost option, so you " +
-        "don't repost by accident. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+    name = "Uzun basarak yeniden paylaşımı kapat",
+    description = "Beğen düğmesine uzun basıldığında TikTok'un yeniden paylaşım seçeneğinin açılmasını durdurur, böylece yanlışlıkla yeniden paylaşmazsın. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Interaction")
+    category("Etkileşim")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

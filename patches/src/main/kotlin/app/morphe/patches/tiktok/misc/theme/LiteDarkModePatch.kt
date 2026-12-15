@@ -59,11 +59,10 @@ internal fun MutableMethod.hookLiteDarkMode(): Int {
 
 @Suppress("unused")
 val liteDarkModePatch = bytecodePatch(
-    name = "Dark mode",
-    description = "Turns on the dark theme TikTok Lite carries but never lets you pick. Starts off. " +
-        "Turn it on in Hushfeed settings > App, then restart TikTok Lite.",
+    name = "Karanlık mod (TikTok Lite)",
+    description = "TikTok Lite'ın içinde bulunan ancak seçmene izin vermediği karanlık temayı açar. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açıp TikTok Lite'ı yeniden başlat.",
 ) {
-    category("Interface")
+    category("Arayüz")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(AppCompatibilities.tiktokLite())
 

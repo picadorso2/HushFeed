@@ -38,12 +38,10 @@ internal object NotificationPageHandlerFingerprint : Fingerprint(
 
 @Suppress("unused")
 val groupActivityLikesPatch = bytecodePatch(
-    name = "Group likes per comment",
-    description = "Shows one row in the Inbox's Likes list for each comment or video people " +
-        "liked, with everyone counted, instead of a new row every few likes. Starts off. Turn it " +
-        "on in Hushfeed settings > Inbox.",
+    name = "Yorum başına beğenileri grupla",
+    description = "Gelen Kutusu'ndaki Beğeniler listesinde her birkaç beğenide yeni satır açmak yerine kişilerin beğendiği her yorum veya video için toplam sayıyla tek bir satır gösterir. Başlangıçta kapalıdır. Hushfeed ayarları > Gelen Kutusu bölümünden açabilirsin.",
 ) {
-    category("Inbox")
+    category("Gelen Kutusu")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

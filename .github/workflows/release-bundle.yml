@@ -1,0 +1,115 @@
+name: Türkçe Yama Paketi Derleme ve Yayınlama
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: read
+
+jobs:
+  build-and-release:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: JDK 21 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Gradle önbelleği
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', '**/libs.versions.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Android SDK lisanslarını kabul et
+        run: |
+          mkdir -p "$ANDROID_HOME/licenses"
+          printf "24333f8a63b6825ea9c5514f83c2829b004d1fee\n8933bad161af4178b1185d1a37fbf41ea5269c55\nd56f5187479451eabf01fb78af6dfcb131a6481e\n" > "$ANDROID_HOME/licenses/android-sdk-license"
+
+      - name: Yama kataloğunu (patches-list.json) üret
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew :patches:generatePatchesList --no-daemon
+
+      - name: İmzalı Morphe yama paketini (.mpp) derle ve doğrula
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HUSHFEED_BUNDLE_SIGNING_KEY: ${{ secrets.HUSHFEED_BUNDLE_SIGNING_KEY }}
+        run: ./gradlew :patches:buildAndroid --no-daemon
+
+      - name: Birim ve uyumluluk testlerini çalıştır
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew :extensions:tiktok:test :patches:test --no-daemon
+
+      - name: Sürüm dosyalarını hazırla ve GitHub Release yayınla
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(grep '^version =' gradle.properties | cut -d'=' -f2 | tr -d '[:space:]')
+          TAG="v${VERSION}"
+          BUNDLE="patches/build/release/patches-${VERSION}.mpp"
+          SHA_FILE="patches/build/release/SHA256SUMS.txt"
+          DIGEST=$(cat patches/build/release/bundle.sha256 | tr -d '[:space:]')
+          printf "%s  patches-%s.mpp\n" "$DIGEST" "$VERSION" > "$SHA_FILE"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$BUNDLE" "$SHA_FILE" --clobber
+          else
+            gh release create "$TAG" "$BUNDLE" "$SHA_FILE" \
+              --title "Hushfeed ${TAG} (Tam Türkçe)" \
+              --notes "Tam Türkçe Hushfeed yama paketi (${TAG}). Morphe Manager kaynak ekleme adresi: \`https://github.com/${{ github.repository }}\`" \
+              --latest
+          fi
+
+          PUBLISHED_AT=$(gh release view "$TAG" --json publishedAt --jq .publishedAt | sed 's/Z$//')
+          PUB_KEY=$(tr -d '[:space:]' < morphe-signing.pub)
+          python3 - "$VERSION" "$PUBLISHED_AT" "$PUB_KEY" "${{ github.repository }}" <<'PY'
+          import json, sys, pathlib
+          version, created_at, pub_key, repo = sys.argv[1:5]
+          cat = json.loads(pathlib.Path("patches-list.json").read_text(encoding="utf-8"))
+          count = len(cat["patches"])
+          bundle_meta = {
+              "created_at": created_at,
+              "description": (
+                  f"Hushfeed v{version} (Tam Türkçe Sürüm) — TikTok 48.2.3 (com.zhiliaoapp.musically) ve kısmen TikTok Lite 47.8.2 (com.zhiliaoapp.musically.go) için {count} Türkçe yama içerir.\n\n"
+                  "Morphe Manager'daki tüm yamalar, kategoriler, açıklamalar, seçenekler ve uygulama içi Hushfeed ayarları tamamen Türkçedir. Morphe Manager 2.11.0 veya üzeri gerektirir.\n\n"
+                  "Güncellemek için Morphe üzerinden Hushfeed kaynağını yenileyin. .mpp dosyası bir TikTok APK'sı değil yama paketidir. Güncellerken mevcut imzalama anahtarınızı koruyun."
+              ),
+              "download_url": f"https://github.com/{repo}/releases/download/v{version}/patches-{version}.mpp",
+              "signature_download_url": "",
+              "version": version,
+              "public_key": pub_key,
+          }
+          pathlib.Path("patches-bundle.json").write_text(
+              json.dumps(bundle_meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+          )
+          PY
+
+      - name: Güncel patches-list.json ve patches-bundle.json dosyalarını commit et
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add patches-list.json patches-bundle.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(release): Türkçe katalog ve paket dizinini güncelle [skip ci]"
+            git push
+          fi

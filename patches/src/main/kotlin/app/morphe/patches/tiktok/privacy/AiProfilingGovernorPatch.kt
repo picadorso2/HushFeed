@@ -18,12 +18,10 @@ internal const val AI_PROFILING_SWITCH = "Lapp/morphe/extension/tiktok/privacy/A
 
 @Suppress("unused")
 val aiProfilingGovernorPatch = bytecodePatch(
-    name = "Stop on-device AI profiling",
-    description = "Lets you stop TikTok's built-in AI engine from starting, so it doesn't get a " +
-        "copy of everything TikTok logs about your use. TikTok works as if the engine weren't " +
-        "there. Starts off. Turn it on in Hushfeed settings > Privacy.",
+    name = "Cihaz içi yapay zeka profillemeyi durdur",
+    description = "TikTok'un yerleşik yapay zeka motorunun başlamasını durdurur, böylece kullanımınla ilgili TikTok'un tuttuğu tüm kayıtların bir kopyasını almaz. TikTok motor yokmuş gibi çalışır. Başlangıçta kapalıdır. Hushfeed ayarları > Gizlilik bölümünden açabilirsin.",
 ) {
-    category("Privacy")
+    category("Gizlilik")
     dependsOn(sharedExtensionPatch, settingsPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

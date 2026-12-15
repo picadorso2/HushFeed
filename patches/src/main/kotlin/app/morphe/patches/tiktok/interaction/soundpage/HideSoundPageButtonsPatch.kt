@@ -17,12 +17,10 @@ private const val SOUND_PAGE_BUTTONS =
 
 @Suppress("unused")
 val hideSoundPageButtonsPatch = bytecodePatch(
-    name = "Hide sound page buttons",
-    description = "Adds a switch that hides Jam Sound and Use sound at the bottom of a sound's " +
-        "page, the one the spinning record on a video opens. Off until you turn it on in " +
-        "Hushfeed settings > Feed screen.",
+    name = "Ses sayfası düğmelerini gizle",
+    description = "Bir videodaki dönen plağın açtığı ses sayfasının altındaki Sesi Karıştır ve Bu sesi kullan düğmelerini gizleyen bir anahtar ekler. Hushfeed ayarları > Akış ekranı bölümünden açana kadar kapalıdır.",
 ) {
-    category("Feed")
+    category("Akış")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

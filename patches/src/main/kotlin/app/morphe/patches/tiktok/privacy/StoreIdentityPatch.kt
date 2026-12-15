@@ -37,13 +37,11 @@ internal val INSTALL_SOURCE_READS = mapOf(
 
 @Suppress("unused")
 val storeIdentityPatch = bytecodePatch(
-    name = "Look like the store app",
-    description = "Makes the patched app answer TikTok's checks as if it came from the Play " +
-        "Store, which can help when follows or likes undo themselves. TikTok has other checks, so " +
-        "it may not be enough. On once picked. Turn it off in Hushfeed settings > App.",
+    name = "Mağaza uygulaması gibi görün",
+    description = "Yamalı uygulamanın TikTok kontrollerine Play Store'dan yüklenmiş gibi yanıt vermesini sağlar; takip veya beğenilerin geri alınması sorunlarında yardımcı olabilir. TikTok'un başka kontrolleri de olduğu için tek başına yeterli olmayabilir. Seçildiğinde açık başlar. Hushfeed ayarları > Uygulama bölümünden kapatabilirsin.",
     default = false,
 ) {
-    category("Privacy")
+    category("Gizlilik")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

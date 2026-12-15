@@ -52,14 +52,10 @@ internal const val REMOVE_UNAVAILABLE_PATH = "/aweme/v1/aweme/collect/removeinva
 
 @Suppress("unused")
 val accountCleanupPatch = bytecodePatch(
-    name = "Account cleanup",
-    description = "Adds Remove all reposts, Remove all likes, Clear Favorites, Remove all comments, " +
-        "Remove selected comments, Remove all notifications and Unfollow accounts that don't follow you " +
-        "back to Hushfeed settings > Privacy. Each one takes items off your account one at a time " +
-        "through TikTok's own requests, with a pause between them, and stops on the first error. A " +
-        "switch there also lets one tap remove a video from your own Liked videos, Favorites or Reposts.",
+    name = "Hesap temizliği",
+    description = "Hushfeed ayarları > Gizlilik bölümüne Tüm yeniden paylaşımları kaldır, Tüm beğenileri kaldır, Favorileri temizle, Tüm yorumları kaldır, Seçili yorumları kaldır, Tüm bildirimleri kaldır ve Seni geri takip etmeyen hesapları takipten çık seçeneklerini ekler. Her biri öğeleri TikTok'un kendi istekleri üzerinden aralıklı olarak tek tek kaldırır ve ilk hatada durur. Ayrıca tek dokunuşla kendi Beğenilen videolarından, Favorilerinden veya Yeniden paylaşımlarından video kaldırma anahtarı da sunar.",
 ) {
-    category("Privacy")
+    category("Gizlilik")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
     execute {

@@ -77,7 +77,7 @@ internal fun accentCustomKey(index: Int) = "custom$index"
  * presets, each under the first word of its name, then the colors a Custom accent lands on.
  */
 internal val ACCENT_PICKS: Map<String, String> = LinkedHashMap<String, String>().apply {
-    for ((name, color) in ACCENT_PRESETS) put(name.substringBefore(' ').lowercase(Locale.ROOT), color)
+    for ((name, color) in ACCENT_PICK_KEYS) put(name, color)
     ACCENT_CUSTOM_COLORS.forEachIndexed { index, color -> put(accentCustomKey(index), color) }
 }
 

@@ -78,12 +78,10 @@ internal fun hapticsInstallIndex(method: Method): Int {
  */
 @Suppress("unused")
 val turnOffHapticsPatch = bytecodePatch(
-    name = "Turn off haptics",
-    description = "Stops the little vibrations TikTok makes when you tap or hold things. Your " +
-        "keyboard and your phone's own vibrations stay. Starts off. Turn it on in Hushfeed " +
-        "settings > App.",
+    name = "Dokunsal titreşimi kapat",
+    description = "Dokunduğunda veya basılı tuttuğunda TikTok'un yaptığı küçük titreşimleri durdurur. Klavyenin ve telefonunun kendi titreşimleri kalır. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
 ) {
-    category("Interaction")
+    category("Etkileşim")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

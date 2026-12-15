@@ -17,12 +17,10 @@ private const val PACKAGE_MANAGER = "Landroid/content/pm/PackageManager;"
 
 @Suppress("unused")
 val installedAppsBlockerPatch = bytecodePatch(
-    name = "Block installed app scanning",
-    description = "Gives TikTok an empty list when it asks which apps are on your phone, so " +
-        "it learns less about you. Opening another app from TikTok still works. Starts off. Turn " +
-        "it on in Hushfeed settings > Privacy.",
+    name = "Yüklü uygulama taramasını engelle",
+    description = "TikTok telefonunda hangi uygulamaların yüklü olduğunu sorduğunda boş bir liste verir, böylece senin hakkında daha az bilgi edinir. TikTok içinden başka bir uygulama açmak yine de çalışır. Başlangıçta kapalıdır. Hushfeed ayarları > Gizlilik bölümünden açabilirsin.",
 ) {
-    category("Privacy")
+    category("Gizlilik")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktokAndLite())
 

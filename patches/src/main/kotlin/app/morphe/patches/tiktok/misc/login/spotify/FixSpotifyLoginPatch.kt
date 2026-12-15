@@ -47,13 +47,11 @@ internal object ActivityStartFingerprint : Fingerprint(
 
 @Suppress("unused")
 val fixSpotifyLoginPatch = bytecodePatch(
-    name = "Fix Spotify login",
-    description = "Makes Add to Spotify work in the patched app. The Spotify app turns down a " +
-        "patched TikTok, so you sign in on Spotify's own page instead. Works as soon as you " +
-        "patch it in, with no switch.",
+    name = "Spotify girişini düzelt",
+    description = "Yamalı uygulamada Spotify'a Ekle özelliğinin çalışmasını sağlar. Spotify uygulaması yamalı TikTok'u reddettiği için bunun yerine Spotify'ın kendi sayfasından giriş yaparsın. Yama uygulandığı anda anahtar olmadan çalışır.",
     default = true,
 ) {
-    category("Settings")
+    category("Ayarlar")
     dependsOn(sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

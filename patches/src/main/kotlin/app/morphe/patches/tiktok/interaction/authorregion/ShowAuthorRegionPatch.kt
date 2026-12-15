@@ -82,11 +82,10 @@ internal val authorRowPatch = bytecodePatch {
 
 @Suppress("unused")
 val showAuthorRegionPatch = bytecodePatch(
-    name = "Show author region",
-    description = "Shows the country a video was posted from next to the creator's name. " +
-        "Starts off. Turn it on in Hushfeed settings > Feed screen.",
+    name = "Üretici bölgesini göster",
+    description = "İçerik üreticisinin adının yanında videonun paylaşıldığı ülkeyi gösterir. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden açabilirsin.",
 ) {
-    category("Feed")
+    category("Akış")
     // Lite's author row is hooked once for this and Always show publish date, and Lite's country
     // is kept once for this and the Feed filter.
     dependsOn(settingsPatch, sharedExtensionPatch, authorRowPatch, liteAuthorRowPatch, liteVideoRegionPatch)

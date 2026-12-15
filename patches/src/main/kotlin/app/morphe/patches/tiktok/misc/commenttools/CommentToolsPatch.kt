@@ -240,12 +240,10 @@ internal fun Method.commentBindSite(): Pair<Int, Int> {
  */
 @Suppress("unused")
 val commentToolsPatch = bytecodePatch(
-    name = "Comment tools",
-    description = "Hides comments with words you pick or from accounts you pick, and adds a " +
-        "search box for a video's comments. It can also make links tappable and show poll results " +
-        "before you vote. Starts off. Turn it on in Hushfeed settings > Comments.",
+    name = "Yorum araçları",
+    description = "Seçtiğin kelimeleri içeren veya seçtiğin hesaplardan gelen yorumları gizler ve videonun yorumları için bir arama kutusu ekler. Ayrıca bağlantıları tıklanabilir yapabilir ve oy vermeden önce anket sonuçlarını gösterebilir. Başlangıçta kapalıdır. Hushfeed ayarları > Yorumlar bölümünden açabilirsin.",
 ) {
-    category("Comments")
+    category("Yorumlar")
     // The player bridge: "Pause the video while comments are open" pauses the video through
     // TikTok's own pause, which only that patch wires in. Without it the request for the audio
     // focus was all the switch did, and 47.x's player plays on through that.

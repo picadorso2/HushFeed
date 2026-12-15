@@ -26,13 +26,11 @@ internal object ApiCallChainFingerprint : Fingerprint(
 
 @Suppress("unused")
 val networkRequestReportPatch = bytecodePatch(
-    name = "Network request report",
-    description = "Counts the requests TikTok sends to its servers and adds the totals to the " +
-        "diagnostic report. It changes nothing in TikTok, but it has no switch and most people " +
-        "don't need it.",
+    name = "Ağ isteği raporu",
+    description = "TikTok'un sunucularına gönderdiği istekleri sayar ve toplamları tanılama raporuna ekler. TikTok'ta hiçbir şeyi değiştirmez ama anahtarı yoktur ve çoğu kişinin ihtiyacı olmaz.",
     default = false,
 ) {
-    category("Privacy")
+    category("Gizlilik")
     dependsOn(sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktokAndLite())
 

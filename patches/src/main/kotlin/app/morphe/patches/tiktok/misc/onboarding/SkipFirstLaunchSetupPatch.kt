@@ -96,14 +96,11 @@ internal fun MutableMethod.skipSetupSteps(step: String) {
  */
 @Suppress("unused")
 val skipFirstLaunchSetupPatch = bytecodePatch(
-    name = "Skip first-launch setup",
-    description = "Skips TikTok's setup screens on a fresh install, like the interest picker " +
-        "and the swipe tutorial. Sign-in and age screens still show. Its switch is on once " +
-        "picked, since setup runs before you can reach settings. Turn it off in Hushfeed settings " +
-        "> App.",
+    name = "İlk kurulum ekranlarını atla",
+    description = "Yeni kurulumda ilgi alanı seçici ve kaydırma eğitimi gibi TikTok kurulum ekranlarını atlar. Giriş ve yaş ekranları yine gösterilir. Kurulum ayarlara ulaşmadan önce çalıştığı için seçildiğinde anahtarı açık başlar. Hushfeed ayarları > Uygulama bölümünden kapatabilirsin.",
     default = false,
 ) {
-    category("Settings")
+    category("Ayarlar")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

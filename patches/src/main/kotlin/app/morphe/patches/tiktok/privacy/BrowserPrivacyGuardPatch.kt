@@ -43,12 +43,10 @@ private val navigationMethods = mapOf(
 
 @Suppress("unused")
 val browserPrivacyGuardPatch = bytecodePatch(
-    name = "In-app browser privacy guard",
-    description = "Stops websites you open in TikTok's built-in browser from reaching into " +
-        "the TikTok app. TikTok's own pages, like Watch history and checkout, keep working. " +
-        "Starts off. Turn it on in Hushfeed settings > Privacy.",
+    name = "Uygulama içi tarayıcı gizlilik koruması",
+    description = "TikTok'un yerleşik tarayıcısında açtığın web sitelerinin TikTok uygulamasına erişmesini durdurur. İzleme geçmişi ve ödeme gibi TikTok'un kendi sayfaları çalışmaya devam eder. Başlangıçta kapalıdır. Hushfeed ayarları > Gizlilik bölümünden açabilirsin.",
 ) {
-    category("Privacy")
+    category("Gizlilik")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktokAndLite())
 

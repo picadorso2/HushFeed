@@ -17,11 +17,10 @@ import app.morphe.patches.tiktok.misc.settings.settingsPatch
 /** Shares the live `hide_inbox_stories` row filter with `Hide inbox items`. */
 @Suppress("unused")
 val hideInboxStoriesPatch = bytecodePatch(
-    name = "Hide inbox stories",
-    description = "Hides the row of stories at the top of the Inbox. It uses the same switch " +
-        "as Hide inbox items. Starts off. Turn it on in Hushfeed settings > Inbox.",
+    name = "Gelen Kutusu hikayelerini gizle",
+    description = "Gelen Kutusu'nun en üstündeki hikayeler satırını gizler. Gelen Kutusu öğelerini gizle ile aynı anahtarı kullanır. Başlangıçta kapalıdır. Hushfeed ayarları > Gelen Kutusu bölümünden açabilirsin.",
 ) {
-    category("Inbox")
+    category("Gelen Kutusu")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

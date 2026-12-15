@@ -277,12 +277,10 @@ private val autoStreakManifestPatch = patch {
 
 @Suppress("unused")
 val autoStreakPatch = bytecodePatch(
-    name = "Keep a streak going",
-    description = "Sends a daily message you choose, or TikTok's own spark, to people you pick, at " +
-        "a time you set, so your message streaks keep going on days you don't open TikTok. Starts " +
-        "off. Turn it on in Hushfeed settings > Inbox.",
+    name = "Seriyi sürdür",
+    description = "TikTok'u açmadığın günlerde mesaj serilerinin bozulmaması için seçtiğin kişilere belirlediğin saatte seçtiğin bir günlük mesajı veya TikTok'un kendi kıvılcımını gönderir. Başlangıçta kapalıdır. Hushfeed ayarları > Gelen Kutusu bölümünden açabilirsin.",
 ) {
-    category("Inbox")
+    category("Gelen Kutusu")
     dependsOn(settingsPatch, sharedExtensionPatch, autoStreakManifestPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

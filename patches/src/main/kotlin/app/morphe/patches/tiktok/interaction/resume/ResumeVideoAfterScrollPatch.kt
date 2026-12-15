@@ -37,12 +37,11 @@ private val MOVE_RESULTS = setOf(Opcode.MOVE_RESULT, Opcode.MOVE_RESULT_WIDE, Op
 
 @Suppress("unused")
 val resumeVideoAfterScrollPatch = bytecodePatch(
-    name = "Resume videos after scrolling",
-    description = "When you scroll back to a video, it picks up where you left off instead of " +
-        "starting over. On by default. Turn it off in Hushfeed settings > Playback.",
+    name = "Kaydırdıktan sonra videoları kaldığı yerden oynat",
+    description = "Bir videoya geri kaydırdığında baştan başlamak yerine kaldığın yerden devam eder. Varsayılan olarak açıktır. Hushfeed ayarları > Oynatma bölümünden kapatabilirsin.",
     default = true,
 ) {
-    category("Interaction")
+    category("Etkileşim")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

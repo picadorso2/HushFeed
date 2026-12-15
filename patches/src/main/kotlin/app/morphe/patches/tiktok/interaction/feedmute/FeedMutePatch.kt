@@ -343,13 +343,10 @@ internal fun resolveFeedMuteMembers(
 
 @Suppress("unused")
 val feedMutePatch = bytecodePatch(
-    name = "Mute feed videos",
-    description = "Mutes feed videos without changing your phone's volume, so music from " +
-        "another app keeps playing. You can also add a mute button on videos, or keep the sound " +
-        "and let other apps play until a video starts and after you leave it. Starts off. Turn it on in Hushfeed " +
-        "settings > Playback.",
+    name = "Akış videolarını sessize al",
+    description = "Telefonun ses seviyesini değiştirmeden akış videolarının sesini kapatır, böylece başka bir uygulamadan gelen müzik çalmaya devam eder. Ayrıca videolara sessize alma düğmesi ekleyebilir veya bir video başlayana ve sen çıkana kadar diğer uygulamaların çalmasına izin verebilirsin. Başlangıçta kapalıdır. Hushfeed ayarları > Oynatma bölümünden açabilirsin.",
 ) {
-    category("Playback")
+    category("Oynatma")
     dependsOn(settingsPatch, sharedExtensionPatch, blockAuthorPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

@@ -53,13 +53,11 @@ private object FeedFollowVisibilityFingerprint : Fingerprint(
 
 @Suppress("unused")
 val hideFeedFollowButtonPatch = bytecodePatch(
-    name = "Hide feed follow button",
-    description = "Removes the + follow button under creators' pictures on the feed, so you " +
-        "don't follow someone by accident. Starts off. Turn it on in Hushfeed settings > Feed " +
-        "screen.",
+    name = "Akıştaki takip düğmesini gizle",
+    description = "Yanlışlıkla birini takip etmemek için akıştaki içerik üreticilerinin profil resimlerinin altındaki + takip et düğmesini kaldırır. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Feed")
+    category("Akış")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

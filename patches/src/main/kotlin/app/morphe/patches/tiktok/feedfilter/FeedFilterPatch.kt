@@ -81,14 +81,11 @@ private const val LINKED_VIDEO_CLASS_DESCRIPTOR = "Lapp/morphe/extension/tiktok/
 
 @Suppress("unused")
 val feedFilterPatch = bytecodePatch(
-    name = "Feed filter",
-    description = "Hides ads in the feed, and lets you hide other things you don't want to " +
-        "see, like LIVEs, Shop posts, AI videos or videos with words, creators or sounds you " +
-        "pick. Hiding ads is on by default. Everything else starts off in Hushfeed settings > " +
-        "Feed filter.",
+    name = "Akış filtresi",
+    description = "Akıştaki reklamları gizler ve CANLI yayınlar, Shop gönderileri, yapay zeka videoları veya seçtiğin kelime, üretici ya da sesleri içeren videolar gibi görmek istemediğin diğer içerikleri gizlemeni sağlar. Reklamları gizleme varsayılan olarak açıktır. Diğer her şey Hushfeed ayarları > Akış filtresi bölümünde kapalı başlar.",
     default = true,
 ) {
-    category("Feed")
+    category("Akış")
     // On TikTok Lite the country lists read the country Lite's Gson would skip (#657, #670).
     dependsOn(settingsPatch,
         sharedExtensionPatch,

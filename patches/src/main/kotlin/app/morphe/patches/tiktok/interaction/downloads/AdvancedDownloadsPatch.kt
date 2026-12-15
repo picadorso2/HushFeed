@@ -342,17 +342,10 @@ internal fun MutableMethod.interceptPhotoVideoConversion() {
 
 @Suppress("unused")
 val advancedDownloadsPatch = bytecodePatch(
-    name = "Advanced downloads",
-    description = "Adds more ways to save: pick the video quality, save full-size photos, the " +
-        "sound on its own or a photo post as one video, hold a profile picture or story to save " +
-        "it, save a story, a video's cover or a mini drama's episodes from the share sheet, put " +
-        "a save button on the video, and pick videos on a profile grid to save in one run (or " +
-        "delete your own picked posts). A video already on the phone saves with no connection. " +
-        "Starts off. Turn it on in " +
-        "Hushfeed settings > Downloads. The save button's switch is in Feed screen > Buttons " +
-        "on videos.",
+    name = "Gelişmiş indirmeler",
+    description = "Daha fazla kaydetme yolu ekler: video kalitesini seçme, tam boyutlu fotoğrafları kaydetme, sesi tek başına veya fotoğraf gönderisini tek video olarak kaydetme, profil fotoğrafına veya hikayeye basılı tutup kaydetme, paylaşım menüsünden hikaye, video kapağı ya da mini dizi bölümlerini kaydetme, videoya kaydet düğmesi ekleme ve profil ızgarasından videoları seçip tek seferde kaydetme (veya kendi seçtiğin gönderileri silme). Telefonda zaten bulunan bir video internet olmadan kaydedilir. Başlangıçta kapalıdır. Hushfeed ayarları > İndirilenler bölümünden açabilirsin. Kaydet düğmesinin anahtarı Akış ekranı > Videolardaki düğmeler altındadır.",
 ) {
-    category("Downloads")
+    category("İndirmeler")
     compatibleWith(*AppCompatibilities.tiktok())
     // The grid cell's count, for the check mark on videos saved here. The native Report carrier,
     // for the share sheet's Save cover (#146). The on-video controls, for the save button (#299).

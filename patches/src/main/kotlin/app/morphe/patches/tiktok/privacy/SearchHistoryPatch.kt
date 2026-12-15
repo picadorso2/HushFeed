@@ -69,12 +69,10 @@ internal fun MutableMethod.skipWhenHistoryOff() = guardAtEntry(
  */
 @Suppress("unused")
 val searchHistoryPatch = bytecodePatch(
-    name = "Stop saving search history",
-    description = "Stops TikTok saving your new searches on your phone. Older searches stay " +
-        "until you delete them, and TikTok's servers may keep their own record. Starts off. Turn " +
-        "it on in Hushfeed settings > Privacy.",
+    name = "Arama geçmişini kaydetmeyi durdur",
+    description = "TikTok'un yeni aramalarını telefonuna kaydetmesini durdurur. Eski aramalar sen silene kadar kalır ve TikTok sunucuları kendi kaydını tutabilir. Başlangıçta kapalıdır. Hushfeed ayarları > Gizlilik bölümünden açabilirsin.",
 ) {
-    category("Privacy")
+    category("Gizlilik")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

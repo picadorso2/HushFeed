@@ -36,11 +36,10 @@ private const val ATOMIC_BOOLEAN_DESCRIPTOR = "Ljava/util/concurrent/atomic/Atom
  */
 @Suppress("unused")
 val expandActivityListPatch = bytecodePatch(
-    name = "Expand activity list",
-    description = "Shows the whole Activity and New followers lists in the Inbox, so you " +
-        "don't have to tap View all. Starts off. Turn it on in Hushfeed settings > Inbox.",
+    name = "Etkinlik listesini genişlet",
+    description = "Gelen Kutusu'ndaki Etkinlik ve Yeni takipçiler listelerinin tamamını gösterir, böylece Tümünü gör'e dokunmana gerek kalmaz. Başlangıçta kapalıdır. Hushfeed ayarları > Gelen Kutusu bölümünden açabilirsin.",
 ) {
-    category("Inbox")
+    category("Gelen Kutusu")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

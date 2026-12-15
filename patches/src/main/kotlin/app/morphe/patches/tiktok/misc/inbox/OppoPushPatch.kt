@@ -38,13 +38,10 @@ internal object OppoPushRegisterFingerprint : Fingerprint(
 
 @Suppress("unused")
 val oppoPushPatch = bytecodePatch(
-    name = "Fix notifications on OPPO, OnePlus and realme",
-    description = "On OPPO, OnePlus and realme phones TikTok can send its notifications through " +
-        "OPPO's push service, which only delivers to TikTok as TikTok signed it, not to a patched " +
-        "copy. This has TikTok use Google's push service on those phones, like it does on other " +
-        "phones. Other phones don't change. Works as soon as you patch it in, with no switch.",
+    name = "OPPO, OnePlus ve realme bildirimlerini düzelt",
+    description = "OPPO, OnePlus ve realme telefonlarda TikTok bildirimlerini yalnızca orijinal imzalı uygulamaya teslim eden OPPO anlık bildirim servisi üzerinden gönderebilir. Bu yama, diğer telefonlarda olduğu gibi Google'ın bildirim servisini kullanmasını sağlar. Diğer telefonları etkilemez. Yama uygulandığı anda anahtar olmadan çalışır.",
 ) {
-    category("Inbox")
+    category("Gelen Kutusu")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(sharedExtensionPatch, settingsPatch)
     execute {

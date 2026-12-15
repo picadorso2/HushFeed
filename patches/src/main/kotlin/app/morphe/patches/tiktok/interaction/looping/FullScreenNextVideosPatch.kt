@@ -189,13 +189,11 @@ private fun MutableClass.swapPlayableStub(test: Method) {
 
 @Suppress("unused")
 val fullScreenNextVideosPatch = bytecodePatch(
-    name = "Keep the next videos in full screen",
-    description = "From most pages, TikTok's full screen view opens with only the video you were on, " +
-        "so there's nothing to swipe to and it can't move on by itself. This brings the videos after " +
-        "it along. Starts off. Turn it on in Hushfeed settings > Playback.",
+    name = "Tam ekranda sonraki videoları getir",
+    description = "Çoğu sayfadan açılan tam ekran görünümü yalnızca bulunduğun videoyla açılır, böylece kaydıracak başka video olmaz ve kendiliğinden ilerleyemez. Bu yama sonraki videoları da beraberinde getirir. Başlangıçta kapalıdır. Hushfeed ayarları > Oynatma bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Playback")
+    category("Oynatma")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

@@ -35,16 +35,14 @@ internal object RiskControlServiceExecuteFingerprint : Fingerprint(
 val bdTuringCaptchaPopupPatch = bytecodePatch(
     // The name is what Morphe Manager lists. BdTuring is ByteDance's own SDK name and means
     // nothing to anyone reading that list or the description, so neither uses it.
-    name = "Hide the risk control CAPTCHA",
-    description = "Lets Hide CAPTCHA popups also skip the puzzle TikTok's account safety check " +
-        "raises while you're just browsing. SMS and two-step checks always show. It sits on " +
-        "TikTok's account checks, which is why it isn't picked for you.",
+    name = "Risk kontrolü CAPTCHA'sını gizle",
+    description = "CAPTCHA pencerelerini gizle yamasının, yalnızca gezinirken TikTok'un hesap güvenliği kontrolünün çıkardığı bulmacayı da atlamasını sağlar. SMS ve iki adımlı doğrulamalar her zaman gösterilir. Hesap kontrolleri üzerinde çalıştığı için varsayılan olarak seçili gelmez.",
     default = false,
 ) {
     // The request attribution and the Hide CAPTCHA popups switch this hook answers to.
     dependsOn(sharedExtensionPatch, captchaRequestRecorderPatch, hideCaptchaPopupsPatch)
     // Beside Hide CAPTCHA popups, whose switch it answers.
-    category("Feed")
+    category("Akış")
     compatibleWith(*AppCompatibilities.tiktok())
 
     execute {

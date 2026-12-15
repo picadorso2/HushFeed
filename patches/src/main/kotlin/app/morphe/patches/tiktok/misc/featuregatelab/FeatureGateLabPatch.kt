@@ -100,13 +100,11 @@ private val boundaries = listOf(
 
 @Suppress("unused")
 val featureGateLabPatch = bytecodePatch(
-    name = "Feature Gate Lab",
-    description = "Adds an advanced page that lists the hidden settings TikTok uses to test " +
-        "features and lets you change them. It's for people who like to experiment. Starts off. " +
-        "Turn it on in Hushfeed settings > Diagnostics.",
+    name = "Özellik Kapısı Laboratuvarı",
+    description = "TikTok'un özellikleri test etmek için kullandığı gizli ayarları listeleyen ve değiştirmeni sağlayan gelişmiş bir sayfa ekler. Deney yapmayı sevenler içindir. Başlangıçta kapalıdır. Hushfeed ayarları > Tanılama bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Settings")
+    category("Ayarlar")
     dependsOn(settingsPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

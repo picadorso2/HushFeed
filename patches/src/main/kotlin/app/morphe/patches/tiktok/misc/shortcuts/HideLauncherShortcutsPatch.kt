@@ -118,12 +118,10 @@ internal object ShortcutPublishFingerprint : Fingerprint(
 
 @Suppress("unused")
 val hideLauncherShortcutsPatch = bytecodePatch(
-    name = "Hide the launcher shortcuts",
-    description = "Empties the menu that pops up when you press and hold TikTok's icon on " +
-        "your home screen. Tapping the icon still opens the app. Starts off. Turn it on in " +
-        "Hushfeed settings > App.",
+    name = "Başlatıcı kısayollarını gizle",
+    description = "Ana ekranda TikTok simgesine basılı tuttuğunda açılan kısayol menüsünü temizler. Simgeye dokunmak uygulamayı yine açar. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açabilirsin.",
 ) {
-    category("Interface")
+    category("Arayüz")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

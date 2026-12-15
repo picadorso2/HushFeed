@@ -70,13 +70,11 @@ internal object ProfileRewardsIconBinderFingerprint : Fingerprint(
 
 @Suppress("unused")
 val hideFloatingPromotionsPatch = bytecodePatch(
-    name = "Hide floating promotions",
-    description = "Hides the floating promotion badges, coins and timers on the feed, and can " +
-        "hide the rewards button on your profile. Starts off. Turn it on in Hushfeed settings > " +
-        "Feed screen, and App for the rewards button.",
+    name = "Yüzen promosyonları gizle",
+    description = "Akıştaki yüzen promosyon rozetlerini, jetonları ve sayaçları gizler; profilindeki ödüller düğmesini de gizleyebilir. Başlangıçta kapalıdır. Akış için Hushfeed ayarları > Akış ekranı, ödüller düğmesi için Uygulama bölümünden açabilirsin.",
     default = true,
 ) {
-    category("Feed")
+    category("Akış")
     dependsOn(settingsPatch, sharedExtensionPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 

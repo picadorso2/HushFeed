@@ -46,12 +46,10 @@ internal object AwemeRiskModelFingerprint : Fingerprint(
  */
 @Suppress("unused")
 val hideSensitiveWarningsPatch = bytecodePatch(
-    name = "Skip content warnings",
-    description = "Plays videos without the warning screen you'd have to tap through first, " +
-        "and can hide the Check sources and Check your sources banners. Starts off. Turn it on in " +
-        "Hushfeed settings > Feed screen.",
+    name = "İçerik uyarılarını atla",
+    description = "Önce dokunup geçmen gereken uyarı ekranı olmadan videoları oynatır; ayrıca Kaynakları kontrol et ve Kaynaklarını kontrol et bantlarını gizleyebilir. Başlangıçta kapalıdır. Hushfeed ayarları > Akış ekranı bölümünden açabilirsin.",
 ) {
-    category("Feed")
+    category("Akış")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())

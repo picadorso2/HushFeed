@@ -36,13 +36,11 @@ private val PUBLISH_PARAMETERS = listOf(
 
 @Suppress("unused")
 val repostDiagnosticsPatch = bytecodePatch(
-    name = "Repost diagnostics",
-    description = "With diagnostic logging on, notes when you repost a video and what TikTok " +
-        "answered, to help track down reposts that don't stick. Works as soon as you patch it in, " +
-        "with no switch.",
+    name = "Yeniden paylaşım tanılaması",
+    description = "Tanılama günlüğü açıkken bir videoyu yeniden paylaştığında ve TikTok'un verdiği yanıtı not eder; kalıcı olmayan yeniden paylaşımları takip etmeye yardımcı olur. Yama uygulandığı anda anahtar olmadan çalışır.",
     default = true,
 ) {
-    category("Interaction")
+    category("Etkileşim")
     dependsOn(sharedExtensionPatch, followDiagnosticsPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 
