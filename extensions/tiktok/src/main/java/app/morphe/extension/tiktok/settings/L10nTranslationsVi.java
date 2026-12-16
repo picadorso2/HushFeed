@@ -15,7 +15,7 @@ final class L10nTranslationsVi {
     }
 
     static Map<String, String> build() {
-        Map<String, String> table = new HashMap<>(7430);
+        Map<String, String> table = new HashMap<>(7540);
         fill0(table);
         fill1(table);
         fill2(table);
@@ -78,6 +78,7 @@ final class L10nTranslationsVi {
         fill59(table);
         fill60(table);
         fill61(table);
+        fill62(table);
         return table;
     }
 
@@ -428,6 +429,8 @@ final class L10nTranslationsVi {
                 "Còn lại 1 video");
         table.put("1, from Background play in the long-press menu",
                 "1, từ Phát nền trong menu nhấn giữ");
+        table.put("100+ Club · Unstoppable",
+                "Câu lạc bộ 100+ · Không thể ngăn cản");
         table.put("2 GB reached. Recording goes on in a new video.",
                 "Đã đủ 2 GB. Đang ghi tiếp sang video mới.");
         table.put("2 seconds",
@@ -446,11 +449,11 @@ final class L10nTranslationsVi {
                 "6 lần chạm mỗi giây");
         table.put("8 taps a second",
                 "8 lần chạm mỗi giây");
-        table.put("A LIVE in the feed can count down and take you into the room on its own. This keeps you in the feed until you tap it.",
-                "Một LIVE trong bảng tin có thể tự đếm ngược và đưa bạn vào phòng. Điều này giúp bạn ở lại bảng tin cho đến khi bạn chạm vào nó.");
     }
 
     private static void fill3(Map<String, String> table) {
+        table.put("A LIVE in the feed can count down and take you into the room on its own. This keeps you in the feed until you tap it.",
+                "Một LIVE trong bảng tin có thể tự đếm ngược và đưa bạn vào phòng. Điều này giúp bạn ở lại bảng tin cho đến khi bạn chạm vào nó.");
         table.put("A LIVE in the feed can play a highlight from earlier in the stream, with a label over it, until you open it. This plays what's on the LIVE right now instead.",
                 "LIVE trong bảng tin có thể phát một đoạn nổi bật từ trước đó trong buổi phát, có nhãn phủ lên, cho đến khi bạn mở nó. Tùy chọn này phát những gì đang diễn ra trên LIVE ngay lúc này.");
         table.put("A LIVE in the feed can show a Service+ line under the creator's name, such as Ask me anything. This keeps it hidden.",
@@ -569,11 +572,11 @@ final class L10nTranslationsVi {
                 "Video nặng hơn sẽ phát bản nhẹ hơn. Nếu không có bản nào phù hợp, video sẽ phát bản nhẹ nhất.");
         table.put("A video shorter than the screen stays between the status bar and the tabs on the main feed, the way TikTok shows it on an iPhone. A taller one still runs on under them. Needs See-through bottom bar.",
                 "Trên bảng tin chính, video ngắn hơn màn hình nằm giữa thanh trạng thái và các thẻ, giống cách TikTok hiển thị trên iPhone. Video cao hơn vẫn tràn xuống dưới chúng. Yêu cầu bật Thanh dưới cùng trong suốt.");
-        table.put("A video you paused stays paused when you come back to the app or close a picture from the comments instead of starting again. One you left playing starts as usual. It works on Android 10 and newer.",
-                "Video bạn tạm dừng sẽ tiếp tục ở trạng thái dừng khi bạn quay lại ứng dụng hoặc đóng ảnh từ bình luận thay vì phát lại từ đầu. Video đang phát dở sẽ phát bình thường. Tính năng này hoạt động trên Android 10 trở lên.");
     }
 
     private static void fill4(Map<String, String> table) {
+        table.put("A video you paused stays paused when you come back to the app or close a picture from the comments instead of starting again. One you left playing starts as usual. It works on Android 10 and newer.",
+                "Video bạn tạm dừng sẽ tiếp tục ở trạng thái dừng khi bạn quay lại ứng dụng hoặc đóng ảnh từ bình luận thay vì phát lại từ đầu. Video đang phát dở sẽ phát bình thường. Tính năng này hoạt động trên Android 10 trở lên.");
         table.put("A web address someone left in a comment can be tapped instead of copied out by hand. Tapping anywhere else in the comment still does what it did.",
                 "Địa chỉ web do ai đó để lại trong bình luận có thể được chạm vào thay vì phải sao chép thủ công. Chạm vào bất kỳ vị trí nào khác trong bình luận vẫn thực hiện chức năng ban đầu của nó.");
         table.put("A zone name like Europe/Belgrade, used in place of the country's. Daylight saving follows by itself. Empty means the country's own zone.",
@@ -692,11 +695,11 @@ final class L10nTranslationsVi {
                 "Đã thêm %1$s video đã xem.");
         table.put("Added 1 seen video",
                 "Đã thêm 1 video đã xem");
-        table.put("Added 1 seen video.",
-                "Đã thêm 1 video đã xem.");
     }
 
     private static void fill5(Map<String, String> table) {
+        table.put("Added 1 seen video.",
+                "Đã thêm 1 video đã xem.");
         table.put("Added one older seen video to this account",
                 "Đã thêm 1 video đã xem cũ hơn vào tài khoản này");
         table.put("Added to this account.",
@@ -815,11 +818,11 @@ final class L10nTranslationsVi {
                 "Cho phép TikTok truy cập bộ nhớ để lưu ảnh đại diện");
         table.put("Allow storage for TikTok to save sounds",
                 "Cho phép TikTok truy cập bộ nhớ để lưu âm thanh");
-        table.put("Allow storage for TikTok to save stories",
-                "Cho phép TikTok truy cập bộ nhớ để lưu tin (story)");
     }
 
     private static void fill6(Map<String, String> table) {
+        table.put("Allow storage for TikTok to save stories",
+                "Cho phép TikTok truy cập bộ nhớ để lưu tin (story)");
         table.put("Allow storage for TikTok to save the clip",
                 "Cho phép TikTok truy cập bộ nhớ để lưu đoạn clip");
         table.put("Allow voice comments",
@@ -938,11 +941,11 @@ final class L10nTranslationsVi {
                 "Hỏi trước khi Không quan tâm, bỏ theo dõi và chặn");
         table.put("Ask for the quality on each save",
                 "Hỏi chất lượng mỗi lần lưu");
-        table.put("Ask for the unlock your phone uses, like a fingerprint or a PIN, when TikTok starts and when you come back to it. A link you open from another app still goes to its video once you unlock. While this is on, TikTok's preview in recent apps stays blank. Needs a screen lock on the phone.",
-                "Yêu cầu phương thức mở khóa của điện thoại (như vân tay hoặc mã PIN) khi khởi động TikTok và khi bạn quay lại ứng dụng. Liên kết bạn mở từ ứng dụng khác vẫn chuyển đến video sau khi bạn mở khóa. Khi bật tính năng này, bản xem trước của TikTok trong danh sách ứng dụng gần đây sẽ trống. Yêu cầu điện thoại phải có khóa màn hình.");
     }
 
     private static void fill7(Map<String, String> table) {
+        table.put("Ask for the unlock your phone uses, like a fingerprint or a PIN, when TikTok starts and when you come back to it. A link you open from another app still goes to its video once you unlock. While this is on, TikTok's preview in recent apps stays blank. Needs a screen lock on the phone.",
+                "Yêu cầu phương thức mở khóa của điện thoại (như vân tay hoặc mã PIN) khi khởi động TikTok và khi bạn quay lại ứng dụng. Liên kết bạn mở từ ứng dụng khác vẫn chuyển đến video sau khi bạn mở khóa. Khi bật tính năng này, bản xem trước của TikTok trong danh sách ứng dụng gần đây sẽ trống. Yêu cầu điện thoại phải có khóa màn hình.");
         table.put("Asks TikTok to clear its caches when its memory nears the point where Android closes the main screen and the feed starts over.",
                 "Yêu cầu TikTok xóa bộ nhớ đệm khi bộ nhớ của nó gần đến ngưỡng mà Android đóng màn hình chính và bảng tin bắt đầu lại từ đầu.");
         table.put("At midnight",
@@ -1061,11 +1064,11 @@ final class L10nTranslationsVi {
                 "Chặn vị trí");
         table.put("Block motion sensors",
                 "Chặn cảm biến chuyển động");
-        table.put("Block new bottom tabs",
-                "Chặn các thẻ dưới cùng mới");
     }
 
     private static void fill8(Map<String, String> table) {
+        table.put("Block new bottom tabs",
+                "Chặn các thẻ dưới cùng mới");
         table.put("Block new feed tabs",
                 "Chặn các thẻ bảng tin mới");
         table.put("Block popups",
@@ -1148,6 +1151,8 @@ final class L10nTranslationsVi {
                 "Duyệt xem");
         table.put("Budgets and reminders",
                 "Ngân sách và lời nhắc");
+        table.put("Build a local 9:16 Streak Story with your TikTok contacts, days, message count and TikTok streak GIFs. Save to gallery or share to TikTok Story.",
+                "Tạo Story Chuỗi 9:16 ngay trên thiết bị với danh bạ TikTok, số ngày, số tin nhắn và GIF chuỗi TikTok. Lưu vào thư viện hoặc chia sẻ lên TikTok Story.");
         table.put("Build details",
                 "Chi tiết bản dựng");
         table.put("Build details copied to the clipboard",
@@ -1182,13 +1187,13 @@ final class L10nTranslationsVi {
                 "Phụ đề phía trên bình luận");
         table.put("Caption background",
                 "Nền phụ đề");
+    }
+
+    private static void fill9(Map<String, String> table) {
         table.put("Caption boldness",
                 "Độ đậm phụ đề");
         table.put("Caption height",
                 "Chiều cao phụ đề");
-    }
-
-    private static void fill9(Map<String, String> table) {
         table.put("Caption height in Clear display",
                 "Chiều cao phụ đề khi bật xóa hiển thị");
         table.put("Caption height in landscape",
@@ -1305,13 +1310,13 @@ final class L10nTranslationsVi {
                 "Xóa mục Yêu thích sau %1$d");
         table.put("Clearing seen videos",
                 "Đang xóa video đã xem");
+    }
+
+    private static void fill10(Map<String, String> table) {
         table.put("Clearing suggested accounts",
                 "Đang xóa tài khoản được đề xuất");
         table.put("Clearing, %1$d so far",
                 "Đang xóa, cho đến nay đã được %1$d");
-    }
-
-    private static void fill10(Map<String, String> table) {
         table.put("Clears TikTok's message search and adds back every message saved on this phone, newest first. It keeps going after you leave search.",
                 "Xóa tìm kiếm tin nhắn của TikTok và thêm lại mọi tin nhắn đã lưu trên điện thoại này, bắt đầu từ tin mới nhất. Vẫn chạy tiếp sau khi bạn rời trang tìm kiếm.");
         table.put("Clears the recent events, saved crash reports, a recorded screen layout and the Hook status results above.",
@@ -1428,13 +1433,13 @@ final class L10nTranslationsVi {
                 "Sao chép chi tiết bản dựng");
         table.put("Copy comments without username",
                 "Sao chép bình luận không kèm tên người dùng");
+    }
+
+    private static void fill11(Map<String, String> table) {
         table.put("Copy name",
                 "Sao chép tên");
         table.put("Copy only the comment text when using TikTok's copy comment action.",
                 "Chỉ sao chép nội dung bình luận khi sử dụng thao tác sao chép bình luận của TikTok.");
-    }
-
-    private static void fill11(Map<String, String> table) {
         table.put("Copy or save which patches and options this Hushfeed was built with.",
                 "Sao chép hoặc lưu các bản vá và tùy chọn đã được sử dụng để xây dựng Hushfeed này.");
         table.put("Copy quick report",
@@ -1459,6 +1464,16 @@ final class L10nTranslationsVi {
                 "Không thể lưu video được bảo vệ chống sao chép");
         table.put("Corner size on profile grids",
                 "Độ bo góc trên lưới trang cá nhân");
+        table.put("Cosmic purple",
+                "Tím vũ trụ");
+        table.put("Cosmic streak",
+                "Chuỗi vũ trụ");
+        table.put("Could not open Streak Story",
+                "Không thể mở Story Chuỗi");
+        table.put("Could not open image",
+                "Không thể mở ảnh");
+        table.put("Could not save Streak Story",
+                "Không thể lưu Story Chuỗi");
         table.put("Couldn't add the caption. Saving without it.",
                 "Không thêm được chú thích. Vẫn đang lưu.");
         table.put("Couldn't add the older seen videos. Try again.",
@@ -1541,6 +1556,9 @@ final class L10nTranslationsVi {
                 "Không thể đọc danh sách này. Vui lòng đóng lại và thử lại.");
         table.put("Couldn't read your saved stickers. Try again.",
                 "Không đọc được nhãn dán đã lưu. Hãy thử lại.");
+    }
+
+    private static void fill12(Map<String, String> table) {
         table.put("Couldn't rebuild search. Try again.",
                 "Không tạo lại được. Vui lòng thử lại.");
         table.put("Couldn't recover a change. Restore a backup if needed.",
@@ -1555,9 +1573,6 @@ final class L10nTranslationsVi {
                 "Không thể đặt lại cài đặt. Vui lòng thử lại.");
         table.put("Couldn't reset this override. Try again.",
                 "Không thể đặt lại ghi đè này. Vui lòng thử lại.");
-    }
-
-    private static void fill12(Map<String, String> table) {
         table.put("Couldn't restart TikTok. Close it and open it again.",
                 "Không thể khởi động lại TikTok. Vui lòng đóng và mở lại ứng dụng.");
         table.put("Couldn't restore seen history. Your saved history is unchanged.",
@@ -1660,8 +1675,13 @@ final class L10nTranslationsVi {
                 "Phủ kín cả cửa sổ mà không cắt bớt gì. Để làm vậy video sẽ cao hơn hoặc rộng hơn một chút. Video có hình dạng khác xa màn hình sẽ giữ kích thước của TikTok.");
         table.put("Create",
                 "Tạo");
+        table.put("Create Streak Story",
+                "Tạo Story Chuỗi");
         table.put("Creator",
                 "Nhà sáng tạo");
+    }
+
+    private static void fill13(Map<String, String> table) {
         table.put("Creator exceptions",
                 "Ngoại lệ nhà sáng tạo");
         table.put("Creators and sounds",
@@ -1678,9 +1698,6 @@ final class L10nTranslationsVi {
                 "Hiện tại");
         table.put("Current %1$s",
                 "%1$s hiện tại");
-    }
-
-    private static void fill13(Map<String, String> table) {
         table.put("Current state",
                 "Trạng thái hiện tại");
         table.put("Current: %1$s",
@@ -1695,8 +1712,12 @@ final class L10nTranslationsVi {
                 "Giá trị tùy chỉnh");
         table.put("Custom value…",
                 "Giá trị tùy chỉnh…");
+        table.put("Custom visual",
+                "Hình tùy chỉnh");
         table.put("Cuts the tracking bits out of links you share.",
                 "Cắt bỏ các đoạn theo dõi (tracking) khỏi các liên kết bạn chia sẻ.");
+        table.put("DAY STREAK",
+                "NGÀY LIÊN TIẾP");
         table.put("DM translation preview",
                 "Bản xem trước bản dịch tin nhắn (DM)");
         table.put("Daily budget",
@@ -1781,6 +1802,9 @@ final class L10nTranslationsVi {
                 "Quyền truy cập thiết bị");
         table.put("Device language, then original",
                 "Ngôn ngữ thiết bị, sau đó đến ngôn ngữ gốc");
+    }
+
+    private static void fill14(Map<String, String> table) {
         table.put("Diagnostic data cleared. Tap again to put it back.",
                 "Đã xóa dữ liệu chẩn đoán. Chạm lại để khôi phục.");
         table.put("Diagnostic data put back",
@@ -1789,6 +1813,8 @@ final class L10nTranslationsVi {
                 "Đã sao chép báo cáo chẩn đoán vào bộ nhớ tạm");
         table.put("Diagnostics",
                 "Chẩn đoán");
+        table.put("Diamond streak",
+                "Chuỗi kim cương");
         table.put("Dim when idle",
                 "Làm mờ khi không hoạt động");
         table.put("Dim when idle and shift",
@@ -1801,9 +1827,6 @@ final class L10nTranslationsVi {
                 "Đã vô hiệu hóa");
         table.put("Discard edits",
                 "Hủy bỏ chỉnh sửa");
-    }
-
-    private static void fill14(Map<String, String> table) {
         table.put("Discover",
                 "Khám phá");
         table.put("Discover in the bottom bar",
@@ -1902,6 +1925,9 @@ final class L10nTranslationsVi {
                 "Video và ảnh của mỗi nhà sáng tạo được lưu vào một thư mục mang tên họ, bên trong các nơi lưu ở trên. Giống như bắt đầu tên tệp bằng {creator}/.");
         table.put("Each line on the Account facts sheet sits in a rounded bar of its own, its name small over its value, so long values are easier to read. Tap a bar to copy its value.",
                 "Mỗi dòng trong cửa sổ Thông tin tài khoản nằm trong một thanh bo tròn riêng, tên dòng nhỏ phía trên giá trị, nên giá trị dài dễ đọc hơn. Chạm vào một thanh để sao chép giá trị của thanh đó.");
+    }
+
+    private static void fill15(Map<String, String> table) {
         table.put("Each time Hushfeed reads your whole followers or following list, it notes who's new and who's gone, with the date. Export followers and following, Unfollow accounts that don't follow you back and Update now under Follow history all read them. It stays on this phone.",
                 "Mỗi lần Hushfeed đọc toàn bộ danh sách người theo dõi hoặc đang theo dõi của bạn, nó ghi lại ai mới đến và ai đã rời đi, kèm ngày. Các mục đọc danh sách là Xuất danh sách người theo dõi và đang theo dõi, Bỏ theo dõi tài khoản không theo dõi lại bạn và Cập nhật ngay trong Lịch sử theo dõi. Tất cả chỉ lưu trên điện thoại này.");
         table.put("Each time TikTok starts, deletes the offline videos you've already watched, so the next download fills their places with new ones. A video counts as watched once it's been on screen.",
@@ -1924,9 +1950,6 @@ final class L10nTranslationsVi {
                 "Hiệu ứng sẽ hỏi máy chủ TikTok xem điện thoại của bạn có chạy được không và một số hiệu ứng bị từ chối trên máy cũ. Tùy chọn này giả lập báo cho máy chủ hiệu ứng rằng bạn dùng Galaxy S24 Ultra, hoặc điện thoại bạn nhập bên dưới. Đăng nhập và các tính năng khác vẫn nhận diện đúng điện thoại thực. Hiệu ứng phần cứng không hỗ trợ vẫn có thể không chạy được.");
         table.put("Empty",
                 "Trống");
-    }
-
-    private static void fill15(Map<String, String> table) {
         table.put("Empty the menu that opens when you press and hold TikTok's icon on the home screen. Turning this off asks TikTok to build them again. Tapping the icon still opens the app, and a shortcut you pinned yourself stays where you put it.",
                 "Làm trống menu xuất hiện khi bạn nhấn và giữ biểu tượng TikTok trên màn hình chính. Tắt tính năng này sẽ yêu cầu TikTok tạo lại menu đó. Nhấn vào biểu tượng vẫn mở ứng dụng và lối tắt bạn tự ghim sẽ được giữ nguyên vị trí.");
         table.put("Enable",
@@ -2025,6 +2048,9 @@ final class L10nTranslationsVi {
                 "Đã xuất %1$d bình luận và %2$d phản hồi");
         table.put("Exported %1$d loaded values",
                 "Đã xuất %1$d giá trị đã tải");
+    }
+
+    private static void fill16(Map<String, String> table) {
         table.put("Exported 1 loaded value",
                 "Đã xuất 1 giá trị đã tải");
         table.put("Extra bold",
@@ -2047,9 +2073,6 @@ final class L10nTranslationsVi {
                 "Gia đình thông minh");
         table.put("Favorites",
                 "Yêu thích");
-    }
-
-    private static void fill16(Map<String, String> table) {
         table.put("Favorites (%1$s)",
                 "Yêu thích (%1$s)");
         table.put("Favorites range",
@@ -2128,6 +2151,8 @@ final class L10nTranslationsVi {
                 "Người gọi đầu tiên");
         table.put("First rejection:",
                 "Lần từ chối đầu tiên:");
+        table.put("First spark",
+                "Tia lửa đầu tiên");
         table.put("Fit the video to the screen",
                 "Hiển thị vừa vặn video trên màn hình");
         table.put("Floating bottom bar",
@@ -2146,6 +2171,9 @@ final class L10nTranslationsVi {
                 "Thư mục riêng cho từng nhà sáng tạo");
         table.put("Follow",
                 "Theo dõi");
+    }
+
+    private static void fill17(Map<String, String> table) {
         table.put("Follow history",
                 "Lịch sử theo dõi");
         table.put("Follow history cleared",
@@ -2170,9 +2198,6 @@ final class L10nTranslationsVi {
                 "Đang theo dõi");
         table.put("Following list",
                 "Danh sách Đã follow");
-    }
-
-    private static void fill17(Map<String, String> table) {
         table.put("Follows you",
                 "Theo dõi bạn");
         table.put("For Hushfeed's settings and messages. TikTok keeps its own language.",
@@ -2221,6 +2246,8 @@ final class L10nTranslationsVi {
                 "Đang xóa bộ nhớ video đã lưu");
         table.put("Forgotten. Tap to put them back.",
                 "Đã xóa khỏi bộ nhớ. Chạm để khôi phục lại.");
+        table.put("Found %1$s TikTok streak assets",
+                "Đã tìm thấy %1$s tài nguyên chuỗi TikTok");
         table.put("Found %1$s in your chats.",
                 "Đã tìm thấy %1$s trong các đoạn chat của bạn.");
         table.put("Frame saved to %1$s",
@@ -2233,6 +2260,16 @@ final class L10nTranslationsVi {
                 "Giải phóng dung lượng");
         table.put("Freeze TikTok's experiments",
                 "Đóng băng thử nghiệm của TikTok");
+        table.put("Fresh spark started",
+                "Tia lửa mới đã bắt đầu");
+        table.put("Friend",
+                "Bạn bè");
+        table.put("Friend @username",
+                "@tên người dùng của bạn bè");
+        table.put("Friend name",
+                "Tên bạn bè");
+        table.put("Friend photo",
+                "Ảnh bạn bè");
         table.put("Friends",
                 "Bạn bè");
         table.put("Friends in the top tabs",
@@ -2257,6 +2294,9 @@ final class L10nTranslationsVi {
                 "Đã sao chép liên kết đầy đủ");
         table.put("Full long-press menu in search results",
                 "Menu nhấn giữ đầy đủ trong kết quả tìm kiếm");
+    }
+
+    private static void fill18(Map<String, String> table) {
         table.put("Full long-press menu on a creator's videos",
                 "Menu nhấn giữ đầy đủ trên video của nhà sáng tạo");
         table.put("Full report saved to %1$s",
@@ -2293,9 +2333,6 @@ final class L10nTranslationsVi {
                 "Bộ sưu tập quà tặng");
         table.put("Gifter level",
                 "Cấp độ người tặng quà");
-    }
-
-    private static void fill18(Map<String, String> table) {
         table.put("Gifter points",
                 "Điểm người tặng quà");
         table.put("Gifter points for the next level",
@@ -2322,6 +2359,8 @@ final class L10nTranslationsVi {
                 "Hãy mở màn hình đó. Ghi hình sau %1$d giây.");
         table.put("Going slower this time",
                 "Lần này chậm hơn");
+        table.put("Golden flame",
+                "Ngọn lửa vàng");
         table.put("Got it",
                 "Đã hiểu");
         table.put("Gradient",
@@ -2378,6 +2417,9 @@ final class L10nTranslationsVi {
                 "Ẩn bảng thông báo");
         table.put("Hide CAPTCHA popups",
                 "Ẩn cửa sổ CAPTCHA");
+    }
+
+    private static void fill19(Map<String, String> table) {
         table.put("Hide CAPTCHA popups in Hushfeed skips these",
                 "Ẩn cửa sổ CAPTCHA trong Hushfeed bỏ qua chúng");
         table.put("Hide Check your sources warnings",
@@ -2416,9 +2458,6 @@ final class L10nTranslationsVi {
                 "Ẩn ưu đãi Promote trên video của bạn");
         table.put("Hide Search this image prompts",
                 "Ẩn gợi ý \"Tìm kiếm hình ảnh này\"");
-    }
-
-    private static void fill19(Map<String, String> table) {
         table.put("Hide Send to new group",
                 "Ẩn Gửi tới nhóm mới");
         table.put("Hide Series",
@@ -2501,6 +2540,9 @@ final class L10nTranslationsVi {
                 "Ẩn các huy hiệu quảng cáo nổi, đồng xu và biểu ngữ hẹn giờ trên bảng tin.");
         table.put("Hide floating promotions",
                 "Ẩn khuyến mại nổi");
+    }
+
+    private static void fill20(Map<String, String> table) {
         table.put("Hide from the host next time",
                 "Ẩn khỏi chủ phòng lần sau");
         table.put("Hide gaming LIVEs",
@@ -2539,9 +2581,6 @@ final class L10nTranslationsVi {
                 "Ẩn bài đăng dạng ảnh");
         table.put("Hide photo posts from the feed.",
                 "Ẩn bài đăng dạng ảnh khỏi bảng tin.");
-    }
-
-    private static void fill20(Map<String, String> table) {
         table.put("Hide picture comments",
                 "Ẩn bình luận bằng hình ảnh");
         table.put("Hide place badges on videos, including cards with multiple places. Videos and your location permissions stay unchanged.",
@@ -2624,6 +2663,9 @@ final class L10nTranslationsVi {
                 "Ẩn khảo sát");
         table.put("Hide tabs TikTok adds later unless you allow them.",
                 "Ẩn các thẻ mà TikTok thêm vào sau trừ khi bạn cho phép.");
+    }
+
+    private static void fill21(Map<String, String> table) {
         table.put("Hide the \"Search this image\" prompt shown over videos. The feed search button and suggestions above comments are separate settings.",
                 "Ẩn lời nhắc \"Tìm kiếm hình ảnh này\" hiển thị trên video. Nút tìm kiếm bảng tin và gợi ý phía trên bình luận là các cài đặt độc lập.");
         table.put("Hide the AI Cast button",
@@ -2662,9 +2704,6 @@ final class L10nTranslationsVi {
                 "Ẩn nút Toàn màn hình");
         table.put("Hide the Full screen button over videos. Playback and automatic rotation keep working as before.",
                 "Ẩn nút toàn màn hình trên video. Quá trình phát và tự động xoay màn hình vẫn hoạt động bình thường như trước.");
-    }
-
-    private static void fill21(Map<String, String> table) {
         table.put("Hide the Hushfeed row",
                 "Ẩn mục Hushfeed");
         table.put("Hide the Inbox search button",
@@ -2747,6 +2786,9 @@ final class L10nTranslationsVi {
                 "Ẩn lời nhắc trò chuyện nhóm");
         table.put("Hide the heart and the number beside it on each comment and reply. The thumbs down stays.",
                 "Ẩn trái tim và con số bên cạnh ở mỗi bình luận và trả lời. Nút không thích vẫn giữ nguyên.");
+    }
+
+    private static void fill22(Map<String, String> table) {
         table.put("Hide the heart on comments",
                 "Ẩn trái tim trên bình luận");
         table.put("Hide the launcher shortcuts",
@@ -2785,9 +2827,6 @@ final class L10nTranslationsVi {
                 "Ẩn nút phần thưởng màu tím bên cạnh nút Thêm bạn bè trên trang cá nhân của bạn.");
         table.put("Hide the question cards TikTok slides over a video near its end, and the buttons that ask if you're interested in it.",
                 "Ẩn các thẻ câu hỏi mà TikTok trượt qua video khi gần kết thúc và các nút hỏi bạn có quan tâm hay không.");
-    }
-
-    private static void fill22(Map<String, String> table) {
         table.put("Hide the question cards TikTok sometimes puts in a comment list to ask what you think.",
                 "Ẩn các thẻ câu hỏi mà TikTok đôi khi đặt trong danh sách bình luận để hỏi ý kiến của bạn.");
         table.put("Hide the quick comment bar",
@@ -2870,6 +2909,9 @@ final class L10nTranslationsVi {
                 "Ẩn các thao tác video");
         table.put("Hide videos marked as paid partnership or branded content.",
                 "Ẩn các video được dán nhãn hợp tác trả phí hoặc nội dung thương hiệu.");
+    }
+
+    private static void fill23(Map<String, String> table) {
         table.put("Hide videos marked as using promotional music.",
                 "Ẩn các video được dán nhãn sử dụng âm nhạc quảng cáo.");
         table.put("Hide videos posted as part of a playlist.",
@@ -2908,9 +2950,6 @@ final class L10nTranslationsVi {
                 "Ẩn dấu X ở đầu phần bình luận, các nút bên cạnh sẽ dịch sang lấp chỗ trống. Sử dụng nút Quay lại hoặc vuốt xuống để đóng phần bình luận.");
         table.put("Hides the button that stretches the comments over the whole screen. Turn on Open the comments at full height to have them open that way.",
                 "Ẩn nút kéo phần bình luận ra toàn màn hình. Bật Mở bảng bình luận toàn màn hình để bình luận luôn mở như vậy.");
-    }
-
-    private static void fill23(Map<String, String> table) {
         table.put("Hides the button that turns the people you picked into a new group chat. Send separately stays.",
                 "Ẩn nút biến những người bạn đã chọn thành một nhóm chat mới. Gửi riêng vẫn giữ nguyên.");
         table.put("Hides the chat messages that scroll over a LIVE's video. The comment box and the room's buttons stay.",
@@ -2993,6 +3032,9 @@ final class L10nTranslationsVi {
                 "Bảng bình luận chiếm bao nhiêu phần màn hình khi mở. Khi Mở bảng bình luận toàn màn hình đang bật thì tùy chọn đó được ưu tiên.");
         table.put("How much of the video shows through the glass pill on the main feed. Most see-through shows the most and Frosted the least.",
                 "Mức độ hiển thị của video xuyên qua thanh viên thuốc bằng kính trên bảng tin chính. Trong suốt nhất sẽ thấy rõ video nhất và Kính mờ sẽ thấy ít nhất.");
+    }
+
+    private static void fill24(Map<String, String> table) {
         table.put("How much of the window's width the comments take while they're beside the video. Use 0 for TikTok's width, or %1$d to %2$d percent. Restart TikTok to apply this.",
                 "Bình luận chiếm bao nhiêu phần chiều rộng cửa sổ khi nằm bên cạnh video. Dùng 0 để giữ chiều rộng của TikTok, hoặc từ %1$d đến %2$d phần trăm. Khởi động lại TikTok để áp dụng.");
         table.put("How much the video behind the glass pill on the main feed is blurred.",
@@ -3031,9 +3073,6 @@ final class L10nTranslationsVi {
                 "Menu Hushfeed");
         table.put("Hushfeed menu in a LIVE's share panel",
                 "Menu Hushfeed trong bảng chia sẻ của LIVE");
-    }
-
-    private static void fill24(Map<String, String> table) {
         table.put("Hushfeed menu in the small window",
                 "Menu Hushfeed trong cửa sổ thu nhỏ");
         table.put("Hushfeed menu, recording",
@@ -3116,6 +3155,9 @@ final class L10nTranslationsVi {
                 "Thay cho phần cài đặt này. Danh sách có nút đưa bạn quay lại đây.");
         table.put("Invisible controls button",
                 "Nút ẩn điều khiển");
+    }
+
+    private static void fill25(Map<String, String> table) {
         table.put("Invite friends",
                 "Mời bạn bè");
         table.put("It keeps going if you close this box, and pauses while TikTok isn't on screen.",
@@ -3154,9 +3196,6 @@ final class L10nTranslationsVi {
                 "Lưu lịch sử theo dõi");
         table.put("Keep a follow history is off, so new reads aren't noted.",
                 "Lưu lịch sử theo dõi đang tắt nên các lần đọc mới không được ghi lại.");
-    }
-
-    private static void fill25(Map<String, String> table) {
         table.put("Keep a local record of what you have watched and hide those videos when the feed sends them again.",
                 "Lưu bản ghi cục bộ về những nội dung bạn đã xem và ẩn các video đó khi bảng tin tải lại chúng.");
         table.put("Keep a paused video paused",
@@ -3239,6 +3278,9 @@ final class L10nTranslationsVi {
                 "Giữ video bên dưới các tab trên cùng");
         table.put("Keep the video full size under comments",
                 "Giữ video ở kích thước đầy đủ dưới bình luận");
+    }
+
+    private static void fill26(Map<String, String> table) {
         table.put("Keep this string to %1$s characters or fewer",
                 "Giữ chuỗi này tối đa %1$s ký tự");
         table.put("Keep this structured value to %1$s KB or less",
@@ -3277,9 +3319,6 @@ final class L10nTranslationsVi {
                 "Nút LIVE trong menu nhấn giữ");
         table.put("LIVE chat auto-translate",
                 "Tự động dịch chat trong LIVE");
-    }
-
-    private static void fill26(Map<String, String> table) {
         table.put("LIVE ended or dropped. Recording saved to %1$s",
                 "LIVE đã kết thúc hoặc ngắt. Đã lưu vào %1$s");
         table.put("LIVE feed",
@@ -3362,6 +3401,9 @@ final class L10nTranslationsVi {
                 "Bố cục");
         table.put("Layout not recorded. Try again from Diagnostics.",
                 "Chưa ghi bố cục. Hãy thử lại từ mục Chẩn đoán.");
+    }
+
+    private static void fill27(Map<String, String> table) {
         table.put("Layout recorded. Export the report to send it.",
                 "Đã ghi lại bố cục. Hãy xuất báo cáo để gửi.");
         table.put("Layout, search, profile and system",
@@ -3394,15 +3436,14 @@ final class L10nTranslationsVi {
                 "Đã rời khỏi TikTok do không có thao tác chạm");
         table.put("Left edge strip",
                 "Dải cạnh trái");
+        table.put("Legendary year-long streak",
+                "Chuỗi huyền thoại tròn một năm");
         table.put("Length and views per like",
                 "Độ dài và lượt xem trên mỗi lượt thích");
         table.put("Less than a minute left",
                 "Còn lại chưa đầy một phút");
         table.put("Let a LIVE fill the screen up to the top edge. The status bar comes back when you leave the LIVE. Swipe down from the top to peek at it.",
                 "Cho phép buổi LIVE lấp đầy màn hình lên tận mép trên. Thanh trạng thái sẽ xuất hiện lại khi bạn thoát LIVE. Vuốt xuống từ mép trên để xem nhanh.");
-    }
-
-    private static void fill27(Map<String, String> table) {
         table.put("Let a LIVE reach the top edge with the clock and status icons over it, instead of a black strip. Hide the status bar in LIVE rooms takes them away instead.",
                 "Cho phép buổi LIVE tràn lên mép trên màn hình với đồng hồ và biểu tượng trạng thái đè lên trên thay vì vạch màu đen. Tùy chọn Ẩn thanh trạng thái trong phòng LIVE sẽ ẩn các biểu tượng này.");
         table.put("Let comments, repost notes and your bio run past the length TikTok's app stops at, and captions carry more hashtags than its cap. TikTok's servers can still turn down a long text or a post with many hashtags.",
@@ -3483,6 +3524,9 @@ final class L10nTranslationsVi {
                 "Đã sao chép liên kết");
         table.put("Link opened the usual way",
                 "Đã mở liên kết theo cách thường");
+    }
+
+    private static void fill28(Map<String, String> table) {
         table.put("Links",
                 "Liên kết");
         table.put("Links in comments open",
@@ -3523,9 +3567,6 @@ final class L10nTranslationsVi {
                 "Đang tải các cổng…");
         table.put("Loading more of the list",
                 "Đang tải thêm danh sách");
-    }
-
-    private static void fill28(Map<String, String> table) {
         table.put("Loading page %1$s…",
                 "Đang tải trang %1$s…");
         table.put("Loading replies, %1$d of %2$d",
@@ -3606,6 +3647,9 @@ final class L10nTranslationsVi {
                 "Đang tìm kiếm ứng dụng");
         table.put("Looking up the song",
                 "Đang tìm bài hát");
+    }
+
+    private static void fill29(Map<String, String> table) {
         table.put("Loop a story",
                 "Lặp lại tin (story)");
         table.put("Lower, near the bottom",
@@ -3646,9 +3690,6 @@ final class L10nTranslationsVi {
                 "Trình quản lý");
         table.put("Mark kept messages",
                 "Đánh dấu tin nhắn được giữ lại");
-    }
-
-    private static void fill29(Map<String, String> table) {
         table.put("Mark saved videos",
                 "Đánh dấu các video đã lưu");
         table.put("Marked as not interested",
@@ -3697,6 +3738,8 @@ final class L10nTranslationsVi {
                 "Nội dung thông báo");
         table.put("Message title",
                 "Tiêu đề thông báo");
+        table.put("Messages",
+                "Tin nhắn");
         table.put("Messages, profiles and search still work.",
                 "Tin nhắn, trang cá nhân và tìm kiếm vẫn hoạt động bình thường.");
         table.put("Microphone in use",
@@ -3713,6 +3756,8 @@ final class L10nTranslationsVi {
                 "Số phút LIVE đã phát");
         table.put("Missed messages",
                 "Tin nhắn bị lỡ");
+        table.put("Monthly streak milestone",
+                "Cột mốc chuỗi hàng tháng");
         table.put("More hashtags per post",
                 "Nhiều thẻ hashtag hơn trên mỗi bài đăng");
         table.put("More items are available.",
@@ -3725,6 +3770,9 @@ final class L10nTranslationsVi {
                 "Trong suốt hơn");
         table.put("More than %1$d comments were loaded, so the rest aren't in the file.",
                 "Đã tải hơn %1$d bình luận, các bình luận còn lại không có trong tệp.");
+    }
+
+    private static void fill30(Map<String, String> table) {
         table.put("Most liked first",
                 "Nhiều lượt thích nhất trước");
         table.put("Most see-through",
@@ -3769,9 +3817,6 @@ final class L10nTranslationsVi {
                 "Lượt thích của tôi trên điện thoại này");
         table.put("My watch history",
                 "Lịch sử xem của tôi");
-    }
-
-    private static void fill30(Map<String, String> table) {
         table.put("Name copied",
                 "Đã sao chép tên");
         table.put("Names to listen for",
@@ -3780,6 +3825,8 @@ final class L10nTranslationsVi {
                 "Lân cận");
         table.put("Needs Android 13 or newer.",
                 "Cần Android 13 trở lên.");
+        table.put("Neon mint",
+                "Bạc hà neon");
         table.put("Network error. %1$d removed, %2$d skipped.",
                 "Lỗi mạng. Đã xóa %1$d, bỏ qua %2$d.");
         table.put("Network error. %1$d removed.",
@@ -3828,6 +3875,8 @@ final class L10nTranslationsVi {
                 "Không thấy LIVE để chia sẻ. Hãy mở lại LIVE.");
         table.put("No LIVE found. Reopen the LIVE.",
                 "Không thấy LIVE. Hãy mở lại LIVE.");
+        table.put("No TikTok DM contacts found",
+                "Không có danh bạ DM TikTok");
         table.put("No Wi-Fi for 30 minutes. Save again on Wi-Fi.",
                 "Mất Wi-Fi 30 phút. Hãy lưu lại khi có Wi-Fi.");
         table.put("No accounts are excluded yet. Add a handle or user ID above.",
@@ -3844,6 +3893,9 @@ final class L10nTranslationsVi {
                 "Chưa có ảnh huy hiệu nào được lưu");
         table.put("No changes since %1$s",
                 "Không có thay đổi từ %1$s");
+    }
+
+    private static void fill31(Map<String, String> table) {
         table.put("No chat with @%1$s turned up on this account. Open your chat with them once, then try again.",
                 "Không tìm thấy đoạn chat nào với @%1$s trên tài khoản này. Hãy mở đoạn chat với họ một lần rồi thử lại.");
         table.put("No clean copy yet. Saved the watermarked one to %1$s",
@@ -3892,9 +3944,6 @@ final class L10nTranslationsVi {
                 "Không có cổng nào khớp với tìm kiếm và bộ lọc này.");
         table.put("No group chat named %1$s turned up on this account. Open your Inbox once so TikTok loads it, then try again.",
                 "Không tìm thấy trò chuyện nhóm nào có tên %1$s trên tài khoản này. Hãy mở Hộp thư đến một lần để TikTok tải dữ liệu rồi thử lại.");
-    }
-
-    private static void fill31(Map<String, String> table) {
         table.put("No hidden creators match this search. Clear the search to see them all.",
                 "Không có nhà sáng tạo bị ẩn nào khớp với tìm kiếm này. Xóa tìm kiếm để xem tất cả.");
         table.put("No limit",
@@ -3967,6 +4016,9 @@ final class L10nTranslationsVi {
                 "Không thể lưu bức ảnh nào. Vui lòng thử lại.");
         table.put("None of the picked videos could be saved. Try again.",
                 "Không thể lưu video nào đã chọn. Vui lòng thử lại.");
+    }
+
+    private static void fill32(Map<String, String> table) {
         table.put("None of them are in this build",
                 "Bản này không có công tắc nào như vậy");
         table.put("None of them are on",
@@ -4015,9 +4067,6 @@ final class L10nTranslationsVi {
                 "Chưa có dữ liệu nào được tra cứu. Hãy sử dụng ứng dụng một lúc rồi quay lại.");
         table.put("Nothing hidden.",
                 "Không ẩn nội dung nào.");
-    }
-
-    private static void fill32(Map<String, String> table) {
         table.put("Nothing in that preset can be changed here",
                 "Không có gì trong cấu hình sẵn đó đổi được ở đây");
         table.put("Nothing is in the history yet. Update now reads both of your lists to start it.",
@@ -4090,6 +4139,9 @@ final class L10nTranslationsVi {
                 "Đối với bài đăng 1 ảnh, nút Tải xuống video sẽ tạo tệp MP4 kèm âm thanh bài đăng và không có logo TikTok hay đoạn kết. Đối với bài đăng nhiều ảnh, nút Tải xuống sẽ hỏi bạn muốn lấy các ảnh gốc hay 1 video tổng hợp. Tin dạng ảnh cũng được lưu thành video.");
         table.put("On a profile that keeps its followers or following list private, that count shows in yellow, so you can tell it's private before you tap it. Yours too.",
                 "Trên hồ sơ để danh sách người theo dõi hoặc đang theo dõi ở chế độ riêng tư, con số đó hiện màu vàng để bạn biết trước khi chạm vào. Cả hồ sơ của bạn.");
+    }
+
+    private static void fill33(Map<String, String> table) {
         table.put("On long profile, Liked and sound grids, scrolling brings up a handle you can drag through what's loaded, plus Top, Back and End buttons. Back returns to where you were.",
                 "Trên lưới trang cá nhân, video đã thích và âm thanh dài, khi cuộn sẽ hiện tay cầm để kéo qua phần đã tải, cùng các nút Đầu, Quay lại và Cuối. Quay lại đưa bạn về chỗ cũ.");
         table.put("On mobile data",
@@ -4138,9 +4190,6 @@ final class L10nTranslationsVi {
                 "Mỗi bài một video");
         table.put("One picked",
                 "Đã chọn một");
-    }
-
-    private static void fill33(Map<String, String> table) {
         table.put("One speed from %1$s to %2$s, like 1.8, for the hold and its pull-down lock. It takes the place of the speed above. Leave empty to use that one.",
                 "Một tốc độ từ %1$s đến %2$s, ví dụ 1.8, cho thao tác giữ và khóa bằng cách kéo xuống. Nó thay cho tốc độ ở trên. Để trống để dùng tốc độ đó.");
         table.put("One value per line",
@@ -4213,6 +4262,9 @@ final class L10nTranslationsVi {
                 "Mở vị trí cài đặt");
         table.put("Open shared links privately",
                 "Mở liên kết được chia sẻ một cách riêng tư");
+    }
+
+    private static void fill34(Map<String, String> table) {
         table.put("Open shared videos alone",
                 "Mở riêng các video được chia sẻ");
         table.put("Open the Story when a creator is LIVE",
@@ -4261,9 +4313,6 @@ final class L10nTranslationsVi {
                 "Tùy chọn, được sử dụng cùng với tên người dùng. Thông tin này không được hiển thị, ghi nhật ký hay đưa vào bản sao lưu.");
         table.put("Optional. Leave empty for a proxy without a password. TikTok signs in through a small relay on this phone, which other apps here could reach while TikTok is open.",
                 "Không bắt buộc. Để trống nếu proxy không có mật khẩu. TikTok đăng nhập qua một trạm chuyển tiếp nhỏ trên điện thoại này, các ứng dụng khác trên máy có thể truy cập trạm đó khi TikTok đang mở.");
-    }
-
-    private static void fill34(Map<String, String> table) {
         table.put("Opus (.ogg), a smaller file",
                 "Opus (.ogg), tệp dung lượng nhỏ hơn");
         table.put("Opus didn't work. Saving TikTok's own file.",
@@ -4336,12 +4385,17 @@ final class L10nTranslationsVi {
                 "Tạm dừng trước bảng tin");
         table.put("Pause the video while comments are open",
                 "Tạm dừng video khi đang mở phần bình luận");
+    }
+
+    private static void fill35(Map<String, String> table) {
         table.put("Paused",
                 "Đã tạm dừng");
         table.put("Paused while TikTok wasn't on screen",
                 "Đã tạm dừng khi TikTok không ở trên màn hình");
         table.put("Pauses the video behind the comment sheet while you read. It plays on from the same spot when the sheet closes.",
                 "Tạm dừng video phía sau bảng bình luận trong khi bạn đọc. Video sẽ tiếp tục phát từ vị trí đó khi đóng bảng bình luận.");
+        table.put("People",
+                "Mọi người");
         table.put("People you chat with won't see that you're typing. Needs Ghost mode on.",
                 "Những người bạn trò chuyện sẽ không thấy bạn đang gõ. Yêu cầu bật Chế độ ẩn danh.");
         table.put("People, shortcuts and sending controls",
@@ -4368,6 +4422,8 @@ final class L10nTranslationsVi {
                 "Ảnh và video bạn lưu mang ngày bài viết được đăng, nên thư viện sắp xếp chúng theo ngày đó thay vì ngày bạn lưu.");
         table.put("Photos can't be saved to the folder in that file, so your photo folder was kept",
                 "Không thể lưu ảnh vào thư mục trong tệp đó, do đó thư mục ảnh của bạn được giữ nguyên");
+        table.put("Pick GIF or image",
+                "Chọn GIF hoặc ảnh");
         table.put("Pick a .ttf or .otf file of up to %1$s MB.",
                 "Chọn tệp .ttf hoặc .otf có dung lượng tối đa %1$s MB.");
         table.put("Pick a built-in font",
@@ -4384,9 +4440,6 @@ final class L10nTranslationsVi {
                 "Chọn ảnh đại diện");
         table.put("Pick a video quality to record the screen",
                 "Chọn chất lượng video để quay màn hình");
-    }
-
-    private static void fill35(Map<String, String> table) {
         table.put("Pick all",
                 "Chọn tất cả");
         table.put("Pick apps to add to the Share via row, before More. Each gets the same link the other apps get.",
@@ -4401,6 +4454,8 @@ final class L10nTranslationsVi {
                 "Chọn tập để lưu");
         table.put("Pick for saving",
                 "Chọn để lưu");
+        table.put("Pick from TikTok contacts",
+                "Chọn từ danh bạ TikTok");
         table.put("Pick one of %1$s fonts that come with Hushfeed. Each is shown in its own style.",
                 "Chọn một trong %1$s phông chữ đi kèm Hushfeed. Mỗi phông được hiển thị theo kiểu riêng của nó.");
         table.put("Pick stories to save",
@@ -4453,6 +4508,9 @@ final class L10nTranslationsVi {
                 "Đã lưu ảnh trên điện thoại này");
         table.put("Picture: %1$s, %2$s, then %3$s",
                 "Hình: %1$s, %2$s, rồi %3$s");
+    }
+
+    private static void fill36(Map<String, String> table) {
         table.put("Pill",
                 "Viên thuốc");
         table.put("Pill corners",
@@ -4507,9 +4565,6 @@ final class L10nTranslationsVi {
                 "Tự động phát các video bị TikTok che cảnh báo nội dung mà không yêu cầu bạn phải chạm để bỏ qua cảnh báo.");
         table.put("Policy updates",
                 "Cập nhật chính sách");
-    }
-
-    private static void fill36(Map<String, String> table) {
         table.put("Popular",
                 "Phổ biến");
         table.put("Popups",
@@ -4576,6 +4631,9 @@ final class L10nTranslationsVi {
                 "Nhấn giữ một phần ba bên trái hoặc bên phải màn hình để tua lại hoặc tua tới. Một phần ba ở giữa vẫn giữ thao tác Nhấn giữ thông thường.");
         table.put("Press and hold the save button in the right column to save the video with your download settings. A tap still adds it to Favorites. It wins over Hold speed on Favorites.",
                 "Nhấn giữ nút lưu ở cột bên phải để lưu video theo cài đặt tải xuống của bạn. Chạm một lần vẫn thêm video vào Yêu thích. Nó được ưu tiên hơn Nhấn giữ mục Yêu thích để chỉnh tốc độ phát.");
+    }
+
+    private static void fill37(Map<String, String> table) {
         table.put("Preview a translation from a received text message's menu. The original message stays unchanged.",
                 "Xem bản dịch xem trước từ menu của tin nhắn văn bản đã nhận. Tin nhắn gốc vẫn giữ nguyên.");
         table.put("Preview a translation of your draft before sending it.",
@@ -4630,9 +4688,6 @@ final class L10nTranslationsVi {
                 "Ảnh đại diện (lớn)");
         table.put("Profile picture (medium)",
                 "Ảnh đại diện (vừa)");
-    }
-
-    private static void fill37(Map<String, String> table) {
         table.put("Profile picture (small)",
                 "Ảnh đại diện (nhỏ)");
         table.put("Profile picture links",
@@ -4699,6 +4754,9 @@ final class L10nTranslationsVi {
                 "Hiển thị dấu ✓ bên cạnh các video và bài đăng ảnh bạn đã lưu bằng Hushfeed trên lưới trang cá nhân và bên cạnh mốc thời gian trên bảng tin. Chỉ hoạt động khi tính năng Kiểm tra các video đã lưu trước đó đang bật.");
         table.put("Puts the button that stretches the comments over the whole screen on every video. TikTok only gives it to some accounts. Hide the expand button in comments wins if both are on.",
                 "Đặt nút kéo phần bình luận ra toàn màn hình vào mọi video. TikTok chỉ cho một số tài khoản có nút này. Nếu bật cả hai, Ẩn nút mở rộng trong bình luận sẽ được ưu tiên.");
+    }
+
+    private static void fill38(Map<String, String> table) {
         table.put("Puts the time each message was sent under it in a chat. TikTok's own timestamps stay where they are.",
                 "Hiện giờ gửi dưới mỗi tin nhắn trong cuộc trò chuyện. Các mốc thời gian sẵn có của TikTok vẫn giữ nguyên chỗ.");
         table.put("Puts your time zone after the time to the second, like EDT.",
@@ -4753,9 +4811,6 @@ final class L10nTranslationsVi {
                 "Tạo lại tìm kiếm tin nhắn");
         table.put("Rebuilding message search",
                 "Đang tạo lại tìm kiếm tin nhắn");
-    }
-
-    private static void fill38(Map<String, String> table) {
         table.put("Received message translation",
                 "Dịch tin nhắn đã nhận");
         table.put("Recent searches",
@@ -4822,6 +4877,9 @@ final class L10nTranslationsVi {
                 "Nhắc tôi sau mỗi");
         table.put("Remove",
                 "Xóa");
+    }
+
+    private static void fill39(Map<String, String> table) {
         table.put("Remove %1$s",
                 "Xóa %1$s");
         table.put("Remove all comments",
@@ -4876,9 +4934,6 @@ final class L10nTranslationsVi {
                 "Gỡ Không quan tâm khỏi bảng chia sẻ để một lần chạm nhầm không làm thay đổi bảng tin Dành cho bạn.");
         table.put("Removes every message that was kept. Each chat shows TikTok's usual notice that a message was unsent.",
                 "Xóa tất cả các tin nhắn đã được giữ lại. Mỗi khung chat sẽ hiển thị thông báo quen thuộc của TikTok rằng một tin nhắn đã bị thu hồi.");
-    }
-
-    private static void fill39(Map<String, String> table) {
         table.put("Removes every repost from your account one after another.",
                 "Lần lượt xóa mọi bài đăng lại khỏi tài khoản của bạn.");
         table.put("Removes every time kept so far.",
@@ -4907,6 +4962,8 @@ final class L10nTranslationsVi {
                 "Đang xóa các tin nhắn được giữ lại");
         table.put("Removing the picked comments in %1$d",
                 "Xóa bình luận đã chọn sau %1$d");
+        table.put("Rendering MP4 story…",
+                "Đang tạo Story MP4…");
         table.put("Reopen Hushfeed settings, then choose the file",
                 "Mở lại cài đặt Hushfeed, sau đó chọn tệp");
         table.put("Replace values when TikTok asks for them",
@@ -4943,6 +5000,9 @@ final class L10nTranslationsVi {
                 "Các giá trị đã nghiên cứu");
         table.put("Reset",
                 "Đặt lại");
+    }
+
+    private static void fill40(Map<String, String> table) {
         table.put("Reset %1$d gates",
                 "Đã đặt lại %1$d cổng");
         table.put("Reset %1$d of %2$d gates",
@@ -4999,9 +5059,6 @@ final class L10nTranslationsVi {
                 "Trả về một bản sao với các trường bên dưới đã thay đổi");
         table.put("Return after using a TikTok feature to see every gate read during the recording.",
                 "Quay lại đây sau khi sử dụng tính năng của TikTok để xem mọi cổng được đọc trong quá trình ghi hình.");
-    }
-
-    private static void fill40(Map<String, String> table) {
         table.put("Returns %1$s",
                 "Trả về %1$s");
         table.put("Reuse of content",
@@ -5062,6 +5119,13 @@ final class L10nTranslationsVi {
                 "Danh mục mẫu để kiểm tra");
         table.put("Save",
                 "Lưu");
+        table.put("Save MP4",
+                "Lưu MP4");
+        table.put("Save PNG",
+                "Lưu PNG");
+    }
+
+    private static void fill41(Map<String, String> table) {
         table.put("Save a profile picture on a long press",
                 "Nhấn giữ để lưu ảnh đại diện");
         table.put("Save a story from its share sheet",
@@ -5122,9 +5186,6 @@ final class L10nTranslationsVi {
                 "Lưu báo cáo");
         table.put("Save seen history to a file",
                 "Lưu lịch sử đã xem vào tệp");
-    }
-
-    private static void fill41(Map<String, String> table) {
         table.put("Save sound",
                 "Lưu âm thanh");
         table.put("Save sound button in the share sheet",
@@ -5185,6 +5246,9 @@ final class L10nTranslationsVi {
                 "Đã lưu %1$s/%2$s, bỏ qua %3$s, còn lại đã hủy");
         table.put("Saved %1$s of %2$s, the rest cancelled",
                 "Đã lưu %1$s/%2$s, các mục còn lại đã hủy");
+    }
+
+    private static void fill42(Map<String, String> table) {
         table.put("Saved %1$s of %2$s, the rest need more free space",
                 "Đã lưu %1$s/%2$s, phần còn lại cần thêm dung lượng");
         table.put("Saved %1$s of %2$s, the rest ran out of time",
@@ -5225,6 +5289,8 @@ final class L10nTranslationsVi {
                 "Đã lưu hồ sơ vào %1$s");
         table.put("Saved to %1$s, but without sound",
                 "Đã lưu vào %1$s, nhưng không có âm thanh");
+        table.put("Saved to gallery",
+                "Đã lưu vào thư viện");
         table.put("Saved videos forgotten. The files are still there.",
                 "Đã xóa lịch sử ghi nhớ các video đã lưu. Các tệp vẫn còn nguyên trên máy.");
         table.put("Saved videos put back",
@@ -5245,9 +5311,6 @@ final class L10nTranslationsVi {
                 "Lưu báo cáo sự cố mới nhất của TikTok trên điện thoại này để đưa vào báo cáo chẩn đoán.");
         table.put("Saves a preset as a file in Download/Hushfeed, for another phone or a friend.",
                 "Lưu cấu hình sẵn thành tệp trong Download/Hushfeed, cho điện thoại khác hoặc bạn bè.");
-    }
-
-    private static void fill42(Map<String, String> table) {
         table.put("Saves at once",
                 "Số lượt lưu đồng thời");
         table.put("Saves every sticker on your Saved stickers page to the sticker folder, moving ones included. Ones saved here before are skipped.",
@@ -5282,6 +5345,8 @@ final class L10nTranslationsVi {
                 "Đang lưu %1$s video");
         table.put("Saving %1$s. Tap Save again for the rest.",
                 "Đang lưu %1$s. Nhấn Lưu lần nữa để lưu phần còn lại.");
+        table.put("Saving PNG story…",
+                "Đang lưu Story PNG…");
         table.put("Saving and sharing",
                 "Lưu và chia sẻ");
         table.put("Saving frames needs Android 7 or newer",
@@ -5304,6 +5369,9 @@ final class L10nTranslationsVi {
                 "Đang lưu ảnh đại diện");
         table.put("Saving the recording",
                 "Đang lưu bản ghi");
+    }
+
+    private static void fill43(Map<String, String> table) {
         table.put("Saving the sound",
                 "Đang lưu âm thanh");
         table.put("Saving the sticker",
@@ -5316,6 +5384,8 @@ final class L10nTranslationsVi {
                 "Đang lưu video vào %1$s");
         table.put("Saving video: %1$s",
                 "Đang lưu video: %1$s");
+        table.put("Scanning TikTok visuals…",
+                "Đang quét hình ảnh TikTok…");
         table.put("Schedule posts",
                 "Lên lịch bài đăng");
         table.put("Screen",
@@ -5340,6 +5410,8 @@ final class L10nTranslationsVi {
                 "Tìm kiếm theo tên, mô tả hoặc danh mục.");
         table.put("Search collections",
                 "Tìm bộ sưu tập");
+        table.put("Search contacts",
+                "Tìm danh bạ");
         table.put("Search countries or operators",
                 "Tìm kiếm quốc gia hoặc nhà mạng");
         table.put("Search didn't open. Restart TikTok and try again.",
@@ -5368,9 +5440,6 @@ final class L10nTranslationsVi {
                 "Tìm kiếm trong các bình luận này");
         table.put("Search within comments",
                 "Tìm kiếm trong bình luận");
-    }
-
-    private static void fill43(Map<String, String> table) {
         table.put("SecUID",
                 "SecUID");
         table.put("Seconds per photo",
@@ -5423,6 +5492,9 @@ final class L10nTranslationsVi {
                 "Hơi đậm");
         table.put("Send TikTok through a proxy",
                 "Gửi dữ liệu TikTok qua proxy");
+    }
+
+    private static void fill44(Map<String, String> table) {
         table.put("Send a spark instead",
                 "Gửi tia lửa thay thế");
         table.put("Send it now",
@@ -5491,9 +5563,6 @@ final class L10nTranslationsVi {
                 "Cài đặt đã trở về mặc định. Khởi động lại TikTok để áp dụng toàn bộ thay đổi.");
         table.put("Settings backup saved",
                 "Đã lưu bản sao lưu cài đặt");
-    }
-
-    private static void fill44(Map<String, String> table) {
         table.put("Settings couldn't open",
                 "Không thể mở cài đặt");
         table.put("Settings couldn't refresh completely. Reopen settings and try again.",
@@ -5530,6 +5599,8 @@ final class L10nTranslationsVi {
                 "Chia sẻ video sau khi lưu");
         table.put("Share this LIVE",
                 "Chia sẻ LIVE này");
+        table.put("Share to TikTok Story",
+                "Chia sẻ lên TikTok Story");
         table.put("Shares range",
                 "Phạm vi lượt chia sẻ");
         table.put("Shazam didn't recognize this song",
@@ -5544,6 +5615,9 @@ final class L10nTranslationsVi {
                 "Bài đăng cửa hàng (Shop)");
         table.put("Shop rating",
                 "Điểm đánh giá cửa hàng");
+    }
+
+    private static void fill45(Map<String, String> table) {
         table.put("Shop tab name",
                 "Tên thẻ Cửa hàng");
         table.put("Short",
@@ -5614,9 +5688,6 @@ final class L10nTranslationsVi {
                 "Hiển thị tỷ lệ tương tác");
         table.put("Show exact LIVE battle scores",
                 "Hiện điểm đấu LIVE chính xác");
-    }
-
-    private static void fill45(Map<String, String> table) {
         table.put("Show exact LIVE viewer counts",
                 "Hiển thị số người xem LIVE chính xác");
         table.put("Show exact counts",
@@ -5667,6 +5738,9 @@ final class L10nTranslationsVi {
                 "Chỉ hiển thị các video có số lượng yêu thích từ mức này.");
         table.put("Show only videos with this many likes.",
                 "Chỉ hiển thị các video có số lượng lượt thích từ mức này.");
+    }
+
+    private static void fill46(Map<String, String> table) {
         table.put("Show only videos with this many shares.",
                 "Chỉ hiển thị các video có số lượng lượt chia sẻ từ mức này.");
         table.put("Show only videos with this many views.",
@@ -5737,9 +5811,6 @@ final class L10nTranslationsVi {
                 "Hiển thị thời gian chính xác đến từng giây");
         table.put("Show the time zone",
                 "Hiển thị múi giờ");
-    }
-
-    private static void fill46(Map<String, String> table) {
         table.put("Show the value before copying",
                 "Hiện giá trị trước khi sao chép");
         table.put("Show the whole Activity and New followers lists instead of stopping at a View all button.",
@@ -5790,6 +5861,9 @@ final class L10nTranslationsVi {
                 "Hiển thị số lượng nhỏ dưới các thẻ trên cùng của TikTok ghi nhận các mục mà bộ lọc bảng tin đã loại bỏ kể từ khi khởi động TikTok. Số liệu này chỉ hiển thị trên bảng tin và chạm vào đó sẽ tác động tới video bên dưới.");
         table.put("Shows emoji in the font file you import below, whichever font the text is in. Restart TikTok to see the change.",
                 "Hiển thị emoji bằng tệp phông chữ bạn nhập bên dưới, dù văn bản dùng phông chữ nào. Khởi động lại TikTok để xem thay đổi.");
+    }
+
+    private static void fill47(Map<String, String> table) {
         table.put("Shows every emoji in your phone's own emoji font. The newest emoji your phone doesn't have yet may show as a box or in pieces.",
                 "Hiển thị mọi biểu tượng cảm xúc bằng phông chữ biểu tượng cảm xúc riêng của điện thoại. Các biểu tượng cảm xúc mới nhất mà điện thoại chưa hỗ trợ có thể hiển thị dưới dạng hình ô vuông hoặc bị lỗi.");
         table.put("Shows the Duet and Stitch options even when the creator turned them off. TikTok may still refuse to accept the result.",
@@ -5860,9 +5934,6 @@ final class L10nTranslationsVi {
                 "Bỏ qua đoạn video có dòng phụ đề chứa một từ trong Từ quảng cáo, như quảng cáo sòng bạc hay mã khuyến mãi, và hiện Hoàn tác. Tính năng này đọc phụ đề của chính video, nên video không có phụ đề vẫn phát như bình thường.");
         table.put("Sleep timer off",
                 "Đã tắt bộ hẹn giờ ngủ");
-    }
-
-    private static void fill47(Map<String, String> table) {
         table.put("Slide across the tabs",
                 "Trượt qua các thẻ");
         table.put("Slide to change the hold speed",
@@ -5913,6 +5984,9 @@ final class L10nTranslationsVi {
                 "ID âm thanh được lưu bằng nút âm thanh trình phát, phân tách bằng dấu phẩy. Xóa một ID để bỏ chặn.");
         table.put("Sound format",
                 "Định dạng âm thanh");
+    }
+
+    private static void fill48(Map<String, String> table) {
         table.put("Sound link copied",
                 "Đã sao chép liên kết âm thanh");
         table.put("Sound on",
@@ -5973,6 +6047,8 @@ final class L10nTranslationsVi {
                 "Bắt đầu sau 1 lượt lưu khác");
         table.put("Startup message",
                 "Thông báo khi mở");
+        table.put("Status note",
+                "Ghi chú trạng thái");
         table.put("Stay on the video in full screen",
                 "Giữ nguyên video ở chế độ toàn màn hình");
         table.put("Staying on a video",
@@ -5983,9 +6059,6 @@ final class L10nTranslationsVi {
                 "Đã thêm nhãn dán vào mục Đã lưu");
         table.put("Sticker destination",
                 "Thư mục lưu nhãn dán");
-    }
-
-    private static void fill48(Map<String, String> table) {
         table.put("Sticker saved to %1$s",
                 "Đã lưu nhãn dán vào %1$s");
         table.put("Stickers",
@@ -6034,6 +6107,9 @@ final class L10nTranslationsVi {
                 "Dừng ghi lại các cổng tính năng");
         table.put("Stop loading",
                 "Dừng tải");
+    }
+
+    private static void fill49(Map<String, String> table) {
         table.put("Stop on-device AI profiling",
                 "Tắt tính năng thu thập hồ sơ AI trên thiết bị");
         table.put("Stop recording this LIVE",
@@ -6106,9 +6182,6 @@ final class L10nTranslationsVi {
                 "Đã dừng. TikTok yêu cầu xác minh.");
         table.put("Stopped. TikTok showed an error.",
                 "Đã dừng. TikTok hiển thị lỗi.");
-    }
-
-    private static void fill49(Map<String, String> table) {
         table.put("Stopping after this file",
                 "Đang dừng sau tệp này");
         table.put("Stops TikTok from reading your phone's motion and compass sensors. Apps can use them to recognize your phone.",
@@ -6157,6 +6230,17 @@ final class L10nTranslationsVi {
                 "Đã lưu tin (story) vào %1$s");
         table.put("Streak",
                 "Chuỗi tin nhắn liên tục (Streak)");
+    }
+
+    private static void fill50(Map<String, String> table) {
+        table.put("Streak Story",
+                "Story Chuỗi");
+        table.put("Streak days",
+                "Số ngày chuỗi");
+        table.put("Streak details",
+                "Chi tiết chuỗi");
+        table.put("Streak flame",
+                "Ngọn lửa chuỗi");
         table.put("Stream only",
                 "Chỉ luồng phát (Stream)");
         table.put("Stream only saves the room's own video, as before. Screen records what your phone shows while you watch, with the sound the app plays when TikTok has the microphone permission. Android asks you to allow screen recording each time, and shows its own notice while it records. A screen recording looks as sharp as the quality you're watching. Hold the Record button in a LIVE to change it.",
@@ -6229,9 +6313,6 @@ final class L10nTranslationsVi {
                 "Gỡ vòng viền tin (story) khỏi ảnh đại diện trên bảng tin, trong bình luận và trên trang cá nhân. Chạm vào ảnh đại diện sẽ mở trang cá nhân thay vì xem tin.");
         table.put("Takes TikTok's AI Cast button off the camera's side toolbar. Open the camera again to see the change.",
                 "Gỡ nút AI Cast của TikTok khỏi thanh công cụ bên hông máy ảnh. Mở lại máy ảnh để xem thay đổi.");
-    }
-
-    private static void fill50(Map<String, String> table) {
         table.put("Takes TikTok's own Auto scroll action out of the video panel and the Auto scroll label off the top of videos. Tablets and unfolded foldables also lose the Auto scroll switch beside videos. Works with Auto-advance off too.",
                 "Gỡ thao tác Tự động cuộn của TikTok khỏi bảng video và nhãn Tự động cuộn ở đầu video. Công tắc Tự động cuộn bên cạnh video trên máy tính bảng và màn hình gập cũng bị gỡ. Hoạt động ngay cả khi Tự động chuyển tiếp đang tắt.");
         table.put("Takes out the Comment bar with one-tap emoji that TikTok puts under some videos, like your friends' posts. The comment button on the right still opens comments.",
@@ -6268,8 +6349,13 @@ final class L10nTranslationsVi {
                 "Chạm lần nữa để đăng lại");
         table.put("Tap brings the controls back",
                 "Chạm để hiện lại điều khiển");
+        table.put("Tap preview for full screen",
+                "Chạm xem trước để mở toàn màn hình");
         table.put("Tap the feed Follow button twice within %1$d seconds.",
                 "Chạm vào nút Theo dõi trên bảng tin 2 lần trong %1$d giây.");
+    }
+
+    private static void fill51(Map<String, String> table) {
         table.put("Tap the like heart twice within %1$d seconds. Removing a like stays immediate.",
                 "Chạm 2 lần vào biểu tượng thả tim trong %1$d giây. Việc bỏ thích vẫn có hiệu lực ngay lập tức.");
         table.put("Tap to apply changes",
@@ -6352,9 +6438,6 @@ final class L10nTranslationsVi {
                 "Thời gian hôm nay là 1 phút");
         table.put("That is one video today",
                 "Số lượng hôm nay là 1 video");
-    }
-
-    private static void fill51(Map<String, String> table) {
         table.put("That isn't a Hushfeed settings backup. Nothing was altered.",
                 "Đó không phải tệp sao lưu cài đặt của Hushfeed. Không có thay đổi nào được thực hiện.");
         table.put("That isn't a TikTok data export in JSON format. Choose user_data_tiktok.json or the zip it came in.",
@@ -6393,6 +6476,9 @@ final class L10nTranslationsVi {
                 "Bản sao lưu cài đặt đó bị hỏng hoặc chỉ mới tải xuống một phần. Không có thay đổi nào được thực hiện.");
         table.put("That settings backup is incomplete, so it may have been cut short. Nothing was altered.",
                 "Bản sao lưu cài đặt đó không hoàn chỉnh, có thể đã bị cắt ngắn. Không có thay đổi nào được thực hiện.");
+    }
+
+    private static void fill52(Map<String, String> table) {
         table.put("That settings change didn't go through. Nothing was altered.",
                 "Thay đổi cài đặt đó chưa được áp dụng. Không có thay đổi nào được thực hiện.");
         table.put("That sticker is in a format Hushfeed can't read",
@@ -6475,9 +6561,6 @@ final class L10nTranslationsVi {
                 "Không thể lưu ảnh bìa. Vui lòng thử lại.");
         table.put("The diagnostic report couldn't be saved yet. Try again in a moment.",
                 "Báo cáo chẩn đoán chưa thể lưu lúc này. Vui lòng thử lại sau giây lát.");
-    }
-
-    private static void fill52(Map<String, String> table) {
         table.put("The diagnostic report couldn't be saved. Try again.",
                 "Không thể lưu báo cáo chẩn đoán. Vui lòng thử lại.");
         table.put("The end of the random window. If it's earlier than When to send, the window runs past midnight.",
@@ -6516,6 +6599,9 @@ final class L10nTranslationsVi {
                 "Viền của thanh hình viên thuốc bằng kính bẻ cong phần video bị làm mờ phía sau, giống mép kính thật, và màu sắc hiện lên đậm hơn một chút. Yêu cầu bật Làm mờ video phía sau thanh điều hướng và thiết bị chạy Android 13 trở lên.");
         table.put("The heading at the top. Leave it empty for none.",
                 "Dòng tiêu đề ở trên cùng. Để trống nếu không cần.");
+    }
+
+    private static void fill53(Map<String, String> table) {
         table.put("The heart on a video you liked and its animation. As patched keeps the color picked while patching.",
                 "Trái tim trên video bạn đã thích và hiệu ứng của nó. Như khi vá giữ màu đã chọn khi vá.");
         table.put("The host can see you",
@@ -6598,9 +6684,6 @@ final class L10nTranslationsVi {
                 "Không thể lưu báo cáo. Vui lòng thử lại.");
         table.put("The request timed out. The list may be incomplete.",
                 "Yêu cầu đã quá thời hạn. Danh sách có thể chưa đầy đủ.");
-    }
-
-    private static void fill53(Map<String, String> table) {
         table.put("The ring around a story you haven't watched yet. Rings around stories you've seen stay gray.",
                 "Vòng quanh tin bạn chưa xem. Vòng quanh tin bạn đã xem vẫn giữ màu xám.");
         table.put("The row of buttons over the message box, like Share post and Saved replies, stops showing. The message box, the + button and your stickers work as before.",
@@ -6639,6 +6722,9 @@ final class L10nTranslationsVi {
                 "Kiểu rung trên các thẻ của bảng tin chính. Xung ngắn là một lực gõ nhanh của mô tơ. Nhấp chuột theo máy là tiếng nhấp máy bạn dùng ở nơi khác. Rung nhẹ ngân lâu hơn một chút. Rung đầy đủ là lực rung mạnh nhất của điện thoại.");
         table.put("The time of day the message goes out.",
                 "Thời điểm trong ngày mà tin nhắn được gửi đi.");
+    }
+
+    private static void fill54(Map<String, String> table) {
         table.put("The track name runs on across the room beside the caption before it's cut off, rather than stopping at TikTok's shorter width.",
                 "Tên bài hát chạy tiếp qua khoảng trống bên cạnh chú thích trước khi bị cắt, thay vì dừng ở độ rộng ngắn hơn của TikTok.");
         table.put("The trays at the top of the Inbox and the Following feed. Your own circle always stays.",
@@ -6653,6 +6739,8 @@ final class L10nTranslationsVi {
                 "Các nút gọi thoại và gọi video sẽ bị gỡ khỏi phần đầu đoạn chat. Cuộc gọi đến vẫn đổ chuông và nút chi tiết đoạn chat vẫn giữ nguyên.");
         table.put("The words under the bottom tab icons go away. The icons stay, and each tab opens what it always did.",
                 "Chữ hiển thị dưới biểu tượng các thẻ dưới cùng sẽ biến mất. Các biểu tượng giữ nguyên và mỗi thẻ vẫn mở nội dung tương ứng như trước.");
+        table.put("Theme",
+                "Giao diện");
         table.put("Theme, animated text and language",
                 "Chủ đề, chữ chuyển động và ngôn ngữ");
         table.put("There is no Lab change to undo.",
@@ -6721,9 +6809,6 @@ final class L10nTranslationsVi {
                 "Ảnh đại diện này không khả dụng để lưu");
         table.put("This screen recording has no sound",
                 "Bản quay màn hình này không có âm thanh");
-    }
-
-    private static void fill54(Map<String, String> table) {
         table.put("This setting isn't available. Search for another setting.",
                 "Cài đặt này không khả dụng. Vui lòng tìm kiếm cài đặt khác.");
         table.put("This setting's value can't be copied on this build, so it can't be overridden. Reset the override.",
@@ -6760,6 +6845,9 @@ final class L10nTranslationsVi {
                 "Ba chữ cái");
         table.put("Thumbs down blocks the commenter",
                 "Nút không thích giúp chặn người bình luận");
+    }
+
+    private static void fill55(Map<String, String> table) {
         table.put("Tick one preset to fill the SIM details, or several to use a different one each time TikTok starts.",
                 "Đánh dấu một cấu hình sẵn có để điền thông tin SIM, hoặc nhiều cấu hình để dùng một cấu hình khác mỗi lần TikTok khởi động.");
         table.put("TikTok Beta",
@@ -6768,6 +6856,10 @@ final class L10nTranslationsVi {
                 "TikTok Plus");
         table.put("TikTok account facts",
                 "Thông tin tài khoản TikTok");
+        table.put("TikTok asset",
+                "Tài nguyên TikTok");
+        table.put("TikTok cache",
+                "Bộ nhớ đệm TikTok");
         table.put("TikTok can see this.",
                 "TikTok có thể thấy điều này.");
         table.put("TikTok can't lock without a phone screen lock",
@@ -6816,6 +6908,8 @@ final class L10nTranslationsVi {
                 "TikTok chưa tải cài đặt này. Hãy mở phần ứng dụng có sử dụng cài đặt đó rồi quay lại.");
         table.put("TikTok hasn't saved a store region yet",
                 "TikTok chưa lưu khu vực cửa hàng");
+        table.put("TikTok icon",
+                "Biểu tượng TikTok");
         table.put("TikTok is locked",
                 "TikTok đã bị khóa");
         table.put("TikTok isn't ready yet. Open your Inbox, then try again.",
@@ -6830,6 +6924,10 @@ final class L10nTranslationsVi {
                 "TikTok có thể đã nhận được tin nhắn này. Việc gửi chưa được xác nhận nên sẽ không thử lại trong hôm nay.");
         table.put("TikTok needs the microphone permission for speech recognition. Allow it in Android's app settings, then open the LIVE again.",
                 "TikTok cần quyền micrô để nhận dạng giọng nói. Cho phép trong cài đặt ứng dụng của Android, rồi mở lại LIVE.");
+        table.put("TikTok neon",
+                "TikTok neon");
+        table.put("TikTok night",
+                "Đêm TikTok");
         table.put("TikTok opens a Share to sheet a few seconds after it saves a video. This stops it. The share button and the saved notice stay as they are.",
                 "TikTok sẽ mở bảng \"Chia sẻ tới\" vài giây sau khi lưu video. Bật tùy chọn này để ngăn bảng chia sẻ mở ra. Nút chia sẻ và thông báo đã lưu vẫn giữ nguyên.");
         table.put("TikTok read it",
@@ -6844,9 +6942,6 @@ final class L10nTranslationsVi {
                 "TikTok từ chối (mã %1$d)");
         table.put("TikTok refused the comment with code %1$s",
                 "TikTok từ chối bình luận với mã %1$s");
-    }
-
-    private static void fill55(Map<String, String> table) {
         table.put("TikTok refused the comment: %1$s",
                 "TikTok từ chối bình luận: %1$s");
         table.put("TikTok refused the follow with code %1$s",
@@ -6873,6 +6968,9 @@ final class L10nTranslationsVi {
                 "TikTok báo cáo có thêm các tài khoản bị lọc. Danh sách này chưa đầy đủ.");
         table.put("TikTok reports no more items in this list.",
                 "TikTok báo cáo không còn mục nào khác trong danh sách này.");
+    }
+
+    private static void fill56(Map<String, String> table) {
         table.put("TikTok sees an empty contact list instead of yours. Find Friends and People you may know can no longer use your contacts.",
                 "TikTok nhìn thấy danh sách liên hệ trống thay vì danh sách của bạn. Các tính năng Tìm bạn bè và Người bạn có thể biết sẽ không thể sử dụng danh sách liên hệ của bạn nữa.");
         table.put("TikTok sees an empty list of apps instead of the apps on your phone. Checks for one specific app, such as when TikTok opens an app you tap, still work.",
@@ -6895,12 +6993,16 @@ final class L10nTranslationsVi {
                 "TikTok ngừng phản hồi trước khi hết danh sách nên tệp chưa đầy đủ.");
         table.put("TikTok stopped loading more posts",
                 "TikTok đã ngừng tải thêm bài đăng");
+        table.put("TikTok streak visual & GIF",
+                "Hình ảnh & GIF chuỗi TikTok");
         table.put("TikTok tests more than one set of icons for the bottom bar. Pick one here, or leave it to TikTok.",
                 "TikTok đang thử nhiều bộ biểu tượng cho thanh dưới. Chọn một bộ ở đây hoặc để TikTok quyết định.");
         table.put("TikTok treats your phone as one without passkeys, so signing in asks for your password or a code by email or text instead. Password managers won't hand a passkey to a patched app. If TikTok's 2-step check still wants only a passkey, add email or text as a way to verify on tiktok.com or another phone first.",
                 "TikTok xử lý điện thoại của bạn như thể không có khóa truy cập (passkey), do đó việc đăng nhập sẽ yêu cầu mật khẩu hoặc mã xác thực qua email/tin nhắn văn bản. Trình quản lý mật khẩu sẽ không cung cấp passkey cho ứng dụng đã vá. Nếu bước xác minh 2 bước của TikTok vẫn chỉ yêu cầu passkey, hãy thêm email hoặc số điện thoại làm phương thức xác minh trên tiktok.com hoặc một điện thoại khác trước.");
         table.put("TikTok yellow",
                 "Vàng TikTok");
+        table.put("TikTok · Streak",
+                "TikTok · Chuỗi");
         table.put("TikTok's answer: %1$s",
                 "Phản hồi của TikTok: %1$s");
         table.put("TikTok's background play and Auto scroll",
@@ -6967,9 +7069,6 @@ final class L10nTranslationsVi {
                 "Số lần bạn vẫn có thể mở bảng tin");
         table.put("Tiếng Việt",
                 "Tiếng Việt");
-    }
-
-    private static void fill56(Map<String, String> table) {
         table.put("Today can't start over while Wait a day to loosen the budget is on. The day starts over at %1$s.",
                 "Không thể làm mới ngày hôm nay khi đang bật tính năng \"Chờ một ngày để nới lỏng ngân sách\". Ngày mới sẽ bắt đầu vào lúc %1$s.");
         table.put("Today has moved on, so there's nothing to put back",
@@ -6992,6 +7091,9 @@ final class L10nTranslationsVi {
                 "Hôm nay: %1$d phút");
         table.put("Today: %1$d video",
                 "Hôm nay: %1$d video");
+    }
+
+    private static void fill57(Map<String, String> table) {
         table.put("Today: %1$d videos",
                 "Hôm nay: %1$d video");
         table.put("Too late to put the saved videos back",
@@ -7090,9 +7192,6 @@ final class L10nTranslationsVi {
                 "Đã tắt 1 ghi đè. Hãy kiểm tra cho TikTok %2$s.");
         table.put("Turns off TikTok's notification service, so nothing it sends reaches your notification shade and it can't wake your phone. You won't hear about new messages until you open TikTok. Notifications hidden while this is on don't come back. Ongoing ones like media controls stay.",
                 "Tắt dịch vụ thông báo của TikTok để không có thông báo nào xuất hiện trên bảng thông báo và không làm sáng màn hình điện thoại của bạn. Bạn sẽ không nghe thấy thông báo tin nhắn mới cho đến khi mở TikTok. Các thông báo bị ẩn khi bật tính năng này sẽ không khôi phục lại. Các thông báo đang chạy như điều khiển phương tiện vẫn được giữ lại.");
-    }
-
-    private static void fill57(Map<String, String> table) {
         table.put("Turns off at %1$s",
                 "Tự động tắt lúc %1$s");
         table.put("Turns on the dark theme TikTok Lite carries but never lets you pick. Restart TikTok Lite to see the change.",
@@ -7115,6 +7214,9 @@ final class L10nTranslationsVi {
                 "Nhập tên trang web để thay thế tiktok.com trong các liên kết bạn chia sẻ hoặc sao chép, ví dụ như vxtiktok.com. Để trống nếu muốn chia sẻ liên kết gốc của TikTok. Chỉ liên kết TikTok thay đổi và chỉ thay đổi tên miền trang web.");
         table.put("Type another model",
                 "Nhập mẫu máy khác");
+    }
+
+    private static void fill58(Map<String, String> table) {
         table.put("Type one language code here, like en.",
                 "Nhập một mã ngôn ngữ vào đây, ví dụ như en.");
         table.put("Type some sample text to see whether these rules match it.",
@@ -7213,9 +7315,6 @@ final class L10nTranslationsVi {
                 "Cập nhật");
         table.put("Update now",
                 "Cập nhật ngay");
-    }
-
-    private static void fill58(Map<String, String> table) {
         table.put("Use 0 for TikTok's size, or %1$d to %2$d. Applies to the next caption.",
                 "Sử dụng 0 để giữ kích thước mặc định của TikTok, hoặc từ %1$d đến %2$d. Áp dụng cho chú thích tiếp theo.");
         table.put("Use 0 for TikTok's size, or %1$d to %2$d. Sizes the author's name and the post date next to it, and keeps Android's font scaling.",
@@ -7238,6 +7337,9 @@ final class L10nTranslationsVi {
                 "Sử dụng một số nguyên từ 0 đến %1$s, hoặc để trống trường này.");
         table.put("Use an imported emoji font",
                 "Sử dụng phông chữ emoji đã nhập");
+    }
+
+    private static void fill59(Map<String, String> table) {
         table.put("Use an imported font",
                 "Sử dụng phông chữ đã nhập");
         table.put("Use non-personalized search",
@@ -7290,6 +7392,8 @@ final class L10nTranslationsVi {
                 "Người dùng");
         table.put("Using TikTok's value",
                 "Đang sử dụng giá trị của TikTok");
+        table.put("Using built-in TikTok flame tiers",
+                "Đang dùng các cấp ngọn lửa TikTok tích hợp");
         table.put("Value",
                 "Giá trị");
         table.put("Value to return",
@@ -7336,9 +7440,6 @@ final class L10nTranslationsVi {
                 "Chất lượng phát video");
         table.put("Video player settings",
                 "Cài đặt trình phát video");
-    }
-
-    private static void fill59(Map<String, String> table) {
         table.put("Video saved",
                 "Đã lưu video");
         table.put("Video saved with %1$s subtitles in %2$s",
@@ -7359,6 +7460,9 @@ final class L10nTranslationsVi {
                 "Video trong kết quả tìm kiếm sẽ hiển thị ảnh bìa và tự phát khi bạn mở. Bảng tin và các video thông thường vẫn phát như cũ.");
         table.put("Videos noted: %1$s",
                 "Video đã ghi lại: %1$s");
+    }
+
+    private static void fill60(Map<String, String> table) {
         table.put("Videos posted from %1$s",
                 "Video được đăng từ %1$s");
         table.put("Videos tagged %1$s",
@@ -7427,6 +7531,8 @@ final class L10nTranslationsVi {
                 "Lịch sử xem đã được nhập cho tài khoản đã chọn tệp. Hãy chuyển đổi tài khoản lại để xem.");
         table.put("WebP, exactly as TikTok sent it",
                 "WebP, giữ nguyên bản gốc từ TikTok");
+        table.put("Weekly streak on fire",
+                "Chuỗi hàng tuần bùng cháy");
         table.put("What TikTok gets",
                 "Dữ liệu mà TikTok nhận được");
         table.put("What gets sent each day.",
@@ -7459,9 +7565,6 @@ final class L10nTranslationsVi {
                 "Khi ai đó thu hồi tin nhắn, tin nhắn đó vẫn hiển thị trong đoạn chat của bạn thay vì biến mất. Tin nhắn do chính bạn tự thu hồi vẫn sẽ bị xóa.");
         table.put("When the budget runs out, the video on screen plays to its end before the hold starts, and you can't swipe to another video meanwhile. If the fade already dimmed the feed, the hold starts right away. Needs a hold. It waits %1$d minutes at most.",
                 "Khi hết ngân sách, video trên màn hình sẽ phát đến hết trước khi thời gian tạm dừng bắt đầu và bạn không thể vuốt sang video khác trong lúc đó. Nếu bảng tin đã mờ dần từ trước, thời gian tạm dừng sẽ bắt đầu ngay lập tức. Yêu cầu bật tính năng giữ. Thời gian chờ tối đa là %1$d phút.");
-    }
-
-    private static void fill60(Map<String, String> table) {
         table.put("When the video without the watermark can't be fetched, save TikTok's own watermarked copy instead and say so. It's the size TikTok's own save uses, so it may be smaller than the quality you picked.",
                 "Khi không thể tải về video không có watermark, ứng dụng sẽ lưu bản có watermark mặc định của TikTok và thông báo cho bạn. Đây là kích thước lưu mặc định của TikTok nên có thể sẽ nhỏ hơn chất lượng bạn đã chọn.");
         table.put("When to send",
@@ -7480,6 +7583,9 @@ final class L10nTranslationsVi {
                 "Vị trí ngày trên lưới");
         table.put("Where the time goes",
                 "Vị trí hiển thị thời gian");
+    }
+
+    private static void fill61(Map<String, String> table) {
         table.put("While Clear display is on, also hide the progress bar, the close button and the pause and speed buttons at the bottom. You can still drag along the bottom edge to move through the video. To leave Clear display, press and hold the video and tap Restore display, or pinch the screen.",
                 "Khi chế độ Hiển thị rõ ràng đang bật, ẩn thêm thanh tiến trình, nút đóng, nút tạm dừng và nút tốc độ ở phía dưới. Bạn vẫn có thể kéo dọc theo mép dưới để tua video. Để thoát chế độ này, hãy nhấn giữ video rồi chạm vào Khôi phục hiển thị hoặc dùng cử chỉ chụm hai ngón tay trên màn hình.");
         table.put("While diagnostic logging is on, a message names the part of Hushfeed that failed. Off keeps failures in the report only.",
@@ -7568,6 +7674,8 @@ final class L10nTranslationsVi {
                 "Số màu vàng cho danh sách riêng tư");
         table.put("Yes",
                 "Có");
+        table.put("You",
+                "Bạn");
         table.put("You can continue now.",
                 "Bạn có thể tiếp tục ngay bây giờ.");
         table.put("You can keep %1$d presets. Delete one first.",
@@ -7582,9 +7690,6 @@ final class L10nTranslationsVi {
                 "Bạn sẽ không có tên trong danh sách lượt xem trang cá nhân của những người mà bạn mở trang cá nhân. Yêu cầu bật Chế độ ẩn danh.");
         table.put("You stay off the viewer list of LIVEs you open. Tap the eye in a LIVE to let that host see you. Needs Ghost mode on.",
                 "Bạn sẽ không có tên trong danh sách người xem của những LIVE bạn mở. Chạm vào con mắt trong LIVE để chủ phòng thấy bạn. Yêu cầu bật Chế độ ẩn danh.");
-    }
-
-    private static void fill61(Map<String, String> table) {
         table.put("You stay off the viewer list of stories you watch. Needs Ghost mode on.",
                 "Bạn sẽ không có tên trong danh sách người xem của những tin bạn xem. Yêu cầu bật Chế độ ẩn danh.");
         table.put("You've already saved every one of these videos here",
@@ -7595,10 +7700,15 @@ final class L10nTranslationsVi {
                 "Không mở được YouTube Music. Hãy tự mở để tìm kiếm.");
         table.put("YouTube Music isn't installed",
                 "Chưa cài đặt ứng dụng YouTube Music");
+        table.put("Your @username",
+                "@tên người dùng của bạn");
         table.put("Your Long press choice runs only on the left and right thirds of the video. A press in the middle still opens TikTok's own menu. It needs a Long press choice other than TikTok default.",
                 "Tùy chọn nhấn giữ của bạn chỉ hoạt động ở một phần ba phía bên trái và bên phải của video. Nhấn vào phần giữa vẫn mở menu mặc định của TikTok. Cần chọn một thao tác nhấn giữ khác với mặc định của TikTok.");
         table.put("Your TikTok account changed. Choose the file again for this account.",
                 "Tài khoản TikTok của bạn đã thay đổi. Vui lòng chọn lại tệp cho tài khoản này.");
+    }
+
+    private static void fill62(Map<String, String> table) {
         table.put("Your account changed. Close this list and open it again.",
                 "Tài khoản của bạn đã thay đổi. Vui lòng đóng danh sách này và mở lại.");
         table.put("Your account changed. Open the count editor again.",
@@ -7617,6 +7727,8 @@ final class L10nTranslationsVi {
                 "Tên người dùng và tên TikTok của bạn đã có trong danh sách. Thêm các tên khác mà mọi người gọi bạn, cách nhau bằng dấu phẩy.");
         table.put("Your icon",
                 "Biểu tượng của bạn");
+        table.put("Your name",
+                "Tên của bạn");
         table.put("Your name came up in a LIVE",
                 "Tên bạn được nhắc trong LIVE");
         table.put("Your network proxy was kept, since a backup can't change it",
@@ -7633,6 +7745,8 @@ final class L10nTranslationsVi {
                 "Chính cài đặt của bạn chỉ về nhiều quốc gia. Hãy đặt tất cả về cùng một quốc gia, hoặc tắt ghi đè.");
         table.put("Your phone's share sheet",
                 "Bảng chia sẻ của điện thoại");
+        table.put("Your photo",
+                "Ảnh của bạn");
         table.put("Your seen history changed before the import finished. Choose the file again.",
                 "Lịch sử đã xem của bạn đã thay đổi trước khi quá trình nhập hoàn tất. Vui lòng chọn lại tệp.");
         table.put("Your settings",

@@ -28,6 +28,7 @@ import app.morphe.extension.tiktok.settings.preference.RebuildMessageSearchPrefe
 import app.morphe.extension.tiktok.settings.preference.SectionHeadingPreference;
 import app.morphe.extension.tiktok.settings.preference.SendStreakNowPreference;
 import app.morphe.extension.tiktok.settings.preference.ShowActivityLogPreference;
+import app.morphe.extension.tiktok.settings.preference.StreakStoryPreference;
 import app.morphe.extension.tiktok.settings.preference.TogglePreference;
 
 @SuppressWarnings("deprecation")
@@ -58,6 +59,7 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                 || SettingsStatus.keepUnsentEnabled
                 || SettingsStatus.suggestedVideoPushBlockEnabled
                 || SettingsStatus.autoStreakEnabled
+                || SettingsStatus.streakStoryEnabled
                 || SettingsStatus.hideReadReceiptsEnabled
                 || SettingsStatus.dmTranslationPreviewEnabled
                 || SettingsStatus.receivedDmTranslationPreviewEnabled
@@ -469,6 +471,10 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
         }
         if (SettingsStatus.autoStreakEnabled) {
             addStreakRows(context);
+        }
+        if (SettingsStatus.streakStoryEnabled) {
+            addPreference(new SectionHeadingPreference(context, "Streak Story"));
+            addPreference(new StreakStoryPreference(context));
         }
         if (SettingsStatus.keepUnsentEnabled) {
             addKeepUnsentRows(context);

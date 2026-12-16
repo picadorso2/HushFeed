@@ -14,7 +14,7 @@ Hushfeed, TikTok için geliştirilmiş açık kaynaklı bir [Morphe](https://git
 
 Orijinal TikTok APK veya bundle dosyasını Morphe Manager ile telefonunda yamalarsın; yamalı uygulamanın ayarlarına **Hushfeed** sayfası eklenir ve tüm ayarlar doğrudan **Türkçe** olarak açılır. Çoğu anahtar başlangıçta kapalıdır, böylece sen açana kadar TikTok normal görünümünde ve davranışında çalışır.
 
-**[Hushfeed'i Morphe'ye Ekle](https://morphe.software/add-source?github=picadorso2%2FHushFeed)** | [Son Sürümü İndir](https://github.com/picadorso2/HushFeed/releases/latest) | [163 Yamaya Göz At](#yamalar)
+**[Hushfeed'i Morphe'ye Ekle](https://morphe.software/add-source?github=picadorso2%2FHushFeed)** | [Son Sürümü İndir](https://github.com/picadorso2/HushFeed/releases/latest) | [164 Yamaya Göz At](#yamalar)
 
 > [!IMPORTANT]
 > Hushfeed küresel TikTok paketini (`com.zhiliaoapp.musically`) hedefler. Kaynak kod ve yayınlanan Türkçe paket **TikTok 48.2.3** (ve kısmen **TikTok Lite 47.8.2**, `com.zhiliaoapp.musically.go`) sürümü içindir. **Morphe Manager 2.11.0 veya üzeri** (bilgisayarda `morphe-desktop 2.7.0+`) gerektirir.
@@ -37,7 +37,7 @@ Orijinal TikTok APK veya bundle dosyasını Morphe Manager ile telefonunda yamal
    - Telefondan [Hushfeed'i Morphe'ye Ekle](https://morphe.software/add-source?github=picadorso2%2FHushFeed) bağlantısına dokun.
    - Ya da Morphe Manager uygulamasını aç → **Kaynaklar (Sources)** → **+** → şu adresi yapıştır:
      `https://github.com/picadorso2/HushFeed`
-4. **Yamaları seç:** Basit modda önerilen 146 yama seçili gelir. APK içeriğinden dosya kaldıran veya özel değişiklik yapan diğer 17 yama için Morphe Manager ayarlarından Uzman modunu açabilirsin.
+4. **Yamaları seç:** Basit modda önerilen 147 yama seçili gelir. APK içeriğinden dosya kaldıran veya özel değişiklik yapan diğer 17 yama için Morphe Manager ayarlarından Uzman modunu açabilirsin.
 5. İndirdiğin orijinal dosyayı yamala ve mevcut imzalama anahtarını koru.
 6. Resmi TikTok yüklüyse önce kaldır, ardından yamalı APK'yı kur. TikTok içinde **Ayarlar ve gizlilik** en üstünde **Hushfeed** satırını göreceksin (ayrıca akışın üstündeki **Sizin İçin** yazısına veya alt çubuktaki **Ana Sayfa** simgesine basılı tutarak da doğrudan açabilirsin).
 
@@ -160,6 +160,7 @@ Tüm seçenek anahtarları [patches-list.json](patches-list.json) dosyasında ye
 | `Profil kısayollarını gizle` | Profil biyografisinin altındaki satırdan seçtiğin kısayolları (TikTok Studio veya Siparişlerin gibi) ve seçtiğin profil sekmelerini (Yeniden paylaşımlar veya Beğenilen videolar gibi) gizler; kalan sekmeleri sıralamana izin verir. Ayrıca Düşünceler balonunu, biyografi/üniversite ekleme istemlerini, ipucu balonlarını, Bakiye ve TikTok Minis simgelerini gizleyebilir, Jeton Al sayfalarını otomatik kapatabilir. Başlangıçta kapalıdır. Hushfeed ayarları > Uygulama bölümünden açıp TikTok'u yeniden başlat. |
 | `Resim içinde resim (PiP)` | TikTok'tan çıktığında videoyu küçük bir pencerede oynatmaya devam eder, böylece diğer uygulamaları kullanırken izlemeye devam edebilirsin. Başlangıçta kapalıdır. Hushfeed ayarları > Oynatma bölümünden açabilirsin. |
 | `Risk kontrolü CAPTCHA'sını gizle` | CAPTCHA pencerelerini gizle yamasının, yalnızca gezinirken TikTok'un hesap güvenliği kontrolünün çıkardığı bulmacayı da atlamasını sağlar. SMS ve iki adımlı doğrulamalar her zaman gösterilir. Hesap kontrolleri üzerinde çalıştığı için varsayılan olarak seçili gelmez. |
+| `Seri hikayesi oluştur` | Tamamen cihazınızda çalışarak TikTok DM kişilerinizden kişi seçip gün ve mesaj sayısı belirleyerek TikTok'un kendi seri görselleri veya GIF'leriyle 9:16 yerel seri hikayesi oluşturmanızı sağlar. Hikayeyi galeriye PNG veya MP4 olarak kaydedebilir ya da doğrudan TikTok Hikaye paylaşımına gönderebilirsiniz. Hushfeed ayarları > Gelen Kutusu bölümünden açılır. |
 | `Seriyi sürdür` | TikTok'u açmadığın günlerde mesaj serilerinin bozulmaması için seçtiğin kişilere belirlediğin saatte seçtiğin bir günlük mesajı veya TikTok'un kendi kıvılcımını gönderir. Başlangıçta kapalıdır. Hushfeed ayarları > Gelen Kutusu bölümünden açabilirsin. |
 | `Ses araçlarını kaldır` | TikTok'un konuşma tanıma dosyalarını kaldırarak yaklaşık 16 MB depolama alanı kazandırır. Dikkat: sesli arama, dinleyerek şarkı bulma, TikTok yapay zeka asistanıyla konuşma ve yüklediğin videolardaki müzik kontrolü çalışmayı durdurur. Geri getirmek için bu yama olmadan yeniden yamalaman gerekir. |
 | `Ses sayfalarında sesi engelle` | Videodaki dönen plağın açtığı ses sayfasında Kaydet'in altına Sesi engelle düğmesi ekler, böylece o sesi kullanan tüm videoları doğrudan ses sayfasından atlayabilirsin. Akış filtresi yamasını gerektirir. Varsayılan olarak açıktır. Hushfeed ayarları > Akış ekranı bölümünden kapatabilirsin. |

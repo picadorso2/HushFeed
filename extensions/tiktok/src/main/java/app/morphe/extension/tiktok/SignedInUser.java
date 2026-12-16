@@ -108,6 +108,35 @@ public final class SignedInUser {
         return value instanceof Number && ((Number) value).intValue() > 0 ? ((Number) value).intValue() : -1;
     }
 
+    /** Avatar URLs for the signed-in account when TikTok exposes a UrlModel, or an empty list. */
+    public static volatile java.util.List<String> avatarUrlsForTests;
+
+    public static java.util.List<String> avatarUrls() {
+        if (idForTests != null) {
+            return avatarUrlsForTests == null ? java.util.Collections.emptyList() : avatarUrlsForTests;
+        }
+        java.util.List<String> urls = extractUrls(curUserValue("getAvatarMedium"));
+        if (urls.isEmpty()) urls = extractUrls(curUserValue("getAvatarThumb"));
+        return urls;
+    }
+
+    private static java.util.List<String> extractUrls(Object urlModel) {
+        if (urlModel == null) return java.util.Collections.emptyList();
+        try {
+            Object raw = urlModel.getClass().getMethod("getUrlList").invoke(urlModel);
+            if (!(raw instanceof java.util.List<?>)) return java.util.Collections.emptyList();
+            java.util.List<String> out = new java.util.ArrayList<>();
+            for (Object item : (java.util.List<?>) raw) {
+                if (item instanceof String && !((String) item).isEmpty()) {
+                    out.add((String) item);
+                }
+            }
+            return out;
+        } catch (Throwable ignored) {
+            return java.util.Collections.emptyList();
+        }
+    }
+
     private static String curUserString(String getter) {
         Object value = curUserValue(getter);
         return value instanceof String && !((String) value).isEmpty() ? (String) value : null;
