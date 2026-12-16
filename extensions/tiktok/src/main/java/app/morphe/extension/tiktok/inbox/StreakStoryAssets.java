@@ -277,7 +277,7 @@ public final class StreakStoryAssets {
                 return BitmapFactory.decodeStream(second, null, opts);
             }
         } catch (Throwable error) {
-            Logger.printInfo(() -> "Streak story: could not decode picked image", error);
+            Logger.printException(() -> "Streak story: could not decode picked image", error);
             return null;
         }
     }
