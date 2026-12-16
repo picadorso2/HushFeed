@@ -4295,9 +4295,6 @@ Each creator's videos and photos go in a folder named after them, inside the des
 Build a local 9:16 Streak Story with your TikTok contacts, days, message count and TikTok streak GIFs. Save to gallery or share to TikTok Story.	Crea localmente una historia de racha 9:16 con tus contactos de TikTok, días, mensajes y GIF de racha de TikTok. Guárdala en la galería o compártela en TikTok Story.
 Cosmic purple	Púrpura cósmico
 Cosmic streak	Racha cósmica
-Could not open Streak Story	No se pudo abrir la historia
-Could not open image	No se pudo abrir la imagen
-Could not save Streak Story	No se pudo guardar historia
 Create Streak Story	Crear historia de racha
 Custom visual	Visual propio
 DAY STREAK	DÍAS DE RACHA
@@ -4346,3 +4343,6 @@ You	Tú
 Your @username	Tu @usuario
 Your name	Tu nombre
 Your photo	Tu foto
+Couldn't open Streak Story. Try again now.	No se abrió la historia. Inténtalo de nuevo.
+Couldn't open image. Pick another file.	No se abrió la imagen. Elige otro archivo.
+Couldn't save Streak Story. Try again now.	No se guardó la historia. Reinténtalo.

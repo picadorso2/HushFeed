@@ -1468,12 +1468,6 @@ final class L10nTranslationsBg {
                 "Космическо лилаво");
         table.put("Cosmic streak",
                 "Космическа поредица");
-        table.put("Could not open Streak Story",
-                "Историята не може да се отвори");
-        table.put("Could not open image",
-                "Снимката не може да се отвори");
-        table.put("Could not save Streak Story",
-                "Историята не може да се запази");
         table.put("Couldn't add the caption. Saving without it.",
                 "Описанието не можа да се добави. Запазва се без него.");
         table.put("Couldn't add the older seen videos. Try again.",
@@ -1522,6 +1516,10 @@ final class L10nTranslationsBg {
                 "Стикерът не можа да се създаде. Опитай пак.");
         table.put("Couldn't make the video. Try again.",
                 "Видеото не можа да се създаде. Опитай пак.");
+        table.put("Couldn't open Streak Story. Try again now.",
+                "Историята не се отвори. Опитай пак.");
+        table.put("Couldn't open image. Pick another file.",
+                "Снимката не се отвори. Избери друга.");
         table.put("Couldn't open that video. Try again.",
                 "Видеото не можа да се отвори. Опитай пак.");
         table.put("Couldn't open the file picker to export. Try again.",
@@ -1556,11 +1554,11 @@ final class L10nTranslationsBg {
                 "Списъкът не можа да се прочете. Затвори го и опитай пак.");
         table.put("Couldn't read your saved stickers. Try again.",
                 "Стикерите не се прочетоха. Опитайте отново.");
+        table.put("Couldn't rebuild search. Try again.",
+                "Търсенето не можа да се изгради наново. Опитай пак.");
     }
 
     private static void fill12(Map<String, String> table) {
-        table.put("Couldn't rebuild search. Try again.",
-                "Търсенето не можа да се изгради наново. Опитай пак.");
         table.put("Couldn't recover a change. Restore a backup if needed.",
                 "Една промяна се изгуби. При нужда върни резервно копие.");
         table.put("Couldn't remove that video. Try again.",
@@ -1579,6 +1577,8 @@ final class L10nTranslationsBg {
                 "Историята на гледаните не можа да се възстанови. Запазената ти история не е променена.");
         table.put("Couldn't restore the settings. Try again.",
                 "Настройките не можаха да се възстановят. Опитай пак.");
+        table.put("Couldn't save Streak Story. Try again now.",
+                "Историята не се запази. Опитай пак.");
         table.put("Couldn't save the change. Try again.",
                 "Промяната не можа да се запази. Опитай пак.");
         table.put("Couldn't save the feed capture. Try again.",

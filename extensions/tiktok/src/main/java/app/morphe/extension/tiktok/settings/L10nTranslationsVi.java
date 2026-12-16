@@ -1468,12 +1468,6 @@ final class L10nTranslationsVi {
                 "Tím vũ trụ");
         table.put("Cosmic streak",
                 "Chuỗi vũ trụ");
-        table.put("Could not open Streak Story",
-                "Không thể mở Story Chuỗi");
-        table.put("Could not open image",
-                "Không thể mở ảnh");
-        table.put("Could not save Streak Story",
-                "Không thể lưu Story Chuỗi");
         table.put("Couldn't add the caption. Saving without it.",
                 "Không thêm được chú thích. Vẫn đang lưu.");
         table.put("Couldn't add the older seen videos. Try again.",
@@ -1522,6 +1516,10 @@ final class L10nTranslationsVi {
                 "Không thể tạo nhãn dán. Vui lòng thử lại.");
         table.put("Couldn't make the video. Try again.",
                 "Không thể tạo video. Vui lòng thử lại.");
+        table.put("Couldn't open Streak Story. Try again now.",
+                "Không mở được Story. Hãy thử lại.");
+        table.put("Couldn't open image. Pick another file.",
+                "Không mở được ảnh. Hãy chọn tệp khác.");
         table.put("Couldn't open that video. Try again.",
                 "Không mở được video này. Hãy thử lại.");
         table.put("Couldn't open the file picker to export. Try again.",
@@ -1556,11 +1554,11 @@ final class L10nTranslationsVi {
                 "Không thể đọc danh sách này. Vui lòng đóng lại và thử lại.");
         table.put("Couldn't read your saved stickers. Try again.",
                 "Không đọc được nhãn dán đã lưu. Hãy thử lại.");
+        table.put("Couldn't rebuild search. Try again.",
+                "Không tạo lại được. Vui lòng thử lại.");
     }
 
     private static void fill12(Map<String, String> table) {
-        table.put("Couldn't rebuild search. Try again.",
-                "Không tạo lại được. Vui lòng thử lại.");
         table.put("Couldn't recover a change. Restore a backup if needed.",
                 "Mất một thay đổi. Hãy dùng bản sao lưu nếu cần.");
         table.put("Couldn't remove that video. Try again.",
@@ -1579,6 +1577,8 @@ final class L10nTranslationsVi {
                 "Không thể khôi phục lịch sử đã xem. Lịch sử đã lưu của bạn không thay đổi.");
         table.put("Couldn't restore the settings. Try again.",
                 "Không thể khôi phục cài đặt. Vui lòng thử lại.");
+        table.put("Couldn't save Streak Story. Try again now.",
+                "Không lưu được Story. Hãy thử lại.");
         table.put("Couldn't save the change. Try again.",
                 "Không thể lưu thay đổi. Vui lòng thử lại.");
         table.put("Couldn't save the feed capture. Try again.",

@@ -1468,12 +1468,6 @@ final class L10nTranslationsTh {
                 "ม่วงคอสมิก");
         table.put("Cosmic streak",
                 "สตรีคคอสมิก");
-        table.put("Could not open Streak Story",
-                "เปิดสตอรี่สตรีคไม่ได้");
-        table.put("Could not open image",
-                "เปิดรูปภาพไม่ได้");
-        table.put("Could not save Streak Story",
-                "บันทึกสตอรี่สตรีคไม่ได้");
         table.put("Couldn't add the caption. Saving without it.",
                 "ไม่สามารถเพิ่มคำบรรยายได้ กำลังบันทึกโดยไม่มีคำบรรยาย");
         table.put("Couldn't add the older seen videos. Try again.",
@@ -1522,6 +1516,10 @@ final class L10nTranslationsTh {
                 "ไม่สามารถสร้างสติกเกอร์ได้ โปรดลองอีกครั้ง");
         table.put("Couldn't make the video. Try again.",
                 "ไม่สามารถสร้างวิดีโอได้ โปรดลองอีกครั้ง");
+        table.put("Couldn't open Streak Story. Try again now.",
+                "เปิดสตอรี่ไม่ได้ ลองใหม่อีกครั้ง");
+        table.put("Couldn't open image. Pick another file.",
+                "เปิดรูปภาพไม่ได้ โปรดเลือกไฟล์อื่น");
         table.put("Couldn't open that video. Try again.",
                 "ไม่สามารถเปิดวิดีโอนั้นได้ โปรดลองอีกครั้ง");
         table.put("Couldn't open the file picker to export. Try again.",
@@ -1556,11 +1554,11 @@ final class L10nTranslationsTh {
                 "ไม่สามารถอ่านรายการนี้ได้ โปรดปิดแล้วลองอีกครั้ง");
         table.put("Couldn't read your saved stickers. Try again.",
                 "อ่านสติกเกอร์ไม่ได้ ลองอีกครั้ง");
+        table.put("Couldn't rebuild search. Try again.",
+                "ไม่สามารถสร้างการค้นหาใหม่ได้ โปรดลองอีกครั้ง");
     }
 
     private static void fill12(Map<String, String> table) {
-        table.put("Couldn't rebuild search. Try again.",
-                "ไม่สามารถสร้างการค้นหาใหม่ได้ โปรดลองอีกครั้ง");
         table.put("Couldn't recover a change. Restore a backup if needed.",
                 "ไม่สามารถกู้คืนการเปลี่ยนแปลงได้ โปรดกู้คืนข้อมูลสำรองหากจำเป็น");
         table.put("Couldn't remove that video. Try again.",
@@ -1579,6 +1577,8 @@ final class L10nTranslationsTh {
                 "ไม่สามารถกู้คืนประวัติที่ดูแล้วได้ ประวัติที่บันทึกไว้ของคุณยังคงไม่เปลี่ยนแปลง");
         table.put("Couldn't restore the settings. Try again.",
                 "ไม่สามารถกู้คืนการตั้งค่าได้ โปรดลองอีกครั้ง");
+        table.put("Couldn't save Streak Story. Try again now.",
+                "บันทึกสตอรี่ไม่ได้ ลองใหม่อีกครั้ง");
         table.put("Couldn't save the change. Try again.",
                 "ไม่สามารถบันทึกการเปลี่ยนแปลงได้ โปรดลองอีกครั้ง");
         table.put("Couldn't save the feed capture. Try again.",

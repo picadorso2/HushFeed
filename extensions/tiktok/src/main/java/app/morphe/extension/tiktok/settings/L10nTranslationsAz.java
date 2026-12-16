@@ -1468,12 +1468,6 @@ final class L10nTranslationsAz {
                 "Kosmik bənövşəyi");
         table.put("Cosmic streak",
                 "Kosmik seriya");
-        table.put("Could not open Streak Story",
-                "Seriya hekayəsi açılmadı");
-        table.put("Could not open image",
-                "Şəkil açılmadı");
-        table.put("Could not save Streak Story",
-                "Seriya hekayəsi saxlanılmadı");
         table.put("Couldn't add the caption. Saving without it.",
                 "Açıqlama əlavə olunmadı. Onsuz saxlanılır.");
         table.put("Couldn't add the older seen videos. Try again.",
@@ -1522,6 +1516,10 @@ final class L10nTranslationsAz {
                 "Stikeri yaratmaq alınmadı. Yenidən cəhd edin.");
         table.put("Couldn't make the video. Try again.",
                 "Video hazırlanmadı. Yenidən cəhd edin.");
+        table.put("Couldn't open Streak Story. Try again now.",
+                "Seriya hekayəsi açılmadı. Yenidən cəhd et.");
+        table.put("Couldn't open image. Pick another file.",
+                "Şəkil açılmadı. Başqa fayl seç.");
         table.put("Couldn't open that video. Try again.",
                 "Bu video açılmadı. Yenidən cəhd edin.");
         table.put("Couldn't open the file picker to export. Try again.",
@@ -1556,11 +1554,11 @@ final class L10nTranslationsAz {
                 "Bu siyahını oxumaq alınmadı. Onu bağlayıb yenidən cəhd edin.");
         table.put("Couldn't read your saved stickers. Try again.",
                 "Stikerlər oxuna bilmədi. Yenidən cəhd edin.");
+        table.put("Couldn't rebuild search. Try again.",
+                "Axtarış qurulmadı. Yenidən cəhd edin.");
     }
 
     private static void fill12(Map<String, String> table) {
-        table.put("Couldn't rebuild search. Try again.",
-                "Axtarış qurulmadı. Yenidən cəhd edin.");
         table.put("Couldn't recover a change. Restore a backup if needed.",
                 "Əməliyyat bərpa olunmadı. Lazımsa nüsxəni bərpa edin.");
         table.put("Couldn't remove that video. Try again.",
@@ -1579,6 +1577,8 @@ final class L10nTranslationsAz {
                 "İzlənmiş videolar bərpa edilə bilmədi. Saxlanmış tarixçəniz dəyişmədi.");
         table.put("Couldn't restore the settings. Try again.",
                 "Ayarları bərpa etmək alınmadı. Yenidən cəhd edin.");
+        table.put("Couldn't save Streak Story. Try again now.",
+                "Seriya saxlanılmadı. Yenidən cəhd et.");
         table.put("Couldn't save the change. Try again.",
                 "Dəyişikliyi saxlamaq alınmadı. Yenidən cəhd edin.");
         table.put("Couldn't save the feed capture. Try again.",

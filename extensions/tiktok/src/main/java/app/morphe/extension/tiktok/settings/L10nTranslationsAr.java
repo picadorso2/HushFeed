@@ -1842,12 +1842,6 @@ final class L10nTranslationsAr {
                 "أرجواني كوني");
         table.put("Cosmic streak",
                 "سلسلة كونية");
-        table.put("Could not open Streak Story",
-                "تعذّر فتح قصة السلسلة");
-        table.put("Could not open image",
-                "تعذّر فتح الصورة");
-        table.put("Could not save Streak Story",
-                "تعذّر حفظ قصة السلسلة");
         table.put("Couldn't add the caption. Saving without it.",
                 "تعذرت إضافة الوصف. سيتم الحفظ بدونه.");
         table.put("Couldn't add the older seen videos. Try again.",
@@ -1896,6 +1890,10 @@ final class L10nTranslationsAr {
                 "تعذر إنشاء الملصق. حاول مرة أخرى.");
         table.put("Couldn't make the video. Try again.",
                 "تعذر إنشاء الفيديو. حاول مرة أخرى.");
+        table.put("Couldn't open Streak Story. Try again now.",
+                "تعذّر فتح قصة السلسلة. حاول مجدداً.");
+        table.put("Couldn't open image. Pick another file.",
+                "تعذّر فتح الصورة. اختر ملفاً آخر.");
         table.put("Couldn't open that video. Try again.",
                 "تعذر فتح ذلك الفيديو. حاول مرة أخرى.");
         table.put("Couldn't open the file picker to export. Try again.",
@@ -1930,11 +1928,11 @@ final class L10nTranslationsAr {
                 "تعذرت قراءة هذه القائمة. أغلقها وحاول مرة أخرى.");
         table.put("Couldn't read your saved stickers. Try again.",
                 "تعذّرت قراءة ملصقاتك المحفوظة. حاول مرة أخرى.");
+        table.put("Couldn't rebuild search. Try again.",
+                "تعذرت إعادة بناء البحث. حاول مرة أخرى.");
     }
 
     private static void fill15(Map<String, String> table) {
-        table.put("Couldn't rebuild search. Try again.",
-                "تعذرت إعادة بناء البحث. حاول مرة أخرى.");
         table.put("Couldn't recover a change. Restore a backup if needed.",
                 "تعذر استرداد تغيير. استعد نسخة احتياطية إذا لزم الأمر.");
         table.put("Couldn't remove that video. Try again.",
@@ -1953,6 +1951,8 @@ final class L10nTranslationsAr {
                 "تعذر استعادة سجل المشاهدات. سجلك المحفوظ لم يتغير.");
         table.put("Couldn't restore the settings. Try again.",
                 "تعذرت استعادة الإعدادات. حاول مرة أخرى.");
+        table.put("Couldn't save Streak Story. Try again now.",
+                "تعذّر حفظ قصة السلسلة. حاول مجدداً.");
         table.put("Couldn't save the change. Try again.",
                 "تعذر حفظ التغيير. حاول مرة أخرى.");
         table.put("Couldn't save the feed capture. Try again.",

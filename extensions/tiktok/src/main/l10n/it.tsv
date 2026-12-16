@@ -4295,9 +4295,6 @@ Each creator's videos and photos go in a folder named after them, inside the des
 Build a local 9:16 Streak Story with your TikTok contacts, days, message count and TikTok streak GIFs. Save to gallery or share to TikTok Story.	Crea localmente una Storia Serie 9:16 con i tuoi contatti TikTok, giorni, messaggi e GIF della serie di TikTok. Salvala nella galleria o condividila su TikTok Story.
 Cosmic purple	Viola cosmico
 Cosmic streak	Serie cosmica
-Could not open Streak Story	Impossibile aprire la storia
-Could not open image	Impossibile aprire l'immagine
-Could not save Streak Story	Impossibile salvare storia
 Create Streak Story	Crea Storia Serie
 Custom visual	Grafica personale
 DAY STREAK	GIORNI DI FILA
@@ -4346,3 +4343,6 @@ You	Tu
 Your @username	Il tuo @nomeutente
 Your name	Il tuo nome
 Your photo	La tua foto
+Couldn't open Streak Story. Try again now.	Storia non aperta. Riprova adesso.
+Couldn't open image. Pick another file.	Immagine non aperta. Scegli un altro file.
+Couldn't save Streak Story. Try again now.	Storia non salvata. Riprova adesso.

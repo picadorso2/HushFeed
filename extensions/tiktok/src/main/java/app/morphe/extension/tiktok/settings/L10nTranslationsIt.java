@@ -1468,12 +1468,6 @@ final class L10nTranslationsIt {
                 "Viola cosmico");
         table.put("Cosmic streak",
                 "Serie cosmica");
-        table.put("Could not open Streak Story",
-                "Impossibile aprire la storia");
-        table.put("Could not open image",
-                "Impossibile aprire l'immagine");
-        table.put("Could not save Streak Story",
-                "Impossibile salvare storia");
         table.put("Couldn't add the caption. Saving without it.",
                 "Descrizione non aggiunta. Viene salvato senza.");
         table.put("Couldn't add the older seen videos. Try again.",
@@ -1522,6 +1516,10 @@ final class L10nTranslationsIt {
                 "Impossibile creare lo sticker. Riprova.");
         table.put("Couldn't make the video. Try again.",
                 "Video non creato. Riprova.");
+        table.put("Couldn't open Streak Story. Try again now.",
+                "Storia non aperta. Riprova adesso.");
+        table.put("Couldn't open image. Pick another file.",
+                "Immagine non aperta. Scegli un altro file.");
         table.put("Couldn't open that video. Try again.",
                 "Impossibile aprire il video. Riprova.");
         table.put("Couldn't open the file picker to export. Try again.",
@@ -1556,11 +1554,11 @@ final class L10nTranslationsIt {
                 "Impossibile leggere questo elenco. Chiudilo e riprova.");
         table.put("Couldn't read your saved stickers. Try again.",
                 "Impossibile leggere gli sticker salvati. Riprova.");
+        table.put("Couldn't rebuild search. Try again.",
+                "Ricerca non ricostruita. Riprova.");
     }
 
     private static void fill12(Map<String, String> table) {
-        table.put("Couldn't rebuild search. Try again.",
-                "Ricerca non ricostruita. Riprova.");
         table.put("Couldn't recover a change. Restore a backup if needed.",
                 "Modifica non recuperata. Se serve, usa un backup.");
         table.put("Couldn't remove that video. Try again.",
@@ -1579,6 +1577,8 @@ final class L10nTranslationsIt {
                 "Impossibile ripristinare i video visti. La cronologia salvata non è cambiata.");
         table.put("Couldn't restore the settings. Try again.",
                 "Non è stato possibile ripristinare le impostazioni. Riprova.");
+        table.put("Couldn't save Streak Story. Try again now.",
+                "Storia non salvata. Riprova adesso.");
         table.put("Couldn't save the change. Try again.",
                 "Modifica non salvata. Riprova.");
         table.put("Couldn't save the feed capture. Try again.",

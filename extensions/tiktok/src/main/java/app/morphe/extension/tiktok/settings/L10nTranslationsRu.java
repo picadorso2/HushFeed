@@ -1748,12 +1748,6 @@ final class L10nTranslationsRu {
                 "Космический фиолетовый");
         table.put("Cosmic streak",
                 "Космическая серия");
-        table.put("Could not open Streak Story",
-                "Не удалось открыть историю");
-        table.put("Could not open image",
-                "Не удалось открыть фото");
-        table.put("Could not save Streak Story",
-                "Не удалось сохранить историю");
         table.put("Couldn't add the caption. Saving without it.",
                 "Описание не добавлено. Сохраняется без него.");
         table.put("Couldn't add the older seen videos. Try again.",
@@ -1802,15 +1796,19 @@ final class L10nTranslationsRu {
                 "Не удалось создать стикер. Повторите попытку.");
         table.put("Couldn't make the video. Try again.",
                 "Видео не создано. Повторите.");
+        table.put("Couldn't open Streak Story. Try again now.",
+                "Не удалось открыть. Повторите попытку.");
+        table.put("Couldn't open image. Pick another file.",
+                "Не удалось открыть фото. Выберите другое.");
         table.put("Couldn't open that video. Try again.",
                 "Не удалось открыть это видео. Попробуйте ещё раз.");
         table.put("Couldn't open the file picker to export. Try again.",
                 "Выбор файла для экспорта не открылся. Повторите.");
+        table.put("Couldn't open the file picker to import. Try again.",
+                "Выбор файла для импорта не открылся. Повторите.");
     }
 
     private static void fill14(Map<String, String> table) {
-        table.put("Couldn't open the file picker to import. Try again.",
-                "Выбор файла для импорта не открылся. Повторите.");
         table.put("Couldn't open your photos. Try again.",
                 "Не удалось открыть фото. Повторите попытку.");
         table.put("Couldn't put back the diagnostic data. Try again.",
@@ -1859,6 +1857,8 @@ final class L10nTranslationsRu {
                 "Не удалось восстановить просмотренные видео. Сохранённая история не изменилась.");
         table.put("Couldn't restore the settings. Try again.",
                 "Не удалось восстановить настройки. Попробуйте снова.");
+        table.put("Couldn't save Streak Story. Try again now.",
+                "Не удалось сохранить. Повторите попытку.");
         table.put("Couldn't save the change. Try again.",
                 "Изменение не сохранено. Повторите.");
         table.put("Couldn't save the feed capture. Try again.",

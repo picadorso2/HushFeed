@@ -1468,12 +1468,6 @@ final class L10nTranslationsIn {
                 "Ungu kosmik");
         table.put("Cosmic streak",
                 "Streak kosmik");
-        table.put("Could not open Streak Story",
-                "Gagal membuka Streak Story");
-        table.put("Could not open image",
-                "Gagal membuka gambar");
-        table.put("Could not save Streak Story",
-                "Gagal menyimpan Streak Story");
         table.put("Couldn't add the caption. Saving without it.",
                 "Keterangan gagal ditambah. Disimpan tanpa itu.");
         table.put("Couldn't add the older seen videos. Try again.",
@@ -1522,6 +1516,10 @@ final class L10nTranslationsIn {
                 "Tidak bisa membuat stiker. Coba lagi.");
         table.put("Couldn't make the video. Try again.",
                 "Video gagal dibuat. Coba lagi.");
+        table.put("Couldn't open Streak Story. Try again now.",
+                "Gagal membuka Story. Coba lagi nanti.");
+        table.put("Couldn't open image. Pick another file.",
+                "Gagal membuka gambar. Pilih file lain.");
         table.put("Couldn't open that video. Try again.",
                 "Video itu tidak bisa dibuka. Coba lagi.");
         table.put("Couldn't open the file picker to export. Try again.",
@@ -1556,11 +1554,11 @@ final class L10nTranslationsIn {
                 "Daftar ini tidak dapat dibaca. Tutup lalu coba lagi.");
         table.put("Couldn't read your saved stickers. Try again.",
                 "Stiker tersimpan tidak bisa dibaca. Coba lagi.");
+        table.put("Couldn't rebuild search. Try again.",
+                "Pencarian tidak bisa dibangun ulang. Coba lagi.");
     }
 
     private static void fill12(Map<String, String> table) {
-        table.put("Couldn't rebuild search. Try again.",
-                "Pencarian tidak bisa dibangun ulang. Coba lagi.");
         table.put("Couldn't recover a change. Restore a backup if needed.",
                 "Proses gagal dipulihkan. Pakai cadangan bila perlu.");
         table.put("Couldn't remove that video. Try again.",
@@ -1579,6 +1577,8 @@ final class L10nTranslationsIn {
                 "Tidak dapat memulihkan riwayat video yang dilihat. Riwayat yang tersimpan tidak berubah.");
         table.put("Couldn't restore the settings. Try again.",
                 "Pengaturan tidak bisa dipulihkan. Coba lagi.");
+        table.put("Couldn't save Streak Story. Try again now.",
+                "Gagal menyimpan Story. Coba lagi nanti.");
         table.put("Couldn't save the change. Try again.",
                 "Perubahan tidak dapat disimpan. Coba lagi.");
         table.put("Couldn't save the feed capture. Try again.",

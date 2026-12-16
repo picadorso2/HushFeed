@@ -1152,7 +1152,7 @@ final class L10nTranslationsZh_Hans {
         table.put("Budgets and reminders",
                 "预算和提醒");
         table.put("Build a local 9:16 Streak Story with your TikTok contacts, days, message count and TikTok streak GIFs. Save to gallery or share to TikTok Story.",
-                "在本地使用你的 TikTok 联系人、连续天数、消息数和 TikTok 连胜 GIF 创建 9:16 连胜快拍。保存到相册或分享至 TikTok 快拍。");
+                "在本地使用你的 TikTok 联系人、连续天数、消息数和 TikTok 连胜 GIF 创建 9:16 连胜快拍。保存到相册或分享至 TikTok 快拍.");
         table.put("Build details",
                 "构建细节");
         table.put("Build details copied to the clipboard",
@@ -1468,12 +1468,6 @@ final class L10nTranslationsZh_Hans {
                 "宇宙紫");
         table.put("Cosmic streak",
                 "宇宙连胜");
-        table.put("Could not open Streak Story",
-                "无法打开连胜快拍");
-        table.put("Could not open image",
-                "无法打开图片");
-        table.put("Could not save Streak Story",
-                "无法保存连胜快拍");
         table.put("Couldn't add the caption. Saving without it.",
                 "无法添加说明文字，将不带说明保存.");
         table.put("Couldn't add the older seen videos. Try again.",
@@ -1522,6 +1516,10 @@ final class L10nTranslationsZh_Hans {
                 "无法制作贴纸。再试一次.");
         table.put("Couldn't make the video. Try again.",
                 "无法制作视频，请重试.");
+        table.put("Couldn't open Streak Story. Try again now.",
+                "无法打开连胜快拍. 请重试.");
+        table.put("Couldn't open image. Pick another file.",
+                "无法打开图片. 请选择其他文件.");
         table.put("Couldn't open that video. Try again.",
                 "无法打开该视频。请重试.");
         table.put("Couldn't open the file picker to export. Try again.",
@@ -1556,11 +1554,11 @@ final class L10nTranslationsZh_Hans {
                 "无法阅读此列表。关闭它并重试.");
         table.put("Couldn't read your saved stickers. Try again.",
                 "无法读取已保存的贴纸，请重试.");
+        table.put("Couldn't rebuild search. Try again.",
+                "无法重建搜索。再试一次.");
     }
 
     private static void fill12(Map<String, String> table) {
-        table.put("Couldn't rebuild search. Try again.",
-                "无法重建搜索。再试一次.");
         table.put("Couldn't recover a change. Restore a backup if needed.",
                 "无法恢复一项更改。如有需要，请恢复备份.");
         table.put("Couldn't remove that video. Try again.",
@@ -1579,6 +1577,8 @@ final class L10nTranslationsZh_Hans {
                 "无法恢复可见的历史记录。你保存的历史记录没有改变.");
         table.put("Couldn't restore the settings. Try again.",
                 "无法恢复设置。再试一次.");
+        table.put("Couldn't save Streak Story. Try again now.",
+                "无法保存连胜快拍. 请重试.");
         table.put("Couldn't save the change. Try again.",
                 "无法保存更改。再试一次.");
         table.put("Couldn't save the feed capture. Try again.",

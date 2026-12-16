@@ -4298,9 +4298,6 @@ Each creator's videos and photos go in a folder named after them, inside the des
 Build a local 9:16 Streak Story with your TikTok contacts, days, message count and TikTok streak GIFs. Save to gallery or share to TikTok Story.	Erstelle lokal eine 9:16-Streak-Story mit deinen TikTok-Kontakten, Tagen, Nachrichtenanzahl und TikTok-Streak-GIFs. In Galerie speichern oder in TikTok Story teilen.
 Cosmic purple	Kosmisch Lila
 Cosmic streak	Kosmischer Streak
-Could not open Streak Story	Streak-Story nicht geöffnet
-Could not open image	Bild nicht geöffnet
-Could not save Streak Story	Story nicht gespeichert
 Create Streak Story	Streak-Story erstellen
 Custom visual	Eigenes Bild
 DAY STREAK	TAGE STREAK
@@ -4349,3 +4346,6 @@ You	Du
 Your @username	Dein @Benutzername
 Your name	Dein Name
 Your photo	Dein Foto
+Couldn't open Streak Story. Try again now.	Story nicht geöffnet. Erneut versuchen.
+Couldn't open image. Pick another file.	Bild nicht geöffnet. Andere Datei wählen.
+Couldn't save Streak Story. Try again now.	Story nicht gespeichert. Erneut versuchen.

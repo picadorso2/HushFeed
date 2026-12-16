@@ -4298,9 +4298,6 @@ Each creator's videos and photos go in a folder named after them, inside the des
 Build a local 9:16 Streak Story with your TikTok contacts, days, message count and TikTok streak GIFs. Save to gallery or share to TikTok Story.	สร้างสตอรี่สตรีค 9:16 บนเครื่องด้วยรายชื่อ TikTok จำนวนวัน ข้อความ และ GIF สตรีคของ TikTok บันทึกลงแกลเลอรีหรือแชร์ไปยัง TikTok Story
 Cosmic purple	ม่วงคอสมิก
 Cosmic streak	สตรีคคอสมิก
-Could not open Streak Story	เปิดสตอรี่สตรีคไม่ได้
-Could not open image	เปิดรูปภาพไม่ได้
-Could not save Streak Story	บันทึกสตอรี่สตรีคไม่ได้
 Create Streak Story	สร้างสตอรี่สตรีค
 Custom visual	ภาพกำหนดเอง
 DAY STREAK	วันต่อเนื่อง
@@ -4349,3 +4346,6 @@ You	คุณ
 Your @username	@ชื่อผู้ใช้ของคุณ
 Your name	ชื่อของคุณ
 Your photo	รูปของคุณ
+Couldn't open Streak Story. Try again now.	เปิดสตอรี่ไม่ได้ ลองใหม่อีกครั้ง
+Couldn't open image. Pick another file.	เปิดรูปภาพไม่ได้ โปรดเลือกไฟล์อื่น
+Couldn't save Streak Story. Try again now.	บันทึกสตอรี่ไม่ได้ ลองใหม่อีกครั้ง

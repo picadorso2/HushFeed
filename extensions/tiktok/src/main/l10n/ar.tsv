@@ -4582,9 +4582,6 @@ Each creator's videos and photos go in a folder named after them, inside the des
 Build a local 9:16 Streak Story with your TikTok contacts, days, message count and TikTok streak GIFs. Save to gallery or share to TikTok Story.	أنشئ قصة سلسلة 9:16 محليًا مع جهات اتصال TikTok وعدد الأيام والرسائل وملفات GIF للسلسلة. احفظها في المعرض أو شاركها في قصة TikTok.
 Cosmic purple	أرجواني كوني
 Cosmic streak	سلسلة كونية
-Could not open Streak Story	تعذّر فتح قصة السلسلة
-Could not open image	تعذّر فتح الصورة
-Could not save Streak Story	تعذّر حفظ قصة السلسلة
 Create Streak Story	إنشاء قصة سلسلة
 Custom visual	مرئي مخصص
 DAY STREAK	أيام متتالية
@@ -4633,3 +4630,6 @@ You	أنت
 Your @username	اسم المستخدم الخاص بك @
 Your name	اسمك
 Your photo	صورتك
+Couldn't open Streak Story. Try again now.	تعذّر فتح قصة السلسلة. حاول مجدداً.
+Couldn't open image. Pick another file.	تعذّر فتح الصورة. اختر ملفاً آخر.
+Couldn't save Streak Story. Try again now.	تعذّر حفظ قصة السلسلة. حاول مجدداً.

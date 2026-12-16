@@ -4295,9 +4295,6 @@ Each creator's videos and photos go in a folder named after them, inside the des
 Build a local 9:16 Streak Story with your TikTok contacts, days, message count and TikTok streak GIFs. Save to gallery or share to TikTok Story.	TikTok kişileriniz, gün ve mesaj sayısı ile TikTok seri GIF'lerini kullanarak cihazınızda 9:16 Seri Hikayesi oluşturun. Galeriye kaydedin veya doğrudan TikTok Hikaye'de paylaşın.
 Cosmic purple	Kozmik mor
 Cosmic streak	Kozmik seri
-Could not open Streak Story	Seri hikayesi açılamadı
-Could not open image	Görsel açılamadı
-Could not save Streak Story	Seri hikayesi kaydedilemedi
 Create Streak Story	Seri hikayesi oluştur
 Custom visual	Özel görsel
 DAY STREAK	GÜNLÜK SERİ
@@ -4346,3 +4343,6 @@ You	Sen
 Your @username	Senin @kullanıcıadın
 Your name	Senin adın
 Your photo	Senin fotoğrafın
+Couldn't open Streak Story. Try again now.	Seri hikayesi açılamadı. Tekrar dene.
+Couldn't open image. Pick another file.	Görsel açılamadı. Başka bir dosya seç.
+Couldn't save Streak Story. Try again now.	Seri hikayesi kaydedilemedi. Tekrar dene.

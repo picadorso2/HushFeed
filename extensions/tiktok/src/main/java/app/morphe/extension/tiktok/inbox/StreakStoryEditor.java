@@ -149,7 +149,7 @@ public final class StreakStoryEditor {
         Activity activity = activityOf(context);
         if (activity == null) activity = Utils.getVisibleActivity();
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
-            Utils.showToastShort(L10n.t(context, "Could not open Streak Story"));
+            Utils.showToastShort(L10n.t(context, "Couldn't open Streak Story. Try again now."));
             return;
         }
         showDialog(activity);
@@ -566,7 +566,7 @@ public final class StreakStoryEditor {
                 Logger.printException(() -> "Streak story: export failed", error);
                 Utils.runOnMainThread(() -> {
                     session.busy = false;
-                    Utils.showToastShort(L10n.t(activity, "Could not save Streak Story"));
+                    Utils.showToastShort(L10n.t(activity, "Couldn't save Streak Story. Try again now."));
                 });
             }
         });
@@ -749,13 +749,13 @@ public final class StreakStoryEditor {
                         session.renderPreviewFrame();
                     });
                 } catch (Throwable ignored) {
-                    Utils.runOnMainThread(() -> Utils.showToastShort(L10n.t(app, "Could not open image")));
+                    Utils.runOnMainThread(() -> Utils.showToastShort(L10n.t(app, "Couldn't open image. Pick another file.")));
                 }
                 return;
             }
             Bitmap bmp = StreakStoryAssets.decodeUriBitmap(app, uri, 320);
             if (bmp == null) {
-                Utils.runOnMainThread(() -> Utils.showToastShort(L10n.t(app, "Could not open image")));
+                Utils.runOnMainThread(() -> Utils.showToastShort(L10n.t(app, "Couldn't open image. Pick another file.")));
                 return;
             }
             Utils.runOnMainThread(() -> {

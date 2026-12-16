@@ -3718,9 +3718,6 @@ Folder per creator,Thư mục riêng cho từng nhà sáng tạo
 "Build a local 9:16 Streak Story with your TikTok contacts, days, message count and TikTok streak GIFs. Save to gallery or share to TikTok Story.","Tạo Story Chuỗi 9:16 ngay trên thiết bị với danh bạ TikTok, số ngày, số tin nhắn và GIF chuỗi TikTok. Lưu vào thư viện hoặc chia sẻ lên TikTok Story."
 Cosmic purple,Tím vũ trụ
 Cosmic streak,Chuỗi vũ trụ
-Could not open Streak Story,Không thể mở Story Chuỗi
-Could not open image,Không thể mở ảnh
-Could not save Streak Story,Không thể lưu Story Chuỗi
 Create Streak Story,Tạo Story Chuỗi
 Custom visual,Hình tùy chỉnh
 DAY STREAK,NGÀY LIÊN TIẾP
@@ -3769,3 +3766,6 @@ You,Bạn
 Your @username,@tên người dùng của bạn
 Your name,Tên của bạn
 Your photo,Ảnh của bạn
+Couldn't open Streak Story. Try again now.,Không mở được Story. Hãy thử lại.
+Couldn't open image. Pick another file.,Không mở được ảnh. Hãy chọn tệp khác.
+Couldn't save Streak Story. Try again now.,Không lưu được Story. Hãy thử lại.
