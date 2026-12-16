@@ -270,8 +270,9 @@ public class FeedScreenCoverageTest {
         put("glass_stories_pill", YES, NONE, NONE);
         // The chip is a cell component, and the feed and the detail pager build the same cell (#319).
         put("hide_repost_chip", YES, YES, NONE);
-        // The quick comment bar's triggers sit in the same cell's bottom button container (#576).
+        // The quick comment and share-with bars' triggers sit in the same cell's bottom button container (#576, #713).
         put("hide_quick_comment_bar", YES, YES, NONE);
+        put("hide_quick_share_bar", YES, YES, NONE);
         put("hide_visual_search", YES, YES, NONE);
         // The bar is an opened post's: the detail pager's videos and, on 47.1.4, a photo from
         // search in the main activity. The main feed has the tabs there.
