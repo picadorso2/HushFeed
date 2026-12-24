@@ -388,7 +388,7 @@ private fun guardAnalyticsByConvId(method: MutableMethod, convIdParam: String) {
 
 @Suppress("unused")
 val localStreaksPatch = bytecodePatch(
-    name = STREAK_PATCH_NAME,
+    name = "Yerel seri düzenleyici",
     description = "Mevcut seri rozetine dokunarak veya sohbet adına uzun basarak yalnızca bu cihazda görünen özel seri günü ve rozet seviyesi ayarlamanı sağlar. Hiç serisi olmayan sohbetlerde de seri varmış gibi açılabilir; TikTok sunucularına veya analitiklere gönderilmez. Mesaj yazdığın günlerde günde en fazla +1 artar, yazmadığın günlerde sabit kalır.",
 ) {
     category("Gelen Kutusu")

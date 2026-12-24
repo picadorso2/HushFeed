@@ -95,7 +95,7 @@ public class LaunchCrashCleanupTest {
                 "PREFS_NAME", "PREFS_NAME", "PREFS_NAME"));
         expected.put("inbox/ActivityLog.java", Arrays.asList("PREFS_NAME"));
         expected.put("interaction/LikeFollowCount.java", Arrays.asList("PREFS_NAME"));
-        expected.put("inbox/GroupChats.java", Arrays.asList("PREFS_NAME", "PREFS_NAME"));
+        expected.put("inbox/GroupChats.java", Arrays.asList("PREFS_NAME", "PREFS_NAME", "PREFS_NAME"));
         expected.put("inbox/PushDeliveryReport.java", Arrays.asList("PREFS_NAME"));
         expected.put("misc/RemoteConfigFreeze.java", Arrays.asList("Setting.PREFERENCES_NAME"));
         expected.put("offline/OfflineVideoQuality.java", Arrays.asList("PREFS_NAME", "SIZES_NAME"));
