@@ -12044,6 +12044,45 @@
       "options": []
     },
     {
+      "name": "Yerel seri düzenleyici",
+      "description": "Mevcut seri rozetine dokunarak veya sohbet adına uzun basarak yalnızca bu cihazda görünen özel seri günü ve rozet seviyesi ayarlamanı sağlar. Hiç serisi olmayan sohbetlerde de seri varmış gibi açılabilir; TikTok sunucularına veya analitiklere gönderilmez. Mesaj yazdığın günlerde günde en fazla +1 artar, yazmadığın günlerde sabit kalır.",
+      "category": "Gelen Kutusu",
+      "use": true,
+      "dependencies": [
+        "Ayarlar",
+        "Patch"
+      ],
+      "compatiblePackages": {
+        "com.zhiliaoapp.musically": [
+          "48.2.3"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "TikTok",
+          "packageName": "com.zhiliaoapp.musically",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+          ],
+          "targets": [
+            {
+              "version": "48.2.3",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802030,
+                "ARMEABI_V7A": 2024802030,
+                "X86": 2024802030,
+                "X86_64": 2024802030
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Yorum araçları",
       "description": "Seçtiğin kelimeleri içeren veya seçtiğin hesaplardan gelen yorumları gizler ve videonun yorumları için bir arama kutusu ekler. Ayrıca bağlantıları tıklanabilir yapabilir ve oy vermeden önce anket sonuçlarını gösterebilir. Başlangıçta kapalıdır. Hushfeed ayarları > Yorumlar bölümünden açabilirsin.",
       "category": "Yorumlar",

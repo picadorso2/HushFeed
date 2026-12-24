@@ -1,6 +1,6 @@
 {
   "created_at": "2026-12-16T00:27:50",
-  "description": "Hushfeed v0.88.0 (Tam Türkçe Sürüm) — TikTok 48.2.3 (com.zhiliaoapp.musically) ve kısmen TikTok Lite 47.8.2 (com.zhiliaoapp.musically.go) için 163 Türkçe yama içerir.\n\nMorphe Manager'daki tüm yamalar, kategoriler, açıklamalar, seçenekler ve uygulama içi Hushfeed ayarları tamamen Türkçedir. Morphe Manager 2.11.0 veya üzeri gerektirir.\n\nGüncellemek için Morphe üzerinden Hushfeed kaynağını yenileyin. .mpp dosyası bir TikTok APK'sı değil yama paketidir. Güncellerken mevcut imzalama anahtarınızı koruyun.",
+  "description": "Hushfeed v0.88.0 (Tam Türkçe Sürüm) — TikTok 48.2.3 (com.zhiliaoapp.musically) ve kısmen TikTok Lite 47.8.2 (com.zhiliaoapp.musically.go) için 164 Türkçe yama içerir.\n\nMorphe Manager'daki tüm yamalar, kategoriler, açıklamalar, seçenekler ve uygulama içi Hushfeed ayarları tamamen Türkçedir. Morphe Manager 2.11.0 veya üzeri gerektirir.\n\nGüncellemek için Morphe üzerinden Hushfeed kaynağını yenileyin. .mpp dosyası bir TikTok APK'sı değil yama paketidir. Güncellerken mevcut imzalama anahtarınızı koruyun.",
   "download_url": "https://github.com/picadorso2/HushFeed/releases/download/v0.88.0/patches-0.88.0.mpp",
   "signature_download_url": "",
   "version": "0.88.0",
