@@ -190,7 +190,7 @@ public class SettingsStatus {
     public static boolean keepUnsentEnabled = false;
     public static boolean suggestedVideoPushBlockEnabled = false;
     public static boolean autoStreakEnabled = false;
-    public static boolean streakStoryEnabled = false;
+    public static boolean localStreaksEnabled = false;
     public static boolean hideReadReceiptsEnabled = false;
     public static boolean hideSuggestedAccountsEnabled = false;
     public static boolean hideInboxStoriesEnabled = false;
@@ -826,8 +826,8 @@ public class SettingsStatus {
         autoStreakEnabled = true;
     }
 
-    public static void enableStreakStory() {
-        streakStoryEnabled = true;
+    public static void enableLocalStreaks() {
+        localStreaksEnabled = true;
     }
 
     public static void enableHideReadReceipts() {

@@ -4294,58 +4294,30 @@ Photos and videos you save carry the date the post went up, so your gallery sort
 Folder per creator	Ordner pro Ersteller
 # context: Summary of the row above; keep {creator}/ exactly as written
 Each creator's videos and photos go in a folder named after them, inside the destinations above. It's the same as starting a filename with {creator}/.	Videos und Fotos jedes Erstellers landen in einem Ordner mit seinem Namen in den Zielen oben. Das ist dasselbe, wie einen Dateinamen mit {creator}/ zu beginnen.
-100+ Club · Unstoppable	100+ Club · Unaufhaltsam
-Build a local 9:16 Streak Story with your TikTok contacts, days, message count and TikTok streak GIFs. Save to gallery or share to TikTok Story.	Erstelle lokal eine 9:16-Streak-Story mit deinen TikTok-Kontakten, Tagen, Nachrichtenanzahl und TikTok-Streak-GIFs. In Galerie speichern oder in TikTok Story teilen.
-Cosmic purple	Kosmisch Lila
-Cosmic streak	Kosmischer Streak
-Create Streak Story	Streak-Story erstellen
-Custom visual	Eigenes Bild
-DAY STREAK	TAGE STREAK
-Diamond streak	Diamant-Streak
-First spark	Erster Funke
-Found %1$s TikTok streak assets	%1$s TikTok-Streak-Medien gefunden
-Fresh spark started	Neuer Funke gezündet
-Friend	Freund
-Friend @username	Freund-@Benutzername
-Friend name	Name des Freundes
-Friend photo	Foto des Freundes
-Golden flame	Goldene Flamme
-Legendary year-long streak	Legendärer Jahres-Streak
-Messages	Nachrichten
-Monthly streak milestone	Monatlicher Streak-Meilenstein
-Neon mint	Neon-Minze
-No TikTok DM contacts found	Keine TikTok-DM-Kontakte
-People	Personen
-Pick GIF or image	GIF oder Bild wählen
-Pick from TikTok contacts	Aus TikTok-Kontakten wählen
-Rendering MP4 story…	MP4-Story wird gerendert…
-Save MP4	MP4 speichern
-Save PNG	PNG speichern
-Saved to gallery	In Galerie gespeichert
-Saving PNG story…	PNG-Story wird gespeichert…
-Scanning TikTok visuals…	TikTok-Medien werden gesucht…
-Search contacts	Kontakte durchsuchen
-Share to TikTok Story	In TikTok Story teilen
-Status note	Statusnotiz
-Streak Story	Streak-Story
-Streak days	Streak-Tage
-Streak details	Streak-Details
-Streak flame	Streak-Flamme
-Tap preview for full screen	Für Vollbild auf Vorschau tippen
-Theme	Design
-TikTok asset	TikTok-Asset
-TikTok cache	TikTok-Cache
-TikTok icon	TikTok-Symbol
-TikTok neon	TikTok-Neon
-TikTok night	TikTok-Nacht
-TikTok streak visual & GIF	TikTok-Streak-Bild & GIF
-TikTok · Streak	TikTok · Streak
-Using built-in TikTok flame tiers	Integrierte TikTok-Flammenstufen werden genutzt
-Weekly streak on fire	Wochen-Streak brennt
-You	Du
-Your @username	Dein @Benutzername
-Your name	Dein Name
-Your photo	Dein Foto
-Couldn't open Streak Story. Try again now.	Story nicht geöffnet. Erneut versuchen.
-Couldn't open image. Pick another file.	Bild nicht geöffnet. Andere Datei wählen.
-Couldn't save Streak Story. Try again now.	Story nicht gespeichert. Erneut versuchen.
+# context: Inbox page: section heading and rows for local-only streak editing
+Local streaks	Lokale Streaks
+Edit local streaks	Lokale Streaks bearbeiten
+Tap any streak badge or long-press a chat name to set a streak number on this device only. Works even for chats with no streak yet. Never sent to TikTok.	Tippe auf ein Streak-Abzeichen oder halte einen Chatnamen gedrückt, um eine Streak-Zahl nur auf diesem Gerät festzulegen. Funktioniert auch bei Chats ohne Streak. Wird nie an TikTok gesendet.
+Manage local streaks	Lokale Streaks verwalten
+Pick any DM or group chat to set or reset a local streak, even if it has none yet.	Wähle einen Direktnachrichten- oder Gruppenchat, um einen lokalen Streak zu setzen oder zurückzusetzen, auch wenn noch keiner existiert.
+Open your Inbox first	Öffne zuerst deinen Posteingang
+Reset all	Alle zurücksetzen
+Restored TikTok's real streaks	Echte TikTok-Streaks wiederhergestellt
+Local streak: %1$d days	Lokaler Streak: %1$d Tage
+TikTok streak: %1$d days	TikTok-Streak: %1$d Tage
+No active TikTok streak	Kein aktiver TikTok-Streak
+Local streak: off	Lokaler Streak: aus
+Shown on this device only. Never sent to TikTok. Days without messaging stay fixed.	Nur auf diesem Gerät sichtbar. Wird nie an TikTok gesendet. Tage ohne Nachrichten bleiben gleich.
+Enter streak days (1–99999)	Streak-Tage eingeben (1–99999)
+Badge level: %1$s	Abzeichenstufe: %1$s
+Local streak	Lokaler Streak
+Edit local streak	Lokalen Streak bearbeiten
+Enter a number between 1 and 99999	Zahl zwischen 1 und 99999 eingeben
+Local streak set to %1$d days	Lokaler Streak auf %1$d Tage gesetzt
+Restored TikTok's real streak	Echter TikTok-Streak wiederhergestellt
+Open TikTok streak info	TikTok-Streak-Info öffnen
+Level 5 (200+)	Stufe 5 (200+)
+Level 4 (100+)	Stufe 4 (100+)
+Level 3 (30+)	Stufe 3 (30+)
+Level 2 (10+)	Stufe 2 (10+)
+Level 1 (3+)	Stufe 1 (3+)

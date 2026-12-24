@@ -720,6 +720,12 @@ public class Settings extends BaseSettings {
      */
     public static final StringSetting AUTO_STREAK_STATE =
             new StringSetting("auto_streak_state", "", false, false);
+    /** Enables local-only streak display overrides and tap/long-press editing. */
+    public static final BooleanSetting LOCAL_STREAKS =
+            new BooleanSetting("local_streaks", TRUE);
+    /** Per-account local streak overrides JSON. Kept out of backups like other per-device state. */
+    public static final StringSetting LOCAL_STREAKS_DATA =
+            new StringSetting("local_streaks_data", "", false, false);
 
     /**
      * A streak row that waits on Keep a streak going and on {@code second}, and names whichever
@@ -2706,6 +2712,7 @@ public class Settings extends BaseSettings {
                 FEED_MUTE_BUTTON_POSITION, DOWNLOAD_BUTTON_POSITION, COMMENT_TRANSLATE_BUTTON_TURNED_ON,
                 SHARE_ACTION_CATALOG, PROFILE_SHORTCUT_CATALOG, POPUP_LABEL_CATALOG, SEARCH_TAB_CATALOG,
                 SETTINGS_ROW_CATALOG, DIAGNOSTIC_REPORT_SALT, AUTO_STREAK_STATE, AUTO_STREAK_MISSED,
+                LOCAL_STREAKS_DATA,
                 AMOLED_SWITCH_BUILT_IN,
                 // The settings screen still searches while paused. Answering the empty default
                 // hid the recent searches, and the next search saved itself over all of them.

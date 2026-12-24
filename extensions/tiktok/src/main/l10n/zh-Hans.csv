@@ -640,7 +640,7 @@ First caller,第一个来电者
 First rejection:,第一次拒绝:
 Fit the video to the screen,让视频适合屏幕
 Fill a tall screen instead,改为铺满较高的屏幕
-"With the switch above on, the video is cropped to fill a tall screen like a folding phone's front screen. A squarer one, like the big screen opened up, still shows the whole video.",开启上面的开关后，视频会被裁剪以铺满折叠手机外屏这类较高的屏幕。接近方形的屏幕，比如展开后的大屏幕，仍会显示完整视频.
+"With the switch above on, the video is cropped to fill a tall screen like a folding phone's front screen. A squarer one, like the big screen opened up, still shows the whole video.","开启上面的开关后，视频会被裁剪以铺满折叠手机外屏这类较高的屏幕。接近方形的屏幕，比如展开后的大屏幕，仍会显示完整视频."
 Floating bottom bar,浮动底栏
 Focus,焦点
 Follow probe,跟随探头
@@ -1021,7 +1021,7 @@ Length and views per like,每个点赞的长度和观看次数
 Less than a minute left,还剩不到一分钟
 Let a LIVE fill the screen up to the top edge. The status bar comes back when you leave the LIVE. Swipe down from the top to peek at it.,让 LIVE 填充屏幕直至顶部边缘。当你离开 LIVE 时，状态栏会返回。从顶部向下滑动即可查看.
 "Let a LIVE reach the top edge with the clock and status icons over it, instead of a black strip. Hide the status bar in LIVE rooms takes them away instead.",让 LIVE 延伸到顶部边缘，并让时钟和状态图标显示在画面上，而不是留下黑条。“隐藏 LIVE 房间的状态栏”会改为隐藏这些图标.
-"Let comments, repost notes and your bio run past the length TikTok's app stops at, and captions carry more hashtags than its cap. TikTok's servers can still turn down a long text or a post with many hashtags.",让评论、转发附言和个人简介超过 TikTok 应用的长度上限，并让文案带上比上限更多的话题标签。TikTok 的服务器仍可能拒绝过长的文字或话题标签太多的帖子.
+"Let comments, repost notes and your bio run past the length TikTok's app stops at, and captions carry more hashtags than its cap. TikTok's servers can still turn down a long text or a post with many hashtags.","让评论、转发附言和个人简介超过 TikTok 应用的长度上限，并让文案带上比上限更多的话题标签。TikTok 的服务器仍可能拒绝过长的文字或话题标签太多的帖子."
 "Let screenshots, screen recording and Circle to Search work on TikTok again. Restart TikTok to apply this.",让屏幕截图、屏幕录制和圈搜索再次在 TikTok 上运行。重新启动 TikTok 以应用此操作.
 Let the Offline videos menu use your own limit instead of TikTok's fixed one. Restart TikTok to apply this.,让离线视频菜单使用你自己的限制，而不是 TikTok 的固定限制。重新启动 TikTok 以应用此操作.
 Let the last video finish,让最后一个视频结束吧
@@ -2412,7 +2412,7 @@ Blur the video behind the bar,模糊栏后面的视频
 LIVE recording source,LIVE 录制来源
 Stream only,仅直播流
 Screen,屏幕
-"Stream only saves the room's own video, as before. Screen records what your phone shows while you watch, with the sound the app plays when TikTok has the microphone permission. Android asks you to allow screen recording each time, and shows its own notice while it records. A screen recording looks as sharp as the quality you're watching. Hold the Record button in a LIVE to change it.",仅直播流会像以前一样保存直播间自己的视频。屏幕会录下手机观看时显示的内容，TikTok 有麦克风权限时还会带上应用播放的声音。安卓每次都会请你允许录屏，录制时也会显示它自己的提示。录屏的清晰度与你正在观看的画质相同。在 LIVE 中长按记录按钮即可更改.
+"Stream only saves the room's own video, as before. Screen records what your phone shows while you watch, with the sound the app plays when TikTok has the microphone permission. Android asks you to allow screen recording each time, and shows its own notice while it records. A screen recording looks as sharp as the quality you're watching. Hold the Record button in a LIVE to change it.","仅直播流会像以前一样保存直播间自己的视频。屏幕会录下手机观看时显示的内容，TikTok 有麦克风权限时还会带上应用播放的声音。安卓每次都会请你允许录屏，录制时也会显示它自己的提示。录屏的清晰度与你正在观看的画质相同。在 LIVE 中长按记录按钮即可更改."
 Recording this LIVE's screen,正在录制此直播的屏幕
 Tap Stop or leave the room to save it.,点按停止或离开直播间即可保存.
 Screen recording wasn't allowed,未允许录屏
@@ -2427,10 +2427,10 @@ Recording files need recovery,录制文件需要恢复
 The recovery record is damaged. Export a copy of the recording files or delete them.,恢复记录已损坏。请导出录制文件的副本或将其删除.
 Export may be incomplete. The recordings are kept.,导出可能不完整，录制文件仍保留.
 Some recording files remain. Try deleting them again.,仍有录制文件未删除。请再次尝试删除.
-Recovered recording saved to %1$s,已恢复的录制保存到 %1$s
-Open setting location,打开设置所在页面
-Expanded,已展开
-Collapsed,已折叠
+"Recovered recording saved to %1$s","已恢复的录制保存到 %1$s"
+"Open setting location","打开设置所在页面"
+"Expanded","已展开"
+"Collapsed","已折叠"
 This setting isn't available. Search for another setting.,此设置不可用. 请搜索其他设置.
 Hide the Hushfeed row,隐藏 Hushfeed 入口
 "Take Hushfeed out of TikTok's Settings and privacy. To open these settings, press and hold For You at the top of the feed, or Home if Long-press Home for Hushfeed settings is on. If neither press can open them, the row stays.",从 TikTok 的“设置和隐私”中移除 Hushfeed。要打开这些设置，请长按信息流顶部的“为你”，如果已开启“长按 Home 进行 Hushfeed 设置”，也可以长按 Home。如果两者都无法打开，此行会保留.
@@ -2752,7 +2752,7 @@ Audio only,仅音频
 Pick a video quality to record the screen,请选择视频画质再录屏
 Discover in the bottom bar,底部栏显示“发现”
 "Discover takes the place of Friends in the bottom bar, the way TikTok lays it out in some countries. Your region and your feed stay as they are.",在底部栏中用“发现”替换“好友”，与 TikTok 在部分国家的布局相同。你的地区和推荐内容保持不变.
-"%1$s, new",%1$s，新
+"%1$s, new","%1$s，新"
 Startup message,启动消息
 Show a message of your own each time TikTok opens.,每次打开 TikTok 时显示你自己的消息.
 Message title,消息标题
@@ -3714,58 +3714,29 @@ Date saves by when they were posted,按发布时间标注保存的日期
 "Photos and videos you save carry the date the post went up, so your gallery sorts them by that day instead of the day you saved them.",你保存的照片和视频会带上帖子发布的日期，相册会按那天排序，而不是按你保存的那天.
 Folder per creator,按创作者分文件夹
 "Each creator's videos and photos go in a folder named after them, inside the destinations above. It's the same as starting a filename with {creator}/.",每位创作者的视频和照片会放进以其命名的文件夹，位于上面的保存位置内。等同于让文件名以 {creator}/ 开头.
-100+ Club · Unstoppable,100+ 俱乐部 · 势不可挡
-"Build a local 9:16 Streak Story with your TikTok contacts, days, message count and TikTok streak GIFs. Save to gallery or share to TikTok Story.",在本地使用你的 TikTok 联系人、连续天数、消息数和 TikTok 连胜 GIF 创建 9:16 连胜快拍。保存到相册或分享至 TikTok 快拍.
-Cosmic purple,宇宙紫
-Cosmic streak,宇宙连胜
-Create Streak Story,创建连胜快拍
-Custom visual,自定义画面
-DAY STREAK,天连胜
-Diamond streak,钻石连胜
-First spark,初燃火花
-Found %1$s TikTok streak assets,已找到 %1$s 个 TikTok 连胜素材
-Fresh spark started,新火花已点燃
-Friend,好友
-Friend @username,好友 @用户名
-Friend name,好友昵称
-Friend photo,好友头像
-Golden flame,黄金火焰
-Legendary year-long streak,传奇全年连胜
-Messages,消息数
-Monthly streak milestone,月度连胜里程碑
-Neon mint,霓虹薄荷
-No TikTok DM contacts found,未找到 TikTok 私信联系人
-People,人物
-Pick GIF or image,选择 GIF 或图片
-Pick from TikTok contacts,从 TikTok 联系人选择
-Rendering MP4 story…,正在渲染 MP4 快拍…
-Save MP4,保存 MP4
-Save PNG,保存 PNG
-Saved to gallery,已保存到相册
-Saving PNG story…,正在保存 PNG 快拍…
-Scanning TikTok visuals…,正在扫描 TikTok 素材…
-Search contacts,搜索联系人
-Share to TikTok Story,分享到 TikTok 快拍
-Status note,状态备注
-Streak Story,连胜快拍
-Streak days,连胜天数
-Streak details,连胜详情
-Streak flame,连胜烈焰
-Tap preview for full screen,点击预览全屏查看
-Theme,主题
-TikTok asset,TikTok 素材
-TikTok cache,TikTok 缓存
-TikTok icon,TikTok 图标
-TikTok neon,TikTok 霓虹
-TikTok night,TikTok 暗夜
-TikTok streak visual & GIF,TikTok 连胜画面与 GIF
-TikTok · Streak,TikTok · 连胜
-Using built-in TikTok flame tiers,正在使用内置 TikTok 火焰等级
-Weekly streak on fire,每周连胜火热进行中
-You,我
-Your @username,你的 @用户名
-Your name,你的昵称
-Your photo,你的头像
-Couldn't open Streak Story. Try again now.,无法打开连胜快拍. 请重试.
-Couldn't open image. Pick another file.,无法打开图片. 请选择其他文件.
-Couldn't save Streak Story. Try again now.,无法保存连胜快拍. 请重试.
+Local streaks,本地火花
+Edit local streaks,编辑本地火花
+Tap any streak badge or long-press a chat name to set a streak number on this device only. Works even for chats with no streak yet. Never sent to TikTok.,点按火花徽章或长按聊天名称即可设置仅在此设备显示的火花天数。即使没有火花也可用。绝不会发送给 TikTok.
+Manage local streaks,管理本地火花
+"Pick any DM or group chat to set or reset a local streak, even if it has none yet.",选择任意私聊或群聊来设置或重置本地火花，即使尚未开始.
+Open your Inbox first,请先打开收件箱
+Reset all,全部重置
+Restored TikTok's real streaks,已恢复 TikTok 真实火花
+Local streak: %1$d days,本地火花：%1$d 天
+TikTok streak: %1$d days,TikTok 火花：%1$d 天
+No active TikTok streak,暂无有效 TikTok 火花
+Local streak: off,本地火花：关闭
+Shown on this device only. Never sent to TikTok. Days without messaging stay fixed.,仅在此设备显示，绝不发送给 TikTok。未发消息的日子保持不变.
+Enter streak days (1–99999),输入火花天数 (1–99999)
+Badge level: %1$s,徽章等级：%1$s
+Local streak,本地火花
+Edit local streak,编辑本地火花
+Enter a number between 1 and 99999,请输入 1 到 99999 之间的数字
+Local streak set to %1$d days,本地火花已设为 %1$d 天
+Restored TikTok's real streak,已恢复 TikTok 真实火花
+Open TikTok streak info,打开 TikTok 火花详情
+Level 5 (200+),等级 5 (200+)
+Level 4 (100+),等级 4 (100+)
+Level 3 (30+),等级 3 (30+)
+Level 2 (10+),等级 2 (10+)
+Level 1 (3+),等级 1 (3+)

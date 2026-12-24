@@ -4578,58 +4578,30 @@ Photos and videos you save carry the date the post went up, so your gallery sort
 Folder per creator	مجلد لكل صانع محتوى
 # context: Summary of the row above; keep {creator}/ exactly as written
 Each creator's videos and photos go in a folder named after them, inside the destinations above. It's the same as starting a filename with {creator}/.	تُحفظ فيديوهات وصور كل صانع محتوى في مجلد باسمه داخل الوجهات أعلاه. هذا مثل بدء اسم الملف بـ {creator}/.
-100+ Club · Unstoppable	نادي +100 · لا يُقهر
-Build a local 9:16 Streak Story with your TikTok contacts, days, message count and TikTok streak GIFs. Save to gallery or share to TikTok Story.	أنشئ قصة سلسلة 9:16 محليًا مع جهات اتصال TikTok وعدد الأيام والرسائل وملفات GIF للسلسلة. احفظها في المعرض أو شاركها في قصة TikTok.
-Cosmic purple	أرجواني كوني
-Cosmic streak	سلسلة كونية
-Create Streak Story	إنشاء قصة سلسلة
-Custom visual	مرئي مخصص
-DAY STREAK	أيام متتالية
-Diamond streak	سلسلة ماسية
-First spark	الشرارة الأولى
-Found %1$s TikTok streak assets	تم العثور على %1$s من أصول سلسلة TikTok
-Fresh spark started	بدأت شرارة جديدة
-Friend	صديق
-Friend @username	اسم مستخدم الصديق @
-Friend name	اسم الصديق
-Friend photo	صورة الصديق
-Golden flame	شعلة ذهبية
-Legendary year-long streak	سلسلة أسطورية على مدار عام
-Messages	الرسائل
-Monthly streak milestone	إنجاز السلسلة الشهري
-Neon mint	نعناع نيون
-No TikTok DM contacts found	لا توجد جهات اتصال رسائل TikTok
-People	الأشخاص
-Pick GIF or image	اختر GIF أو صورة
-Pick from TikTok contacts	اختر من جهات اتصال TikTok
-Rendering MP4 story…	جارٍ إنشاء قصة MP4…
-Save MP4	حفظ MP4
-Save PNG	حفظ PNG
-Saved to gallery	تم الحفظ في المعرض
-Saving PNG story…	جارٍ حفظ قصة PNG…
-Scanning TikTok visuals…	جارٍ فحص مرئيات TikTok…
-Search contacts	ابحث في جهات الاتصال
-Share to TikTok Story	مشاركة في قصة TikTok
-Status note	ملاحظة الحالة
-Streak Story	قصة السلسلة
-Streak days	أيام السلسلة
-Streak details	تفاصيل السلسلة
-Streak flame	شعلة السلسلة
-Tap preview for full screen	انقر على المعاينة لملء الشاشة
-Theme	السمة
-TikTok asset	ملف TikTok
-TikTok cache	ذاكرة TikTok
-TikTok icon	أيقونة TikTok
-TikTok neon	نيون TikTok
-TikTok night	ليل TikTok
-TikTok streak visual & GIF	مرئيات وGIF لسلسلة TikTok
-TikTok · Streak	TikTok · سلسلة
-Using built-in TikTok flame tiers	يتم استخدام مستويات شعلة TikTok المدمجة
-Weekly streak on fire	السلسلة الأسبوعية مشتعلة
-You	أنت
-Your @username	اسم المستخدم الخاص بك @
-Your name	اسمك
-Your photo	صورتك
-Couldn't open Streak Story. Try again now.	تعذّر فتح قصة السلسلة. حاول مجدداً.
-Couldn't open image. Pick another file.	تعذّر فتح الصورة. اختر ملفاً آخر.
-Couldn't save Streak Story. Try again now.	تعذّر حفظ قصة السلسلة. حاول مجدداً.
+# context: Inbox page: section heading and rows for local-only streak editing
+Local streaks	السلاسل المحلية
+Edit local streaks	تعديل السلاسل المحلية
+Tap any streak badge or long-press a chat name to set a streak number on this device only. Works even for chats with no streak yet. Never sent to TikTok.	اضغط على شارة السلسلة أو اضغط مطولًا على اسم المحادثة لتعيين رقم يظهر على هذا الجهاز فقط. يعمل حتى للمحادثات بلا سلسلة. لا يُرسل أبدًا إلى TikTok.
+Manage local streaks	إدارة السلاسل المحلية
+Pick any DM or group chat to set or reset a local streak, even if it has none yet.	اختر أي محادثة خاصة أو جماعية لتعيين سلسلة محلية أو إعادة تعيينها، حتى إن لم تكن موجودة بعد.
+Open your Inbox first	افتح صندوق الوارد أولًا
+Reset all	إعادة تعيين الكل
+Restored TikTok's real streaks	تمت استعادة سلاسل TikTok الحقيقية
+Local streak: %1$d days	السلسلة المحلية: %1$d يوم
+TikTok streak: %1$d days	سلسلة TikTok: %1$d يوم
+No active TikTok streak	لا توجد سلسلة TikTok نشطة
+Local streak: off	السلسلة المحلية: متوقفة
+Shown on this device only. Never sent to TikTok. Days without messaging stay fixed.	يظهر على هذا الجهاز فقط. لا يُرسل إلى TikTok أبدًا. يبقى ثابتًا في الأيام بلا رسائل.
+Enter streak days (1–99999)	أدخل أيام السلسلة (1–99999)
+Badge level: %1$s	مستوى الشارة: %1$s
+Local streak	سلسلة محلية
+Edit local streak	تعديل السلسلة المحلية
+Enter a number between 1 and 99999	أدخل رقمًا بين 1 و99999
+Local streak set to %1$d days	تم تعيين السلسلة إلى %1$d يوم
+Restored TikTok's real streak	تمت استعادة سلسلة TikTok الحقيقية
+Open TikTok streak info	فتح معلومات سلسلة TikTok
+Level 5 (200+)	المستوى 5 (+200)
+Level 4 (100+)	المستوى 4 (+100)
+Level 3 (30+)	المستوى 3 (+30)
+Level 2 (10+)	المستوى 2 (+10)
+Level 1 (3+)	المستوى 1 (+3)

@@ -686,6 +686,9 @@
       "AUTO_STREAK_BUILT_IN",
       "AUTO_STREAK_SPARK"
     ],
+    "Yerel seri düzenleyici": [
+      "LOCAL_STREAKS"
+    ],
     "Ses sayfalarında sesi engelle": [
       "SOUND_PAGE_BLOCK_BUTTON"
     ],
@@ -1121,6 +1124,7 @@
     "REMOTE_CONFIG_STAMP": "Runtime state or legacy migration data; not a configurable feature default.",
     "AUTO_STREAK_STATE": "Runtime state or legacy migration data; not a configurable feature default.",
     "AUTO_STREAK_MISSED": "Runtime state or legacy migration data; not a configurable feature default.",
+    "LOCAL_STREAKS_DATA": "Runtime state or legacy migration data; not a configurable feature default.",
     "AMOLED_SWITCH_BUILT_IN": "Runtime state or legacy migration data; not a configurable feature default.",
     "LIVE_ROOM_INFO_COLLAPSED": "Runtime state or legacy migration data; not a configurable feature default.",
     "FEED_NAVIGATION_OBSERVED_TABS": "Runtime state or legacy migration data; not a configurable feature default.",

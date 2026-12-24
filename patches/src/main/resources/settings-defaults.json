@@ -4461,6 +4461,12 @@
       "type": "boolean",
       "default": false
     },
+    "local_streaks": {
+      "field": "LOCAL_STREAKS",
+      "key": "local_streaks",
+      "type": "boolean",
+      "default": true
+    },
     "local_profile_verified_badge": {
       "field": "LOCAL_PROFILE_VERIFIED_BADGE",
       "key": "local_profile_verified_badge",

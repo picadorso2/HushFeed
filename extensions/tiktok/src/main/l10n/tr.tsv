@@ -4291,58 +4291,30 @@ Photos and videos you save carry the date the post went up, so your gallery sort
 Folder per creator	Her içerik üreticisi için klasör
 # context: Summary of the row above; keep {creator}/ exactly as written
 Each creator's videos and photos go in a folder named after them, inside the destinations above. It's the same as starting a filename with {creator}/.	Her içerik üreticisinin video ve fotoğrafları, yukarıdaki konumların içinde onun adını taşıyan bir klasöre gider. Bu, dosya adını {creator}/ ile başlatmakla aynıdır.
-100+ Club · Unstoppable	100+ Kulübü · Durdurulamaz
-Build a local 9:16 Streak Story with your TikTok contacts, days, message count and TikTok streak GIFs. Save to gallery or share to TikTok Story.	TikTok kişileriniz, gün ve mesaj sayısı ile TikTok seri GIF'lerini kullanarak cihazınızda 9:16 Seri Hikayesi oluşturun. Galeriye kaydedin veya doğrudan TikTok Hikaye'de paylaşın.
-Cosmic purple	Kozmik mor
-Cosmic streak	Kozmik seri
-Create Streak Story	Seri hikayesi oluştur
-Custom visual	Özel görsel
-DAY STREAK	GÜNLÜK SERİ
-Diamond streak	Elmas seri
-First spark	İlk kıvılcım
-Found %1$s TikTok streak assets	%1$s TikTok seri görseli bulundu
-Fresh spark started	Yeni kıvılcım başladı
-Friend	Arkadaş
-Friend @username	Arkadaş @kullanıcıadı
-Friend name	Arkadaş adı
-Friend photo	Arkadaş fotoğrafı
-Golden flame	Altın alev
-Legendary year-long streak	Efsanevi yıllık seri
-Messages	Mesajlar
-Monthly streak milestone	Aylık seri dönüm noktası
-Neon mint	Neon nane
-No TikTok DM contacts found	TikTok DM kişisi yok
-People	Kişiler
-Pick GIF or image	GIF veya görsel seç
-Pick from TikTok contacts	TikTok kişilerinden seç
-Rendering MP4 story…	MP4 hikaye işleniyor…
-Save MP4	MP4 kaydet
-Save PNG	PNG kaydet
-Saved to gallery	Galeriye kaydedildi
-Saving PNG story…	PNG hikaye kaydediliyor…
-Scanning TikTok visuals…	TikTok görselleri taranıyor…
-Search contacts	Kişi ara
-Share to TikTok Story	TikTok Hikaye'de paylaş
-Status note	Durum notu
-Streak Story	Seri Hikayesi
-Streak days	Seri gün sayısı
-Streak details	Seri bilgileri
-Streak flame	Seri alevi
-Tap preview for full screen	Tam ekran için önizlemeye dokunun
-Theme	Tema
-TikTok asset	TikTok öğesi
-TikTok cache	TikTok önbelleği
-TikTok icon	TikTok simgesi
-TikTok neon	TikTok neon
-TikTok night	TikTok gecesi
-TikTok streak visual & GIF	TikTok seri görseli ve GIF
-TikTok · Streak	TikTok · Seri
-Using built-in TikTok flame tiers	Yerleşik TikTok alev seviyeleri kullanılıyor
-Weekly streak on fire	Haftalık seri alev aldı
-You	Sen
-Your @username	Senin @kullanıcıadın
-Your name	Senin adın
-Your photo	Senin fotoğrafın
-Couldn't open Streak Story. Try again now.	Seri hikayesi açılamadı. Tekrar dene.
-Couldn't open image. Pick another file.	Görsel açılamadı. Başka bir dosya seç.
-Couldn't save Streak Story. Try again now.	Seri hikayesi kaydedilemedi. Tekrar dene.
+# context: Inbox page: section heading and rows for local-only streak editing
+Local streaks	Yerel seriler
+Edit local streaks	Yerel serileri düzenle
+Tap any streak badge or long-press a chat name to set a streak number on this device only. Works even for chats with no streak yet. Never sent to TikTok.	Yalnızca bu cihazda görünen bir seri sayısı ayarlamak için herhangi bir seri rozetine dokun veya sohbet adına uzun bas. Henüz serisi olmayan sohbetlerde bile çalışır. TikTok'a asla gönderilmez.
+Manage local streaks	Yerel serileri yönet
+Pick any DM or group chat to set or reset a local streak, even if it has none yet.	Henüz serisi olmasa bile yerel seri ayarlamak veya sıfırlamak için herhangi bir özel sohbet veya grup seç.
+Open your Inbox first	Önce Gelen Kutusu'nu aç
+Reset all	Tümünü sıfırla
+Restored TikTok's real streaks	TikTok'un gerçek serileri döndü
+Local streak: %1$d days	Yerel seri: %1$d gün
+TikTok streak: %1$d days	TikTok serisi: %1$d gün
+No active TikTok streak	Aktif TikTok serisi yok
+Local streak: off	Yerel seri: kapalı
+Shown on this device only. Never sent to TikTok. Days without messaging stay fixed.	Yalnızca bu cihazda görünür. TikTok'a asla gönderilmez. Mesaj yazılmayan günlerde sabit kalır.
+Enter streak days (1–99999)	Seri gününü gir (1–99999)
+Badge level: %1$s	Rozet seviyesi: %1$s
+Local streak	Yerel seri
+Edit local streak	Yerel seriyi düzenle
+Enter a number between 1 and 99999	1 ile 99999 arasında bir sayı gir
+Local streak set to %1$d days	Yerel seri %1$d gün olarak ayarlandı
+Restored TikTok's real streak	TikTok'un gerçek serisi geri döndü
+Open TikTok streak info	TikTok seri bilgisini aç
+Level 5 (200+)	Seviye 5 (200+)
+Level 4 (100+)	Seviye 4 (100+)
+Level 3 (30+)	Seviye 3 (30+)
+Level 2 (10+)	Seviye 2 (10+)
+Level 1 (3+)	Seviye 1 (3+)

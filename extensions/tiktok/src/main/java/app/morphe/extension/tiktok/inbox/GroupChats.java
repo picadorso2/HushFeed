@@ -138,6 +138,29 @@ public final class GroupChats {
         return new Chat(value.substring(0, split), value.substring(split + 1));
     }
 
+    /** All remembered group chats for this account, ordered by display name. */
+    static java.util.List<Chat> listAll(Context context, String self) {
+        java.util.List<Chat> out = new java.util.ArrayList<>();
+        if (context == null || self == null || self.isEmpty()) return out;
+        String prefix = self + SEPARATOR;
+        Map<String, ?> all = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getAll();
+        java.util.HashSet<String> seenIds = new java.util.HashSet<>();
+        for (Map.Entry<String, ?> item : all.entrySet()) {
+            String key = item.getKey();
+            if (key == null || !key.startsWith(prefix) || !(item.getValue() instanceof String)) continue;
+            String value = (String) item.getValue();
+            int split = value.indexOf(SEPARATOR);
+            if (split <= 0) continue;
+            String id = value.substring(0, split);
+            String name = value.substring(split + 1);
+            if (!id.isEmpty() && !name.isEmpty() && seenIds.add(id)) {
+                out.add(new Chat(id, name));
+            }
+        }
+        out.sort((a, b) -> a.name.compareToIgnoreCase(b.name));
+        return out;
+    }
+
     /** So a test starts without what an earlier one saw. */
     static void resetForTests() {
         synchronized (WRITTEN) {

@@ -4294,58 +4294,30 @@ Photos and videos you save carry the date the post went up, so your gallery sort
 Folder per creator	Папка за всеки автор
 # context: Summary of the row above; keep {creator}/ exactly as written
 Each creator's videos and photos go in a folder named after them, inside the destinations above. It's the same as starting a filename with {creator}/.	Видеоклиповете и снимките на всеки автор отиват в папка с неговото име в местата по-горе. Същото е като името на файла да започва с {creator}/.
-100+ Club · Unstoppable	Клуб 100+ · Неудържими
-Build a local 9:16 Streak Story with your TikTok contacts, days, message count and TikTok streak GIFs. Save to gallery or share to TikTok Story.	Създайте локална 9:16 история за поредица с вашите контакти в TikTok, дни, брой съобщения и GIF анимации от TikTok. Запазете в галерията или споделете в TikTok Story.
-Cosmic purple	Космическо лилаво
-Cosmic streak	Космическа поредица
-Create Streak Story	Създай история за поредица
-Custom visual	Персонализирана визия
-DAY STREAK	ДНИ ПОРЕД
-Diamond streak	Диамантена поредица
-First spark	Първа искра
-Found %1$s TikTok streak assets	Намерени са %1$s ресурса на TikTok за поредици
-Fresh spark started	Запали се нова искра
-Friend	Приятел
-Friend @username	@потребител на приятел
-Friend name	Име на приятел
-Friend photo	Снимка на приятел
-Golden flame	Златен пламък
-Legendary year-long streak	Легендарна едногодишна поредица
-Messages	Съобщения
-Monthly streak milestone	Месечен рекорд в поредицата
-Neon mint	Неонова мента
-No TikTok DM contacts found	Няма намерени TikTok контакти
-People	Хора
-Pick GIF or image	Избери GIF или снимка
-Pick from TikTok contacts	Избери от контакти в TikTok
-Rendering MP4 story…	Генериране на MP4 история…
-Save MP4	Запази MP4
-Save PNG	Запази PNG
-Saved to gallery	Запазено в галерията
-Saving PNG story…	Запазване на PNG история…
-Scanning TikTok visuals…	Сканиране на TikTok ресурси…
-Search contacts	Търси контакти
-Share to TikTok Story	Сподели в TikTok Story
-Status note	Бележка за статуса
-Streak Story	История за поредица
-Streak days	Дни на поредицата
-Streak details	Данни за поредицата
-Streak flame	Пламък на поредица
-Tap preview for full screen	Докоснете за цял екран
-Theme	Тема
-TikTok asset	Ресурс на TikTok
-TikTok cache	Кеш на TikTok
-TikTok icon	Икона на TikTok
-TikTok neon	TikTok неон
-TikTok night	TikTok нощ
-TikTok streak visual & GIF	TikTok визия и GIF за поредица
-TikTok · Streak	TikTok · Поредица
-Using built-in TikTok flame tiers	Използват се вградените нива на TikTok пламъка
-Weekly streak on fire	Седмичната поредица гори
-You	Ти
-Your @username	Твоят @потребител
-Your name	Твоето име
-Your photo	Твоята снимка
-Couldn't open Streak Story. Try again now.	Историята не се отвори. Опитай пак.
-Couldn't open image. Pick another file.	Снимката не се отвори. Избери друга.
-Couldn't save Streak Story. Try again now.	Историята не се запази. Опитай пак.
+# context: Inbox page: section heading and rows for local-only streak editing
+Local streaks	Локални серии
+Edit local streaks	Редактиране на локални серии
+Tap any streak badge or long-press a chat name to set a streak number on this device only. Works even for chats with no streak yet. Never sent to TikTok.	Докоснете значка за серия или задръжте име на чат, за да зададете число само на това устройство. Работи и за чатове без серия. Никога не се изпраща до TikTok.
+Manage local streaks	Управление на локални серии
+Pick any DM or group chat to set or reset a local streak, even if it has none yet.	Изберете личен или групов чат, за да зададете или нулирате локална серия, дори ако все още няма.
+Open your Inbox first	Първо отворете пощата
+Reset all	Нулиране на всички
+Restored TikTok's real streaks	Истинските серии са възстановени
+Local streak: %1$d days	Локална серия: %1$d дни
+TikTok streak: %1$d days	Серия в TikTok: %1$d дни
+No active TikTok streak	Няма активна серия в TikTok
+Local streak: off	Локална серия: изкл.
+Shown on this device only. Never sent to TikTok. Days without messaging stay fixed.	Вижда се само на това устройство. Не се изпраща до TikTok. Без съобщения остава същото.
+Enter streak days (1–99999)	Въведете дни (1–99999)
+Badge level: %1$s	Ниво на значката: %1$s
+Local streak	Локална серия
+Edit local streak	Редактиране на локална серия
+Enter a number between 1 and 99999	Въведете число от 1 до 99999
+Local streak set to %1$d days	Локална серия зададена: %1$d дни
+Restored TikTok's real streak	Истинската серия е възстановена
+Open TikTok streak info	Отвори инфо за серия в TikTok
+Level 5 (200+)	Ниво 5 (200+)
+Level 4 (100+)	Ниво 4 (100+)
+Level 3 (30+)	Ниво 3 (30+)
+Level 2 (10+)	Ниво 2 (10+)
+Level 1 (3+)	Ниво 1 (3+)

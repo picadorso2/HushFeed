@@ -8827,45 +8827,6 @@
       ]
     },
     {
-      "name": "Seri hikayesi oluştur",
-      "description": "Tamamen cihazınızda çalışarak TikTok DM kişilerinizden kişi seçip gün ve mesaj sayısı belirleyerek TikTok'un kendi seri görselleri veya GIF'leriyle 9:16 yerel seri hikayesi oluşturmanızı sağlar. Hikayeyi galeriye PNG veya MP4 olarak kaydedebilir ya da doğrudan TikTok Hikaye paylaşımına gönderebilirsiniz. Hushfeed ayarları > Gelen Kutusu altından açılır.",
-      "category": "Gelen Kutusu",
-      "use": true,
-      "dependencies": [
-        "Ayarlar",
-        "Patch"
-      ],
-      "compatiblePackages": {
-        "com.zhiliaoapp.musically": [
-          "48.2.3"
-        ]
-      },
-      "compatibility": [
-        {
-          "name": "TikTok",
-          "packageName": "com.zhiliaoapp.musically",
-          "description": null,
-          "appIconColor": 16657493,
-          "signatures": [
-            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
-          ],
-          "targets": [
-            {
-              "version": "48.2.3",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 2024802030,
-                "ARMEABI_V7A": 2024802030,
-                "X86": 2024802030,
-                "X86_64": 2024802030
-              }
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Seriyi sürdür",
       "description": "TikTok'u açmadığın günlerde mesaj serilerinin bozulmaması için seçtiğin kişilere belirlediğin saatte seçtiğin bir günlük mesajı veya TikTok'un kendi kıvılcımını gönderir. Başlangıçta kapalıdır. Hushfeed ayarları > Gelen Kutusu bölümünden açabilirsin.",
       "category": "Gelen Kutusu",

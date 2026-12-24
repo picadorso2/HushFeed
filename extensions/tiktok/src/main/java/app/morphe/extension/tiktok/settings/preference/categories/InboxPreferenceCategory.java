@@ -14,6 +14,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.tiktok.inbox.AutoStreak;
 import app.morphe.extension.tiktok.inbox.InboxKinds;
 import app.morphe.extension.tiktok.inbox.KeepUnsent;
+import app.morphe.extension.tiktok.inbox.LocalStreaks;
 import app.morphe.extension.tiktok.inbox.NoticeKinds;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
@@ -22,13 +23,13 @@ import app.morphe.extension.tiktok.settings.preference.ClearActivityLogPreferenc
 import app.morphe.extension.tiktok.settings.preference.ClearKeptMessagesPreference;
 import app.morphe.extension.tiktok.settings.preference.ClockTimePreference;
 import app.morphe.extension.tiktok.settings.preference.InputTextPreference;
+import app.morphe.extension.tiktok.settings.preference.LocalStreaksPreference;
 import app.morphe.extension.tiktok.settings.preference.MissedStreakPreference;
 import app.morphe.extension.tiktok.settings.preference.NoticeKindChecklistPreference;
 import app.morphe.extension.tiktok.settings.preference.RebuildMessageSearchPreference;
 import app.morphe.extension.tiktok.settings.preference.SectionHeadingPreference;
 import app.morphe.extension.tiktok.settings.preference.SendStreakNowPreference;
 import app.morphe.extension.tiktok.settings.preference.ShowActivityLogPreference;
-import app.morphe.extension.tiktok.settings.preference.StreakStoryPreference;
 import app.morphe.extension.tiktok.settings.preference.TogglePreference;
 
 @SuppressWarnings("deprecation")
@@ -59,7 +60,7 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                 || SettingsStatus.keepUnsentEnabled
                 || SettingsStatus.suggestedVideoPushBlockEnabled
                 || SettingsStatus.autoStreakEnabled
-                || SettingsStatus.streakStoryEnabled
+                || SettingsStatus.localStreaksEnabled
                 || SettingsStatus.hideReadReceiptsEnabled
                 || SettingsStatus.dmTranslationPreviewEnabled
                 || SettingsStatus.receivedDmTranslationPreviewEnabled
@@ -472,9 +473,8 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
         if (SettingsStatus.autoStreakEnabled) {
             addStreakRows(context);
         }
-        if (SettingsStatus.streakStoryEnabled) {
-            addPreference(new SectionHeadingPreference(context, "Streak Story"));
-            addPreference(new StreakStoryPreference(context));
+        if (SettingsStatus.localStreaksEnabled) {
+            addLocalStreaksRows(context);
         }
         if (SettingsStatus.keepUnsentEnabled) {
             addKeepUnsentRows(context);
@@ -602,6 +602,23 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
         ));
         addPreference(new SendStreakNowPreference(context, refresh));
         addPreference(new MissedStreakPreference(context));
+    }
+
+    private void addLocalStreaksRows(Context context) {
+        addPreference(new SectionHeadingPreference(context, "Local streaks"));
+        TogglePreference toggle = new TogglePreference(
+                context,
+                "Edit local streaks",
+                "Tap any streak badge or long-press a chat name to set a streak number on this device only. "
+                        + "Works even for chats with no streak yet. Never sent to TikTok.",
+                Settings.LOCAL_STREAKS
+        );
+        toggle.setOnPreferenceChangeListener((preference, value) -> {
+            Utils.runOnMainThread(LocalStreaks::refreshAllActive);
+            return true;
+        });
+        addPreference(toggle);
+        addPreference(new LocalStreaksPreference(context));
     }
 
     private void addKeepUnsentRows(Context context) {

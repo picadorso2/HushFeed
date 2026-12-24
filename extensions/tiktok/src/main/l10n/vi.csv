@@ -3714,58 +3714,29 @@ Date saves by when they were posted,Ghi ngày đăng cho nội dung đã lưu
 "Photos and videos you save carry the date the post went up, so your gallery sorts them by that day instead of the day you saved them.","Ảnh và video bạn lưu mang ngày bài viết được đăng, nên thư viện sắp xếp chúng theo ngày đó thay vì ngày bạn lưu."
 Folder per creator,Thư mục riêng cho từng nhà sáng tạo
 "Each creator's videos and photos go in a folder named after them, inside the destinations above. It's the same as starting a filename with {creator}/.","Video và ảnh của mỗi nhà sáng tạo được lưu vào một thư mục mang tên họ, bên trong các nơi lưu ở trên. Giống như bắt đầu tên tệp bằng {creator}/."
-100+ Club · Unstoppable,Câu lạc bộ 100+ · Không thể ngăn cản
-"Build a local 9:16 Streak Story with your TikTok contacts, days, message count and TikTok streak GIFs. Save to gallery or share to TikTok Story.","Tạo Story Chuỗi 9:16 ngay trên thiết bị với danh bạ TikTok, số ngày, số tin nhắn và GIF chuỗi TikTok. Lưu vào thư viện hoặc chia sẻ lên TikTok Story."
-Cosmic purple,Tím vũ trụ
-Cosmic streak,Chuỗi vũ trụ
-Create Streak Story,Tạo Story Chuỗi
-Custom visual,Hình tùy chỉnh
-DAY STREAK,NGÀY LIÊN TIẾP
-Diamond streak,Chuỗi kim cương
-First spark,Tia lửa đầu tiên
-Found %1$s TikTok streak assets,Đã tìm thấy %1$s tài nguyên chuỗi TikTok
-Fresh spark started,Tia lửa mới đã bắt đầu
-Friend,Bạn bè
-Friend @username,@tên người dùng của bạn bè
-Friend name,Tên bạn bè
-Friend photo,Ảnh bạn bè
-Golden flame,Ngọn lửa vàng
-Legendary year-long streak,Chuỗi huyền thoại tròn một năm
-Messages,Tin nhắn
-Monthly streak milestone,Cột mốc chuỗi hàng tháng
-Neon mint,Bạc hà neon
-No TikTok DM contacts found,Không có danh bạ DM TikTok
-People,Mọi người
-Pick GIF or image,Chọn GIF hoặc ảnh
-Pick from TikTok contacts,Chọn từ danh bạ TikTok
-Rendering MP4 story…,Đang tạo Story MP4…
-Save MP4,Lưu MP4
-Save PNG,Lưu PNG
-Saved to gallery,Đã lưu vào thư viện
-Saving PNG story…,Đang lưu Story PNG…
-Scanning TikTok visuals…,Đang quét hình ảnh TikTok…
-Search contacts,Tìm danh bạ
-Share to TikTok Story,Chia sẻ lên TikTok Story
-Status note,Ghi chú trạng thái
-Streak Story,Story Chuỗi
-Streak days,Số ngày chuỗi
-Streak details,Chi tiết chuỗi
-Streak flame,Ngọn lửa chuỗi
-Tap preview for full screen,Chạm xem trước để mở toàn màn hình
-Theme,Giao diện
-TikTok asset,Tài nguyên TikTok
-TikTok cache,Bộ nhớ đệm TikTok
-TikTok icon,Biểu tượng TikTok
-TikTok neon,TikTok neon
-TikTok night,Đêm TikTok
-TikTok streak visual & GIF,Hình ảnh & GIF chuỗi TikTok
-TikTok · Streak,TikTok · Chuỗi
-Using built-in TikTok flame tiers,Đang dùng các cấp ngọn lửa TikTok tích hợp
-Weekly streak on fire,Chuỗi hàng tuần bùng cháy
-You,Bạn
-Your @username,@tên người dùng của bạn
-Your name,Tên của bạn
-Your photo,Ảnh của bạn
-Couldn't open Streak Story. Try again now.,Không mở được Story. Hãy thử lại.
-Couldn't open image. Pick another file.,Không mở được ảnh. Hãy chọn tệp khác.
-Couldn't save Streak Story. Try again now.,Không lưu được Story. Hãy thử lại.
+Local streaks,Chuỗi cục bộ
+Edit local streaks,Chỉnh sửa chuỗi cục bộ
+Tap any streak badge or long-press a chat name to set a streak number on this device only. Works even for chats with no streak yet. Never sent to TikTok.,Chạm vào huy hiệu chuỗi hoặc nhấn giữ tên cuộc trò chuyện để đặt số chuỗi chỉ trên thiết bị này. Hoạt động ngay cả khi chưa có chuỗi. Không bao giờ gửi lên TikTok.
+Manage local streaks,Quản lý chuỗi cục bộ
+"Pick any DM or group chat to set or reset a local streak, even if it has none yet.","Chọn cuộc trò chuyện trực tiếp hoặc nhóm để đặt hoặc đặt lại chuỗi cục bộ, ngay cả khi chưa có."
+Open your Inbox first,Hãy mở Hộp thư trước
+Reset all,Đặt lại tất cả
+Restored TikTok's real streaks,Đã khôi phục chuỗi TikTok thật
+Local streak: %1$d days,Chuỗi cục bộ: %1$d ngày
+TikTok streak: %1$d days,Chuỗi TikTok: %1$d ngày
+No active TikTok streak,Không có chuỗi TikTok đang hoạt động
+Local streak: off,Chuỗi cục bộ: tắt
+Shown on this device only. Never sent to TikTok. Days without messaging stay fixed.,Chỉ hiển thị trên thiết bị này. Không gửi lên TikTok. Ngày không nhắn tin giữ nguyên.
+Enter streak days (1–99999),Nhập số ngày chuỗi (1–99999)
+Badge level: %1$s,Cấp huy hiệu: %1$s
+Local streak,Chuỗi cục bộ
+Edit local streak,Chỉnh sửa chuỗi cục bộ
+Enter a number between 1 and 99999,Nhập số từ 1 đến 99999
+Local streak set to %1$d days,Đã đặt chuỗi cục bộ là %1$d ngày
+Restored TikTok's real streak,Đã khôi phục chuỗi TikTok thật
+Open TikTok streak info,Mở thông tin chuỗi TikTok
+Level 5 (200+),Cấp 5 (200+)
+Level 4 (100+),Cấp 4 (100+)
+Level 3 (30+),Cấp 3 (30+)
+Level 2 (10+),Cấp 2 (10+)
+Level 1 (3+),Cấp 1 (3+)
