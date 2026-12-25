@@ -106,7 +106,7 @@ internal object TitleBarOnViewCreatedFingerprint : Fingerprint(
 )
 
 internal object StreakMilestoneConfigLoaderFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.STATIC),
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = STREAK_MILESTONE_CONF,
     parameters = emptyList(),
     custom = { method, _ ->
