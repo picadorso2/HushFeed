@@ -281,11 +281,10 @@ public class LocalStreaksTest {
         LocalStreaks.appendActionSheetRow(RuntimeEnvironment.getApplication(), sheetRows);
         assertEquals(1, sheetRows.size());
 
-        // Function0 proxy invokes action and returns unit token.
-        Object unit = new Object();
+        // Function0 proxy invokes action and returns Boolean.TRUE for popover dismiss.
         Runnable run = popoverClicks::incrementAndGet;
-        Object fn0 = LocalStreaks.function0Click(DummyFunction0.class, unit, run);
-        assertSame(unit, ((DummyFunction0) fn0).invoke());
+        Object fn0 = LocalStreaks.function0Click(DummyFunction0.class, Boolean.TRUE, run);
+        assertSame(Boolean.TRUE, ((DummyFunction0) fn0).invoke());
         assertEquals(1, popoverClicks.get());
     }
 

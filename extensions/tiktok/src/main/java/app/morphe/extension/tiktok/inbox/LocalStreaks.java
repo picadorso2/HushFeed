@@ -94,7 +94,6 @@ public final class LocalStreaks {
     private static volatile int[] cachedMilestoneLevels;
     private static volatile long milestoneCachedAtMs;
     private static volatile int cachedFireIcon = -1;
-    private static volatile Object cachedKotlinUnit;
 
     // Test hooks; untouched in production.
     static volatile Clock clock = new SystemClock();
@@ -718,8 +717,9 @@ public final class LocalStreaks {
             if (enabled()) {
                 Class<?> function0 = Class.forName("kotlin.jvm.functions.Function0", false,
                         LocalStreaks.class.getClassLoader());
-                Object unit = kotlinUnit(function0.getClassLoader());
-                Object click = function0Click(function0, unit, () ->
+                // TikTok's popover click wrapper (LX/1Mx2.invoke) casts the result to Boolean
+                // and treats TRUE as "dismiss popover".
+                Object click = function0Click(function0, Boolean.TRUE, () ->
                         Utils.runOnMainThread(() -> openEditor(context, convId, null, null)));
                 String title = L10n.t(context, "Edit local streak");
                 MenuRows factory = menuRowsForTests;
@@ -776,24 +776,12 @@ public final class LocalStreaks {
         }
     }
 
-    private static Object kotlinUnit(ClassLoader loader) {
-        Object unit = cachedKotlinUnit;
-        if (unit != null) return unit;
-        try {
-            unit = Class.forName("kotlin.Unit", false, loader).getField("INSTANCE").get(null);
-            cachedKotlinUnit = unit;
-            return unit;
-        } catch (Throwable ignored) {
-            return null;
-        }
-    }
-
-    static Object function0Click(Class<?> function0, Object unit, Runnable action) {
+    static Object function0Click(Class<?> function0, Object returnValue, Runnable action) {
         return Proxy.newProxyInstance(function0.getClassLoader(), new Class<?>[]{function0}, (proxy, method, args) -> {
             switch (method.getName()) {
                 case "invoke":
                     action.run();
-                    return unit;
+                    return returnValue;
                 case "toString":
                     return "LocalStreaksEdit";
                 case "hashCode":
@@ -1348,7 +1336,7 @@ public final class LocalStreaks {
         if (candidate == null) return null;
         Activity activity = findActivity(candidate);
         if (activity != null) {
-            return activity.isFinishing() ? null : activity;
+            return (activity.isFinishing() || activity.isDestroyed()) ? null : activity;
         }
         return candidate;
     }

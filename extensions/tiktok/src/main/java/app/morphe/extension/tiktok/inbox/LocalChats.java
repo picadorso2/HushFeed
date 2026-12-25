@@ -623,8 +623,9 @@ public final class LocalChats {
             if (!enabled() || context == null || rows == null || convId == null || convId.isEmpty()) return;
             Class<?> function0 = Class.forName("kotlin.jvm.functions.Function0", false,
                     LocalChats.class.getClassLoader());
-            Object unit = kotlinUnit(function0.getClassLoader());
-            Object click = LocalStreaks.function0Click(function0, unit, () ->
+            // TikTok's popover click wrapper (LX/1Mx2.invoke) casts the result to Boolean
+            // and treats TRUE as "dismiss popover".
+            Object click = LocalStreaks.function0Click(function0, Boolean.TRUE, () ->
                     Utils.runOnMainThread(() -> openEditor(context, convId, KNOWN_NAMES.get(convId))));
             String title = L10n.t(context, "Edit local chat");
             MenuRows factory = menuRowsForTests;
@@ -665,14 +666,6 @@ public final class LocalChats {
             return id;
         } catch (Throwable ignored) {
             return 0;
-        }
-    }
-
-    private static Object kotlinUnit(ClassLoader loader) {
-        try {
-            return Class.forName("kotlin.Unit", false, loader).getField("INSTANCE").get(null);
-        } catch (Throwable ignored) {
-            return null;
         }
     }
 
@@ -1282,7 +1275,7 @@ public final class LocalChats {
         if (candidate == null) return null;
         Activity activity = findActivity(candidate);
         if (activity != null) {
-            return activity.isFinishing() ? null : activity;
+            return (activity.isFinishing() || activity.isDestroyed()) ? null : activity;
         }
         return candidate;
     }

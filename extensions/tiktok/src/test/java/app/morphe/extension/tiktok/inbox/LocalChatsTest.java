@@ -290,7 +290,7 @@ public class LocalChatsTest {
     }
 
     @Test
-    public void longPressMenuAppendsLocalChatEvenWhenLocalStreaksDisabled() {
+    public void longPressMenuAppendsLocalChatEvenWhenLocalStreaksDisabled() throws Exception {
         Settings.LOCAL_STREAKS.save(false);
         List<String> popoverRows = new ArrayList<>();
         List<String> sheetRows = new ArrayList<>();
@@ -300,15 +300,21 @@ public class LocalChatsTest {
             @Override public Object popoverRow(String title, int iconRes, Object onClickFn0) { return "streak-p:" + title; }
             @Override public Object sheetRow(String title, int iconRes, View.OnClickListener listener) { return "streak-s:" + title; }
         };
+        final Object[] capturedFn0 = new Object[1];
         LocalChats.menuRowsForTests = new LocalChats.MenuRows() {
             @Override public int icon() { return 2; }
-            @Override public Object popoverRow(String title, int iconRes, Object onClickFn0) { return "chat-p:" + title; }
+            @Override public Object popoverRow(String title, int iconRes, Object onClickFn0) {
+                capturedFn0[0] = onClickFn0;
+                return "chat-p:" + title;
+            }
             @Override public Object sheetRow(String title, int iconRes, View.OnClickListener listener) { return "chat-s:" + title; }
         };
 
         LocalStreaks.captureLongPress(new Object());
         LocalStreaks.appendPopoverRow(app, popoverRows);
         assertEquals(Collections.singletonList("chat-p:Edit local chat"), popoverRows);
+        assertNotNull(capturedFn0[0]);
+        assertSame(Boolean.TRUE, capturedFn0[0].getClass().getMethod("invoke").invoke(capturedFn0[0]));
 
         LocalStreaks.captureLongPress(new Object());
         LocalStreaks.appendActionSheetRow(app, sheetRows);

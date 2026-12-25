@@ -1,7 +1,7 @@
 ![Hushfeed. Filtreleme, hareketler, oynatma, indirmeler ve gizlilik için odaklanmış kontrollerle akışının kontrolünü geri al.](assets/readme-hero.png)
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="sürüm" src="https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.88.5-6f42c1.svg" /></a>
+  <a href="CHANGELOG.md"><img alt="sürüm" src="https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.88.6-6f42c1.svg" /></a>
   <a href="LICENSE"><img alt="lisans" src="https://img.shields.io/badge/lisans-GPLv3-blue.svg" /></a>
   <a href="https://www.android.com/"><img alt="platform" src="https://img.shields.io/badge/platform-Android-3ddc84.svg" /></a>
   <a href="https://github.com/MorpheApp/morphe-manager"><img alt="Morphe" src="https://img.shields.io/badge/Morphe%20ile%20%C3%A7al%C4%B1%C5%9F%C4%B1r-00b894.svg" /></a>
@@ -46,7 +46,7 @@ Orijinal TikTok APK veya bundle dosyasını Morphe Manager ile telefonunda yamal
 Bilgisayarda `morphe-desktop` kullanırken yama seçeneklerini komut satırından verebilir veya dışa aktarabilirsin:
 
 ```bash
-java -Xmx2g -jar morphe-desktop-all.jar patch -p patches-0.88.5.mpp -e "Üretici bölgesini göster" -Oshow_author_region=true -Oregion_as_flag=true tiktok.apk
+java -Xmx2g -jar morphe-desktop-all.jar patch -p patches-0.88.6.mpp -e "Üretici bölgesini göster" -Oshow_author_region=true -Oregion_as_flag=true tiktok.apk
 ```
 
 Tüm seçenek anahtarları [patches-list.json](patches-list.json) dosyasında yer alır.
