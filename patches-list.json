@@ -1,5 +1,5 @@
 {
-  "version": "v0.88.4",
+  "version": "v0.88.5",
   "appNames": {
     "com.zhiliaoapp.musically": "TikTok",
     "com.zhiliaoapp.musically.go": "TikTok Lite"
@@ -12055,6 +12055,45 @@
     {
       "name": "Yerel seri düzenleyici",
       "description": "Gelen Kutusu'nda bir sohbete uzun basarak, mevcut seri rozetine dokunarak veya sohbet adına uzun basarak yalnızca bu cihazda görünen özel seri günü ve rozet seviyesi ayarlamanı sağlar. Hiç serisi olmayan sohbetlerde de seri varmış gibi açılabilir; TikTok sunucularına veya analitiklere gönderilmez. Mesaj yazdığın günlerde günde en fazla +1 artar, yazmadığın günlerde sabit kalır.",
+      "category": "Gelen Kutusu",
+      "use": true,
+      "dependencies": [
+        "Ayarlar",
+        "Patch"
+      ],
+      "compatiblePackages": {
+        "com.zhiliaoapp.musically": [
+          "48.2.3"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "TikTok",
+          "packageName": "com.zhiliaoapp.musically",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+          ],
+          "targets": [
+            {
+              "version": "48.2.3",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024802030,
+                "ARMEABI_V7A": 2024802030,
+                "X86": 2024802030,
+                "X86_64": 2024802030
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Yerel sohbet düzenleyici",
+      "description": "Gelen Kutusu'nda bir sohbete uzun basarak sohbetin sırasını değiştirmene (en alta olanı en üste taşıma, seçtiğin konuma veya en alta sabitleme), görüldü/mesaj önizleme yazısını ve saat bilgisini düzenlemene ya da okunmadı noktası/sayısı göstermene olanak tanır. Her şey yalnızca bu cihazda çalışır ve TikTok'a gönderilmez.",
       "category": "Gelen Kutusu",
       "use": true,
       "dependencies": [
