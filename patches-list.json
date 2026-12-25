@@ -1,5 +1,5 @@
 {
-  "version": "v0.88.2",
+  "version": "v0.88.3",
   "appNames": {
     "com.zhiliaoapp.musically": "TikTok",
     "com.zhiliaoapp.musically.go": "TikTok Lite"
@@ -12045,7 +12045,7 @@
     },
     {
       "name": "Yerel seri düzenleyici",
-      "description": "Mevcut seri rozetine dokunarak veya sohbet adına uzun basarak yalnızca bu cihazda görünen özel seri günü ve rozet seviyesi ayarlamanı sağlar. Hiç serisi olmayan sohbetlerde de seri varmış gibi açılabilir; TikTok sunucularına veya analitiklere gönderilmez. Mesaj yazdığın günlerde günde en fazla +1 artar, yazmadığın günlerde sabit kalır.",
+      "description": "Gelen Kutusu'nda bir sohbete uzun basarak, mevcut seri rozetine dokunarak veya sohbet adına uzun basarak yalnızca bu cihazda görünen özel seri günü ve rozet seviyesi ayarlamanı sağlar. Hiç serisi olmayan sohbetlerde de seri varmış gibi açılabilir; TikTok sunucularına veya analitiklere gönderilmez. Mesaj yazdığın günlerde günde en fazla +1 artar, yazmadığın günlerde sabit kalır.",
       "category": "Gelen Kutusu",
       "use": true,
       "dependencies": [
