@@ -91,8 +91,8 @@ public class PauseAnswersUnpatchedTest {
             "auto_streak_state",
             // The streak's missed tries, which a pause neither clears nor stops listing.
             "auto_streak_missed",
-            // Saved local streak overrides stay intact while Hushfeed is paused.
-            "local_streaks_data",
+            // Saved local streak and chat overrides stay intact while Hushfeed is paused.
+            "local_streaks_data", "local_chats_data",
             // Whether this phone already ran AMOLED dark mode's switch, saved paused or not (#521).
             "amoled_switch_built_in",
             // The settings screen's recent searches, which it still lists and adds to while paused.

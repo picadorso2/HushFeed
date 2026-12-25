@@ -4533,3 +4533,43 @@ Level 2 (10+)	Уровень 2 (10+)
 Level 1 (3+)	Уровень 1 (3+)
 Never pause other apps	Не ставить другие приложения на паузу
 Stops TikTok from taking audio focus when opening the app or switching menus, so YouTube mini-player and music keep playing. Turn off if you want TikTok to pause other apps automatically.	Не даёт TikTok перехватывать аудиофокус при открытии и переключении меню, поэтому мини-плеер YouTube и музыка продолжают играть. Выключите, если хотите, чтобы TikTok автоматически ставил другие приложения на паузу.
+Local chats	Локальные чаты
+Edit local chats	Изменить локальные чаты
+Long-press any chat in your Inbox to move it to the top or another position, change its seen/preview text and time label, or show an unread badge. Works on this device only and is never sent to TikTok.	Удерживайте любой чат во входящих, чтобы переместить его наверх или на другую позицию, изменить текст прочтения/превью и время или показать значок непрочитанного. Работает только на этом устройстве и никогда не отправляется в TikTok.
+Manage local chats	Управление локальными чатами
+Reorder chats or edit seen text, timestamp, and unread badge on this device only.	Меняйте порядок чатов, текст прочтения, время и значок непрочитанного только на этом устройстве.
+Local chat	Локальный чат
+Edit local chat	Изменить локальный чат
+Shown on this device only. Never sent to TikTok.	Показывается только на этом устройстве. Никогда не отправляется в TikTok.
+Chat position	Позиция чата
+1 = top, -1 = bottom, blank = default	1 = вверх, -1 = вниз, пусто = по умолчанию
+Top (1)	Вверх (1)
+Bottom	Вниз
+Position %1$d	Позиция %1$d
+Read / unread style	Стиль прочтения
+Seen / read	Просмотрено / прочитано
+Unread dot	Точка непрочитанного
+Unread count	Счетчик непрочитанных
+Unread count (1–999)	Непрочитано (1–999)
+%1$d unread	%1$d непрочитано
+Message / seen text	Текст сообщения / прочтения
+Leave blank to keep TikTok's text	Оставьте пустым, чтобы сохранить текст TikTok
+Seen 10m ago	Просмотрено 10 мин. назад
+Seen 30m ago	Просмотрено 30 мин. назад
+Seen 1h ago	Просмотрено 1 ч назад
+Seen 2h ago	Просмотрено 2 ч назад
+Seen yesterday	Просмотрено вчера
+New message	Новое сообщение
+Time label	Метка времени
+e.g. now, 10m, 1h (blank = default)	напр. сейчас, 10 мин, 1 ч (пусто = по умолчанию)
+Now	Сейчас
+10m	10м
+1h	1ч
+Yesterday	Вчера
+Local chat updated	Локальный чат обновлен
+Restored TikTok's real chat	Реальный чат TikTok восстановлен
+Restored TikTok's real chats	Реальные чаты TikTok восстановлены
+Style: seen / read	Стиль: просмотрено / прочитано
+Style: unread red dot	Стиль: красная точка непрочитанного
+Style: unread count badge	Стиль: значок счетчика непрочитанных
+Style: TikTok default	Стиль: по умолчанию TikTok

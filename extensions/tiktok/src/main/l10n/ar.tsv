@@ -4607,3 +4607,43 @@ Level 2 (10+)	المستوى 2 (+10)
 Level 1 (3+)	المستوى 1 (+3)
 Never pause other apps	عدم إيقاف التطبيقات الأخرى مؤقتًا
 Stops TikTok from taking audio focus when opening the app or switching menus, so YouTube mini-player and music keep playing. Turn off if you want TikTok to pause other apps automatically.	يمنع TikTok من أخذ تركيز الصوت عند فتح التطبيق أو التنقل بين القوائم حتى يستمر مشغل YouTube المصغر والموسيقى بالتشغيل. أوقفه إذا أردت أن يوقف TikTok التطبيقات الأخرى تلقائيًا.
+Local chats	الدردشات المحلية
+Edit local chats	تعديل الدردشات المحلية
+Long-press any chat in your Inbox to move it to the top or another position, change its seen/preview text and time label, or show an unread badge. Works on this device only and is never sent to TikTok.	اضغط مطولا على أي دردشة في البريد الوارد لنقلها إلى الأعلى أو موضع آخر، أو تغيير نص المشاهدة/المعاينة والوقت، أو إظهار شارة غير مقروء. يعمل على هذا الجهاز فقط ولا يرسل إلى TikTok أبدا.
+Manage local chats	إدارة الدردشات المحلية
+Reorder chats or edit seen text, timestamp, and unread badge on this device only.	أعد ترتيب الدردشات أو عدل نص المشاهدة والوقت وشارة غير مقروء على هذا الجهاز فقط.
+Local chat	دردشة محلية
+Edit local chat	تعديل الدردشة المحلية
+Shown on this device only. Never sent to TikTok.	يظهر على هذا الجهاز فقط. لا يرسل إلى TikTok أبدا.
+Chat position	موضع الدردشة
+1 = top, -1 = bottom, blank = default	1 = الأعلى، -1 = الأسفل، فارغ = الافتراضي
+Top (1)	الأعلى (1)
+Bottom	الأسفل
+Position %1$d	الموضع %1$d
+Read / unread style	نمط القراءة / عدم القراءة
+Seen / read	تمت المشاهدة / مقروء
+Unread dot	نقطة غير مقروء
+Unread count	عدد غير المقروءة
+Unread count (1–999)	عدد غير المقروءة (1–999)
+%1$d unread	%1$d غير مقروء
+Message / seen text	نص الرسالة / المشاهدة
+Leave blank to keep TikTok's text	اتركه فارغا للاحتفاظ بنص TikTok
+Seen 10m ago	تمت المشاهدة قبل 10 د
+Seen 30m ago	تمت المشاهدة قبل 30 د
+Seen 1h ago	تمت المشاهدة قبل ساعة
+Seen 2h ago	تمت المشاهدة قبل ساعتين
+Seen yesterday	تمت المشاهدة أمس
+New message	رسالة جديدة
+Time label	تسمية الوقت
+e.g. now, 10m, 1h (blank = default)	مثال: الآن، 10 د، 1 س (فارغ = الافتراضي)
+Now	الآن
+10m	10د
+1h	1س
+Yesterday	أمس
+Local chat updated	تم تحديث الدردشة المحلية
+Restored TikTok's real chat	تمت استعادة دردشة TikTok الحقيقية
+Restored TikTok's real chats	تمت استعادة دردشات TikTok الحقيقية
+Style: seen / read	النمط: تمت المشاهدة / مقروء
+Style: unread red dot	النمط: نقطة حمراء غير مقروءة
+Style: unread count badge	النمط: شارة عدد غير المقروءة
+Style: TikTok default	النمط: افتراضي TikTok

@@ -4320,3 +4320,43 @@ Level 2 (10+)	Seviye 2 (10+)
 Level 1 (3+)	Seviye 1 (3+)
 Never pause other apps	Diğer uygulamaları duraklatma
 Stops TikTok from taking audio focus when opening the app or switching menus, so YouTube mini-player and music keep playing. Turn off if you want TikTok to pause other apps automatically.	TikTok'u açarken veya menüler arasında geçerken ses odağı almasını engeller; YouTube mini penceresi ve müzik kesintisiz devam eder. TikTok'un diğer uygulamaları duraklatmasını istiyorsanız kapatın.
+Local chats	Yerel sohbetler
+Edit local chats	Yerel sohbetleri düzenle
+Long-press any chat in your Inbox to move it to the top or another position, change its seen/preview text and time label, or show an unread badge. Works on this device only and is never sent to TikTok.	Gelen Kutusu'nda herhangi bir sohbete uzun basarak en üste veya başka bir konuma taşı, görüldü/önizleme yazısını ve saat bilgisini değiştir ya da okunmadı rozeti göster. Yalnızca bu cihazda çalışır ve TikTok'a asla gönderilmez.
+Manage local chats	Yerel sohbetleri yönet
+Reorder chats or edit seen text, timestamp, and unread badge on this device only.	Sohbetleri sırala veya görüldü yazısını, saat bilgisini ve okunmadı rozetini yalnızca bu cihazda düzenle.
+Local chat	Yerel sohbet
+Edit local chat	Yerel sohbeti düzenle
+Shown on this device only. Never sent to TikTok.	Yalnızca bu cihazda görünür. TikTok'a asla gönderilmez.
+Chat position	Sohbet konumu
+1 = top, -1 = bottom, blank = default	1 = en üst, -1 = en alt, boş = varsayılan
+Top (1)	En üst (1)
+Bottom	En alt
+Position %1$d	%1$d. sıra
+Read / unread style	Okundu / okunmadı stili
+Seen / read	Görüldü / okundu
+Unread dot	Okunmadı noktası
+Unread count	Okunmadı sayısı
+Unread count (1–999)	Okunmadı sayısı (1–999)
+%1$d unread	%1$d okunmadı
+Message / seen text	Mesaj / görüldü yazısı
+Leave blank to keep TikTok's text	TikTok'un yazısını korumak için boş bırak
+Seen 10m ago	10 dakika önce görüldü
+Seen 30m ago	30 dakika önce görüldü
+Seen 1h ago	1 saat önce görüldü
+Seen 2h ago	2 saat önce görüldü
+Seen yesterday	Dün görüldü
+New message	Yeni mesaj
+Time label	Saat etiketi
+e.g. now, 10m, 1h (blank = default)	örn. şimdi, 10 dk, 1 sa (boş = varsayılan)
+Now	Şimdi
+10m	10 dk
+1h	1 sa
+Yesterday	Dün
+Local chat updated	Yerel sohbet güncellendi
+Restored TikTok's real chat	TikTok'un gerçek sohbeti geri döndü
+Restored TikTok's real chats	TikTok'un gerçek sohbetleri geri döndü
+Style: seen / read	Stil: görüldü / okundu
+Style: unread red dot	Stil: kırmızı okunmadı noktası
+Style: unread count badge	Stil: okunmadı sayı rozeti
+Style: TikTok default	Stil: TikTok varsayılanı

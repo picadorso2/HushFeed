@@ -14,6 +14,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.tiktok.inbox.AutoStreak;
 import app.morphe.extension.tiktok.inbox.InboxKinds;
 import app.morphe.extension.tiktok.inbox.KeepUnsent;
+import app.morphe.extension.tiktok.inbox.LocalChats;
 import app.morphe.extension.tiktok.inbox.LocalStreaks;
 import app.morphe.extension.tiktok.inbox.NoticeKinds;
 import app.morphe.extension.tiktok.settings.Settings;
@@ -23,6 +24,7 @@ import app.morphe.extension.tiktok.settings.preference.ClearActivityLogPreferenc
 import app.morphe.extension.tiktok.settings.preference.ClearKeptMessagesPreference;
 import app.morphe.extension.tiktok.settings.preference.ClockTimePreference;
 import app.morphe.extension.tiktok.settings.preference.InputTextPreference;
+import app.morphe.extension.tiktok.settings.preference.LocalChatsPreference;
 import app.morphe.extension.tiktok.settings.preference.LocalStreaksPreference;
 import app.morphe.extension.tiktok.settings.preference.MissedStreakPreference;
 import app.morphe.extension.tiktok.settings.preference.NoticeKindChecklistPreference;
@@ -61,6 +63,7 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                 || SettingsStatus.suggestedVideoPushBlockEnabled
                 || SettingsStatus.autoStreakEnabled
                 || SettingsStatus.localStreaksEnabled
+                || SettingsStatus.localChatsEnabled
                 || SettingsStatus.hideReadReceiptsEnabled
                 || SettingsStatus.dmTranslationPreviewEnabled
                 || SettingsStatus.receivedDmTranslationPreviewEnabled
@@ -476,6 +479,9 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
         if (SettingsStatus.localStreaksEnabled) {
             addLocalStreaksRows(context);
         }
+        if (SettingsStatus.localChatsEnabled) {
+            addLocalChatsRows(context);
+        }
         if (SettingsStatus.keepUnsentEnabled) {
             addKeepUnsentRows(context);
         }
@@ -619,6 +625,24 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
         });
         addPreference(toggle);
         addPreference(new LocalStreaksPreference(context));
+    }
+
+    private void addLocalChatsRows(Context context) {
+        addPreference(new SectionHeadingPreference(context, "Local chats"));
+        TogglePreference toggle = new TogglePreference(
+                context,
+                "Edit local chats",
+                "Long-press any chat in your Inbox to move it to the top or another position, "
+                        + "change its seen/preview text and time label, or show an unread badge. "
+                        + "Works on this device only and is never sent to TikTok.",
+                Settings.LOCAL_CHATS
+        );
+        toggle.setOnPreferenceChangeListener((preference, value) -> {
+            Utils.runOnMainThread(LocalChats::refreshAllActive);
+            return true;
+        });
+        addPreference(toggle);
+        addPreference(new LocalChatsPreference(context));
     }
 
     private void addKeepUnsentRows(Context context) {

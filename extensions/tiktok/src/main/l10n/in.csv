@@ -3744,3 +3744,43 @@ Level 2 (10+),Level 2 (10+)
 Level 1 (3+),Level 1 (3+)
 Never pause other apps,Jangan jeda aplikasi lain
 "Stops TikTok from taking audio focus when opening the app or switching menus, so YouTube mini-player and music keep playing. Turn off if you want TikTok to pause other apps automatically.",Mencegah TikTok mengambil fokus audio saat membuka aplikasi atau berpindah menu agar pemutar mini YouTube dan musik tetap berjalan. Matikan jika ingin TikTok menjeda aplikasi lain secara otomatis.
+Local chats,Obrolan lokal
+Edit local chats,Edit obrolan lokal
+"Long-press any chat in your Inbox to move it to the top or another position, change its seen/preview text and time label, or show an unread badge. Works on this device only and is never sent to TikTok.","Tekan lama obrolan mana pun di Kotak Masuk untuk memindahkannya ke atas atau posisi lain, mengubah teks dilihat/pratinjau dan waktu, atau menampilkan lencana belum dibaca. Hanya berfungsi di perangkat ini dan tidak pernah dikirim ke TikTok."
+Manage local chats,Kelola obrolan lokal
+"Reorder chats or edit seen text, timestamp, and unread badge on this device only.","Urutkan ulang obrolan atau edit teks dilihat, waktu, dan lencana belum dibaca hanya di perangkat ini."
+Local chat,Obrolan lokal
+Edit local chat,Edit obrolan lokal
+Shown on this device only. Never sent to TikTok.,Hanya ditampilkan di perangkat ini. Tidak pernah dikirim ke TikTok.
+Chat position,Posisi obrolan
+"1 = top, -1 = bottom, blank = default","1 = atas, -1 = bawah, kosong = bawaan"
+Top (1),Atas (1)
+Bottom,Bawah
+Position %1$d,Posisi %1$d
+Read / unread style,Gaya dibaca / belum dibaca
+Seen / read,Dilihat / dibaca
+Unread dot,Titik belum dibaca
+Unread count,Jumlah belum dibaca
+Unread count (1–999),Jumlah belum dibaca (1–999)
+%1$d unread,%1$d belum dibaca
+Message / seen text,Teks pesan / dilihat
+Leave blank to keep TikTok's text,Kosongkan untuk mempertahankan teks TikTok
+Seen 10m ago,Dilihat 10 mnt lalu
+Seen 30m ago,Dilihat 30 mnt lalu
+Seen 1h ago,Dilihat 1 jam lalu
+Seen 2h ago,Dilihat 2 jam lalu
+Seen yesterday,Dilihat kemarin
+New message,Pesan baru
+Time label,Label waktu
+"e.g. now, 10m, 1h (blank = default)","mis. baru saja, 10 mnt, 1 jam (kosong = bawaan)"
+Now,Baru saja
+10m,10m
+1h,1j
+Yesterday,Kemarin
+Local chat updated,Obrolan lokal diperbarui
+Restored TikTok's real chat,Obrolan asli TikTok dipulihkan
+Restored TikTok's real chats,Obrolan asli TikTok dipulihkan
+Style: seen / read,Gaya: dilihat / dibaca
+Style: unread red dot,Gaya: titik merah belum dibaca
+Style: unread count badge,Gaya: lencana jumlah belum dibaca
+Style: TikTok default,Gaya: bawaan TikTok

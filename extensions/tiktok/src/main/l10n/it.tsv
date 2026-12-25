@@ -4320,3 +4320,43 @@ Level 2 (10+)	Livello 2 (10+)
 Level 1 (3+)	Livello 1 (3+)
 Never pause other apps	Non mettere in pausa altre app
 Stops TikTok from taking audio focus when opening the app or switching menus, so YouTube mini-player and music keep playing. Turn off if you want TikTok to pause other apps automatically.	Impedisce a TikTok di prendere il focus audio all'apertura o cambiando menu, così il mini player di YouTube e la musica continuano a riprodursi. Disattiva se vuoi che TikTok metta in pausa automaticamente le altre app.
+Local chats	Chat locali
+Edit local chats	Modifica chat locali
+Long-press any chat in your Inbox to move it to the top or another position, change its seen/preview text and time label, or show an unread badge. Works on this device only and is never sent to TikTok.	Tieni premuta una chat nella posta in arrivo per spostarla in cima o in un'altra posizione, modificare il testo visualizzato/anteprima e l'orario, o mostrare un badge non letto. Funziona solo su questo dispositivo e non viene mai inviato a TikTok.
+Manage local chats	Gestisci chat locali
+Reorder chats or edit seen text, timestamp, and unread badge on this device only.	Riordina le chat o modifica testo visualizzato, orario e badge non letto solo su questo dispositivo.
+Local chat	Chat locale
+Edit local chat	Modifica chat locale
+Shown on this device only. Never sent to TikTok.	Mostrato solo su questo dispositivo. Non viene mai inviato a TikTok.
+Chat position	Posizione chat
+1 = top, -1 = bottom, blank = default	1 = in cima, -1 = in fondo, vuoto = predefinito
+Top (1)	In cima (1)
+Bottom	In fondo
+Position %1$d	Posizione %1$d
+Read / unread style	Stile letto / non letto
+Seen / read	Visualizzato / letto
+Unread dot	Punto non letto
+Unread count	Conteggio non letti
+Unread count (1–999)	Non letti (1–999)
+%1$d unread	%1$d non letti
+Message / seen text	Testo messaggio / visualizzato
+Leave blank to keep TikTok's text	Lascia vuoto per mantenere il testo di TikTok
+Seen 10m ago	Visualizzato 10 min fa
+Seen 30m ago	Visualizzato 30 min fa
+Seen 1h ago	Visualizzato 1 ora fa
+Seen 2h ago	Visualizzato 2 ore fa
+Seen yesterday	Visualizzato ieri
+New message	Nuovo messaggio
+Time label	Etichetta orario
+e.g. now, 10m, 1h (blank = default)	es. ora, 10m, 1h (vuoto = predefinito)
+Now	Ora
+10m	10m
+1h	1h
+Yesterday	Ieri
+Local chat updated	Chat locale aggiornata
+Restored TikTok's real chat	Chat reale di TikTok ripristinata
+Restored TikTok's real chats	Chat reali di TikTok ripristinate
+Style: seen / read	Stile: visualizzato / letto
+Style: unread red dot	Stile: punto rosso non letto
+Style: unread count badge	Stile: badge conteggio non letti
+Style: TikTok default	Stile: predefinito di TikTok

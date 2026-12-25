@@ -35,6 +35,7 @@ source,target
 %1$d settings in that file can't be restored here and were skipped,%1$d settings in that file can't be restored here and were skipped
 %1$d settings weren't in that file and were left as they are,%1$d settings weren't in that file and were left as they are
 %1$d unavailable,%1$d unavailable
+%1$d unread,%1$d unread
 %1$d unwatched offline videos left,%1$d unwatched offline videos left
 %1$s (%2$s),%1$s (%2$s)
 %1$s (TikTok value),%1$s (TikTok value)
@@ -157,6 +158,7 @@ source,target
 %1$s: one of %3$s files might not have finished,%1$s: one of %3$s files might not have finished
 "%2$s rules, but the limit is %1$s. Nothing changed.","%2$s rules, but the limit is %1$s. Nothing changed."
 (unsent),(unsent)
+"1 = top, -1 = bottom, blank = default","1 = top, -1 = bottom, blank = default"
 1 comment or reply loaded,1 comment or reply loaded
 1 field overridden,1 field overridden
 1 field will be overridden when requested,1 field will be overridden when requested
@@ -169,6 +171,8 @@ source,target
 1 unwatched offline video left,1 unwatched offline video left
 1 video left,1 video left
 "1, from Background play in the long-press menu","1, from Background play in the long-press menu"
+10m,10m
+1h,1h
 2 GB reached. Recording goes on in a new video.,2 GB reached. Recording goes on in a new video.
 2 seconds,2 seconds
 2 taps a second,2 taps a second
@@ -510,6 +514,7 @@ Blur strength,Blur strength
 Blur the video behind Hushfeed's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.,Blur the video behind Hushfeed's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.
 Blur the video behind the bar,Blur the video behind the bar
 Bold,Bold
+Bottom,Bottom
 Bottom bar height,Bottom bar height
 Bottom bar icons,Bottom bar icons
 Bottom left double tap,Bottom left double tap
@@ -553,6 +558,7 @@ Capture the feed,Capture the feed
 "Capturing. Find the problem, then come back to stop.","Capturing. Find the problem, then come back to stop."
 Changes in Hushfeed %1$s,Changes in Hushfeed %1$s
 Changes to %1$s at %2$s,Changes to %1$s at %2$s
+Chat position,Chat position
 Check for Hushfeed updates,Check for Hushfeed updates
 Check for already-saved videos,Check for already-saved videos
 Check for updates,Check for updates
@@ -896,6 +902,8 @@ Earlier this session,Earlier this session
 Easier comment likes,Easier comment likes
 Edge strip width,Edge strip width
 Edit button on profiles,Edit button on profiles
+Edit local chat,Edit local chat
+Edit local chats,Edit local chats
 Edit local streak,Edit local streak
 Edit local streaks,Edit local streaks
 Edit on this phone,Edit on this phone
@@ -1612,6 +1620,7 @@ Least viewed first,Least viewed first
 Leave TikTok,Leave TikTok
 "Leave a field empty to show TikTok's own value. Only this phone shows these, and nothing is sent to TikTok.","Leave a field empty to show TikTok's own value. Only this phone shows these, and nothing is sent to TikTok."
 Leave after no touch,Leave after no touch
+Leave blank to keep TikTok's text,Leave blank to keep TikTok's text
 Leave maximum empty to keep it unlimited.,Leave maximum empty to keep it unlimited.
 Leave out of the Inbox badge,Leave out of the Inbox badge
 "Leave out the interest picker, the language and gender questions, the creators to follow, the swipe up tutorial and TikTok's notification page when TikTok runs its setup. Consent, age and sign-in screens still show.","Leave out the interest picker, the language and gender questions, the creators to follow, the swipe up tutorial and TikTok's notification page when TikTok runs its setup. Consent, age and sign-in screens still show."
@@ -1694,6 +1703,9 @@ Loading page %1$s…,Loading page %1$s…
 Loading the gate list and TikTok's current values…,Loading the gate list and TikTok's current values…
 Loading the profile's posts,Loading the profile's posts
 Loading your comments,Loading your comments
+Local chat,Local chat
+Local chat updated,Local chat updated
+Local chats,Local chats
 Local edits on other profiles,Local edits on other profiles
 Local profile counts,Local profile counts
 Local streak,Local streak
@@ -1728,6 +1740,7 @@ Long-press Profile for Activity center,Long-press Profile for Activity center
 Long-press Profile for Watch history,Long-press Profile for Watch history
 Long-press Profile to switch accounts,Long-press Profile to switch accounts
 "Long-press a bio to copy it. A profile's share sheet gets buttons that copy its username and user ID, and a video's share sheet one that copies the video ID. On a LIVE profile card, long-press the name, username or bio to copy it, or tap the copy mark by the username.","Long-press a bio to copy it. A profile's share sheet gets buttons that copy its username and user ID, and a video's share sheet one that copies the video ID. On a LIVE profile card, long-press the name, username or bio to copy it, or tap the copy mark by the username."
+"Long-press any chat in your Inbox to move it to the top or another position, change its seen/preview text and time label, or show an unread badge. Works on this device only and is never sent to TikTok.","Long-press any chat in your Inbox to move it to the top or another position, change its seen/preview text and time label, or show an unread badge. Works on this device only and is never sent to TikTok."
 Long-press menu on every post,Long-press menu on every post
 Longest first,Longest first
 Look,Look
@@ -1750,6 +1763,7 @@ Make the controls invisible,Make the controls invisible
 "Makes the heart easier to tap by using the empty space around it. The icon and spacing look the same, and Reply and other buttons keep their own space.","Makes the heart easier to tap by using the empty space around it. The icon and spacing look the same, and Reply and other buttons keep their own space."
 Making a video of the photos,Making a video of the photos
 Making your sticker,Making your sticker
+Manage local chats,Manage local chats
 Manage local streaks,Manage local streaks
 Manage posts,Manage posts
 Manage topics,Manage topics
@@ -1775,6 +1789,7 @@ Media save,Media save
 Medium,Medium
 Mentions,Mentions
 Message,Message
+Message / seen text,Message / seen text
 "Message bubble colors, Inbox archive and sharing to more chats","Message bubble colors, Inbox archive and sharing to more chats"
 Message search isn't on for this account,Message search isn't on for this account
 Message text,Message text
@@ -1828,6 +1843,7 @@ Never pause other apps,Never pause other apps
 New comment emoji,New comment emoji
 New device identity,New device identity
 New followers: %1$s,New followers: %1$s
+New message,New message
 New style 1,New style 1
 New style 2,New style 2
 New value,New value
@@ -1954,6 +1970,7 @@ Nothing was sent. Check the streak settings and try again.,Nothing was sent. Che
 Notices from this project and the ones it's built on,Notices from this project and the ones it's built on
 Notifications,Notifications
 Notifications removed: %1$d,Notifications removed: %1$d
+Now,Now
 OK,OK
 Off,Off
 "Off forces the value to false, on forces it to true. Reset lets TikTok decide again.","Off forces the value to false, on forces it to true. Reset lets TikTok decide again."
@@ -2183,6 +2200,7 @@ Policy updates,Policy updates
 Popular,Popular
 Popups,Popups
 Português (Brasil),Português (Brasil)
+Position %1$d,Position %1$d
 Post age,Post age
 Post date's size,Post date's size
 Post dates in the feed,Post dates in the feed
@@ -2285,6 +2303,7 @@ Quality,Quality
 Rainbow,Rainbow
 Raise the caption and buttons,Raise the caption and buttons
 Random time each day,Random time each day
+Read / unread style,Read / unread style
 Read receipts hidden,Read receipts hidden
 Read receipts shown,Read receipts shown
 Read the warning from the top of these settings again,Read the warning from the top of these settings again
@@ -2375,6 +2394,7 @@ Removing reposts in %1$d,Removing reposts in %1$d
 Removing the kept messages,Removing the kept messages
 Removing the picked comments in %1$d,Removing the picked comments in %1$d
 "Reopen Hushfeed settings, then choose the file","Reopen Hushfeed settings, then choose the file"
+"Reorder chats or edit seen text, timestamp, and unread badge on this device only.","Reorder chats or edit seen text, timestamp, and unread badge on this device only."
 Replace values when TikTok asks for them,Replace values when TikTok asks for them
 Replay a story from the start when it ends instead of moving to the next one. Tap or swipe to move on.,Replay a story from the start when it ends instead of moving to the next one. Tap or swipe to move on.
 Replay in the background,Replay in the background
@@ -2415,6 +2435,8 @@ Restore failed. Some settings may still be changed.,Restore failed. Some setting
 Restore failed. Some settings may still be changed. Use Undo to put them back.,Restore failed. Some settings may still be changed. Use Undo to put them back.
 Restore seen history from a file,Restore seen history from a file
 Restore settings,Restore settings
+Restored TikTok's real chat,Restored TikTok's real chat
+Restored TikTok's real chats,Restored TikTok's real chats
 Restored TikTok's real streak,Restored TikTok's real streak
 Restored TikTok's real streaks,Restored TikTok's real streaks
 Restoring seen history,Restoring seen history
@@ -2618,11 +2640,17 @@ Seek bar on video stories,Seek bar on video stories
 Seek by,Seek by
 Seek from the edges,Seek from the edges
 Seen,Seen
+Seen / read,Seen / read
+Seen 10m ago,Seen 10m ago
+Seen 1h ago,Seen 1h ago
+Seen 2h ago,Seen 2h ago
+Seen 30m ago,Seen 30m ago
 Seen this session,Seen this session
 Seen videos,Seen videos
 Seen videos cleared. You can undo until TikTok closes.,Seen videos cleared. You can undo until TikTok closes.
 Seen videos put back,Seen videos put back
 Seen videos put back: %1$s of %2$s,Seen videos put back: %1$s of %2$s
+Seen yesterday,Seen yesterday
 Select,Select
 Select at least one field,Select at least one field
 Select every tab,Select every tab
@@ -2798,6 +2826,7 @@ Show where a video was posted,Show where a video was posted
 Show where commenters are from,Show where commenters are from
 "Show your newest comments at the top of the Activity page and likes below, each scrolling on its own. The bar between them swaps the two lists or hides the lower one until you bring it back. Picking another list from Activity still shows just that list. Applies the next time the page opens.","Show your newest comments at the top of the Activity page and likes below, each scrolling on its own. The bar between them swaps the two lists or hides the lower one until you bring it back. Picking another list from Activity still shows just that list. Applies the next time the page opens."
 Showing %1$s again,Showing %1$s again
+Shown on this device only. Never sent to TikTok.,Shown on this device only. Never sent to TikTok.
 Shown on this device only. Never sent to TikTok. Days without messaging stay fixed.,Shown on this device only. Never sent to TikTok. Days without messaging stay fixed.
 Shows Add to Story in the share sheet and on stories even when the creator turned off content reuse. TikTok may still refuse to post it.,Shows Add to Story in the share sheet and on stories even when the creator turned off content reuse. TikTok may still refuse to post it.
 "Shows TikTok's full sort menu on every post, with hot, newest, media and creator options, instead of the shorter one your account got. Restart TikTok to see the change.","Shows TikTok's full sort menu on every post, with hot, newest, media and creator options, instead of the shorter one your account got. Restart TikTok to see the change."
@@ -2995,6 +3024,10 @@ Stream quality,Stream quality
 Stretch the video to the screen,Stretch the video to the screen
 Strong blur,Strong blur
 Structured value observed,Structured value observed
+Style: TikTok default,Style: TikTok default
+Style: seen / read,Style: seen / read
+Style: unread count badge,Style: unread count badge
+Style: unread red dot,Style: unread red dot
 Subscriber-only posts,Subscriber-only posts
 Subscriber-only posts can't be saved,Subscriber-only posts can't be saved
 Subtitle language,Subtitle language
@@ -3382,6 +3415,7 @@ TikTok's store region: %1$s,TikTok's store region: %1$s
 TikTok's total: %1$s. Filtered accounts: %2$s.,TikTok's total: %1$s. Filtered accounts: %2$s.
 TikTok's width,TikTok's width
 Time and well-being,Time and well-being
+Time label,Time label
 Time zone,Time zone
 Time zone %1$s: %2$s,Time zone %1$s: %2$s
 Timed logging stopped,Timed logging stopped
@@ -3402,6 +3436,7 @@ Today: %1$d videos,Today: %1$d videos
 Too late to put the saved videos back,Too late to put the saved videos back
 Too many saves running. Try again soon.,Too many saves running. Try again soon.
 Top,Top
+Top (1),Top (1)
 Top (the first tab),Top (the first tab)
 Top left double tap,Top left double tap
 Top right double tap,Top right double tap
@@ -3499,6 +3534,9 @@ Unlock,Unlock
 Unlock TikTok,Unlock TikTok
 Unmute,Unmute
 Unpersonalized For You videos,Unpersonalized For You videos
+Unread count,Unread count
+Unread count (1–999),Unread count (1–999)
+Unread dot,Unread dot
 Unsent messages,Unsent messages
 "Until you choose here, this sheet follows your choices under Hide share actions.","Until you choose here, this sheet follows your choices under Hide share actions."
 Up and down,Up and down
@@ -3680,6 +3718,7 @@ YTDLnis download type,YTDLnis download type
 Yellow,Yellow
 Yellow counts for private lists,Yellow counts for private lists
 Yes,Yes
+Yesterday,Yesterday
 You can continue now.,You can continue now.
 You can keep %1$d presets. Delete one first.,You can keep %1$d presets. Delete one first.
 You can pick up to %1$s at a time,You can pick up to %1$s at a time
@@ -3731,6 +3770,7 @@ collapsed,collapsed
 debug debugging logs logging,debug debugging logs logging
 dialog popup greeting,dialog popup greeting
 download button,download button
+"e.g. now, 10m, 1h (blank = default)","e.g. now, 10m, 1h (blank = default)"
 expanded,expanded
 picture in picture PiP,picture in picture PiP
 save photos,save photos

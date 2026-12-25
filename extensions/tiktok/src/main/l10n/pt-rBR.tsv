@@ -4320,3 +4320,43 @@ Level 2 (10+)	Nível 2 (10+)
 Level 1 (3+)	Nível 1 (3+)
 Never pause other apps	Nunca pausar outros apps
 Stops TikTok from taking audio focus when opening the app or switching menus, so YouTube mini-player and music keep playing. Turn off if you want TikTok to pause other apps automatically.	Impede que o TikTok pegue o foco de áudio ao abrir o app ou trocar de menu, mantendo o miniplayer do YouTube e a música tocando. Desative se quiser que o TikTok pause outros apps automaticamente.
+Local chats	Conversas locais
+Edit local chats	Editar conversas locais
+Long-press any chat in your Inbox to move it to the top or another position, change its seen/preview text and time label, or show an unread badge. Works on this device only and is never sent to TikTok.	Pressione e segure qualquer conversa na caixa de entrada para movê-la para o topo ou outra posição, alterar o texto de visto/prévia e o horário, ou mostrar um selo de não lido. Funciona apenas neste dispositivo e nunca é enviado ao TikTok.
+Manage local chats	Gerenciar conversas locais
+Reorder chats or edit seen text, timestamp, and unread badge on this device only.	Reordene conversas ou edite texto de visto, horário e selo de não lido apenas neste dispositivo.
+Local chat	Conversa local
+Edit local chat	Editar conversa local
+Shown on this device only. Never sent to TikTok.	Exibido apenas neste dispositivo. Nunca é enviado ao TikTok.
+Chat position	Posição da conversa
+1 = top, -1 = bottom, blank = default	1 = topo, -1 = fim, vazio = padrão
+Top (1)	Topo (1)
+Bottom	Fim
+Position %1$d	Posição %1$d
+Read / unread style	Estilo lido / não lido
+Seen / read	Visto / lido
+Unread dot	Ponto não lido
+Unread count	Contagem de não lidos
+Unread count (1–999)	Não lidos (1–999)
+%1$d unread	%1$d não lidas
+Message / seen text	Texto da mensagem / visto
+Leave blank to keep TikTok's text	Deixe em branco para manter o texto do TikTok
+Seen 10m ago	Visto há 10 min
+Seen 30m ago	Visto há 30 min
+Seen 1h ago	Visto há 1 h
+Seen 2h ago	Visto há 2 h
+Seen yesterday	Visto ontem
+New message	Nova mensagem
+Time label	Rótulo de horário
+e.g. now, 10m, 1h (blank = default)	ex.: agora, 10m, 1h (vazio = padrão)
+Now	Agora
+10m	10m
+1h	1h
+Yesterday	Ontem
+Local chat updated	Conversa local atualizada
+Restored TikTok's real chat	Conversa real do TikTok restaurada
+Restored TikTok's real chats	Conversas reais do TikTok restauradas
+Style: seen / read	Estilo: visto / lido
+Style: unread red dot	Estilo: ponto vermelho não lido
+Style: unread count badge	Estilo: selo de contagem não lida
+Style: TikTok default	Estilo: padrão do TikTok

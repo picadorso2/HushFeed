@@ -692,7 +692,7 @@ public final class LocalStreaks {
      */
     public static void captureLongPress(Object info) {
         try {
-            if (!enabled() || info == null) {
+            if ((!enabled() && !LocalChats.enabled()) || info == null) {
                 PENDING_LONG_PRESS_CONV_ID.remove();
                 return;
             }
@@ -709,44 +709,50 @@ public final class LocalStreaks {
         }
     }
 
-    /** Appends "Edit local streak" to TikTok's Inbox long-press popover row list. */
+    /** Appends "Edit local streak" (and "Edit local chat" when enabled) to the Inbox popover row list. */
     @SuppressWarnings("unchecked")
     public static void appendPopoverRow(Context context, List<?> rows) {
         String convId = takePendingLongPressConvId();
         try {
-            if (!enabled() || context == null || rows == null || convId == null || convId.isEmpty()) return;
-            Class<?> function0 = Class.forName("kotlin.jvm.functions.Function0", false,
-                    LocalStreaks.class.getClassLoader());
-            Object unit = kotlinUnit(function0.getClassLoader());
-            Object click = function0Click(function0, unit, () ->
-                    Utils.runOnMainThread(() -> openEditor(context, convId, null, null)));
-            String title = L10n.t(context, "Edit local streak");
-            MenuRows factory = menuRowsForTests;
-            int icon = factory != null ? factory.icon() : fireIcon();
-            Object row = factory != null
-                    ? factory.popoverRow(title, icon, click)
-                    : buildPopoverMenuRow(title, icon, click);
-            if (row != null) ((List<Object>) rows).add(row);
+            if (context == null || rows == null || convId == null || convId.isEmpty()) return;
+            if (enabled()) {
+                Class<?> function0 = Class.forName("kotlin.jvm.functions.Function0", false,
+                        LocalStreaks.class.getClassLoader());
+                Object unit = kotlinUnit(function0.getClassLoader());
+                Object click = function0Click(function0, unit, () ->
+                        Utils.runOnMainThread(() -> openEditor(context, convId, null, null)));
+                String title = L10n.t(context, "Edit local streak");
+                MenuRows factory = menuRowsForTests;
+                int icon = factory != null ? factory.icon() : fireIcon();
+                Object row = factory != null
+                        ? factory.popoverRow(title, icon, click)
+                        : buildPopoverMenuRow(title, icon, click);
+                if (row != null) ((List<Object>) rows).add(row);
+            }
+            LocalChats.appendPopoverRow(context, rows, convId);
         } catch (Throwable t) {
             Logger.printException(() -> "Local streaks: appendPopoverRow failed", t);
         }
     }
 
-    /** Appends "Edit local streak" to TikTok's Inbox long-press TuxActionSheet row list. */
+    /** Appends "Edit local streak" (and "Edit local chat" when enabled) to the TuxActionSheet row list. */
     @SuppressWarnings("unchecked")
     public static void appendActionSheetRow(Context context, List<?> rows) {
         String convId = takePendingLongPressConvId();
         try {
-            if (!enabled() || context == null || rows == null || convId == null || convId.isEmpty()) return;
-            View.OnClickListener click = v ->
-                    Utils.runOnMainThread(() -> openEditor(context, convId, null, null));
-            String title = L10n.t(context, "Edit local streak");
-            MenuRows factory = menuRowsForTests;
-            int icon = factory != null ? factory.icon() : fireIcon();
-            Object row = factory != null
-                    ? factory.sheetRow(title, icon, click)
-                    : buildActionSheetMenuRow(title, icon, click);
-            if (row != null) ((List<Object>) rows).add(row);
+            if (context == null || rows == null || convId == null || convId.isEmpty()) return;
+            if (enabled()) {
+                View.OnClickListener click = v ->
+                        Utils.runOnMainThread(() -> openEditor(context, convId, null, null));
+                String title = L10n.t(context, "Edit local streak");
+                MenuRows factory = menuRowsForTests;
+                int icon = factory != null ? factory.icon() : fireIcon();
+                Object row = factory != null
+                        ? factory.sheetRow(title, icon, click)
+                        : buildActionSheetMenuRow(title, icon, click);
+                if (row != null) ((List<Object>) rows).add(row);
+            }
+            LocalChats.appendActionSheetRow(context, rows, convId);
         } catch (Throwable t) {
             Logger.printException(() -> "Local streaks: appendActionSheetRow failed", t);
         }

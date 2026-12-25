@@ -4323,3 +4323,43 @@ Level 2 (10+)	ระดับ 2 (10+)
 Level 1 (3+)	ระดับ 1 (3+)
 Never pause other apps	ไม่หยุดแอปอื่นชั่วคราว
 Stops TikTok from taking audio focus when opening the app or switching menus, so YouTube mini-player and music keep playing. Turn off if you want TikTok to pause other apps automatically.	ป้องกันไม่ให้ TikTok แย่งโฟกัสเสียงเมื่อเปิดแอปหรือเปลี่ยนเมนู เพื่อให้มินิเพลเยอร์ YouTube และเพลงเล่นต่อได้ ปิดหากต้องการให้ TikTok หยุดแอปอื่นอัตโนมัติ
+Local chats	แชทในเครื่อง
+Edit local chats	แก้ไขแชทในเครื่อง
+Long-press any chat in your Inbox to move it to the top or another position, change its seen/preview text and time label, or show an unread badge. Works on this device only and is never sent to TikTok.	กดค้างที่แชทใดก็ได้ในกล่องข้อความเพื่อย้ายไปด้านบนสุดหรือตำแหน่งอื่น เปลี่ยนข้อความอ่านแล้ว/ตัวอย่างและเวลา หรือแสดงป้ายยังไม่อ่าน ทำงานบนอุปกรณ์นี้เท่านั้นและไม่เคยส่งไปที่ TikTok
+Manage local chats	จัดการแชทในเครื่อง
+Reorder chats or edit seen text, timestamp, and unread badge on this device only.	จัดเรียงแชทใหม่หรือแก้ไขข้อความอ่านแล้ว เวลา และป้ายยังไม่อ่านบนอุปกรณ์นี้เท่านั้น
+Local chat	แชทในเครื่อง
+Edit local chat	แก้ไขแชทในเครื่อง
+Shown on this device only. Never sent to TikTok.	แสดงบนอุปกรณ์นี้เท่านั้น ไม่เคยส่งไปที่ TikTok
+Chat position	ตำแหน่งแชท
+1 = top, -1 = bottom, blank = default	1 = บนสุด, -1 = ล่างสุด, ว่าง = ค่าเริ่มต้น
+Top (1)	บนสุด (1)
+Bottom	ล่างสุด
+Position %1$d	ตำแหน่ง %1$d
+Read / unread style	รูปแบบอ่านแล้ว / ยังไม่อ่าน
+Seen / read	อ่านแล้ว
+Unread dot	จุดยังไม่อ่าน
+Unread count	จำนวนยังไม่อ่าน
+Unread count (1–999)	จำนวนยังไม่อ่าน (1–999)
+%1$d unread	%1$d ยังไม่อ่าน
+Message / seen text	ข้อความ / สถานะอ่านแล้ว
+Leave blank to keep TikTok's text	เว้นว่างเพื่อใช้ข้อความเดิมของ TikTok
+Seen 10m ago	เห็นเมื่อ 10 นาทีที่แล้ว
+Seen 30m ago	เห็นเมื่อ 30 นาทีที่แล้ว
+Seen 1h ago	เห็นเมื่อ 1 ชั่วโมงที่แล้ว
+Seen 2h ago	เห็นเมื่อ 2 ชั่วโมงที่แล้ว
+Seen yesterday	เห็นเมื่อวานนี้
+New message	ข้อความใหม่
+Time label	ป้ายเวลา
+e.g. now, 10m, 1h (blank = default)	เช่น ตอนนี้, 10น., 1ชม. (ว่าง = ค่าเริ่มต้น)
+Now	ตอนนี้
+10m	10น.
+1h	1ชม.
+Yesterday	เมื่อวาน
+Local chat updated	อัปเดตแชทในเครื่องแล้ว
+Restored TikTok's real chat	คืนค่าแชทจริงของ TikTok แล้ว
+Restored TikTok's real chats	คืนค่าแชทจริงของ TikTok แล้ว
+Style: seen / read	รูปแบบ: อ่านแล้ว
+Style: unread red dot	รูปแบบ: จุดแดงยังไม่อ่าน
+Style: unread count badge	รูปแบบ: ป้ายจำนวนยังไม่อ่าน
+Style: TikTok default	รูปแบบ: ค่าเริ่มต้น TikTok

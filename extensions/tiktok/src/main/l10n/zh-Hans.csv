@@ -3742,3 +3742,43 @@ Level 2 (10+),等级 2 (10+)
 Level 1 (3+),等级 1 (3+)
 Never pause other apps,从不暂停其他应用
 "Stops TikTok from taking audio focus when opening the app or switching menus, so YouTube mini-player and music keep playing. Turn off if you want TikTok to pause other apps automatically.",阻止 TikTok 在打开应用或切换菜单时获取音频焦点，让 YouTube 小窗和音乐继续播放。如果希望 TikTok 自动暂停其他应用，请关闭此选项.
+Local chats,本地聊天
+Edit local chats,编辑本地聊天
+"Long-press any chat in your Inbox to move it to the top or another position, change its seen/preview text and time label, or show an unread badge. Works on this device only and is never sent to TikTok.","长按收件箱中的任意聊天即可将其移至顶部或其他位置, 更改已读/预览文字和时间标签, 或显示未读角标. 仅在此设备上生效, 绝不会发送至 TikTok."
+Manage local chats,管理本地聊天
+"Reorder chats or edit seen text, timestamp, and unread badge on this device only.","仅在此设备上调整聊天顺序, 或编辑已读文字、时间标签和未读角标."
+Local chat,本地聊天
+Edit local chat,编辑本地聊天
+Shown on this device only. Never sent to TikTok.,仅在此设备上显示. 绝不会发送至 TikTok.
+Chat position,聊天位置
+"1 = top, -1 = bottom, blank = default","1 = 顶部, -1 = 底部, 留空 = 默认"
+Top (1),顶部 (1)
+Bottom,底部
+Position %1$d,第 %1$d 位
+Read / unread style,已读 / 未读样式
+Seen / read,已读
+Unread dot,未读红点
+Unread count,未读数量
+Unread count (1–999),未读数量 (1–999)
+%1$d unread,%1$d 条未读
+Message / seen text,消息 / 已读文字
+Leave blank to keep TikTok's text,留空以保留 TikTok 原本文字
+Seen 10m ago,10 分钟前已读
+Seen 30m ago,30 分钟前已读
+Seen 1h ago,1 小时前已读
+Seen 2h ago,2 小时前已读
+Seen yesterday,昨天已读
+New message,新消息
+Time label,时间标签
+"e.g. now, 10m, 1h (blank = default)","例如 刚刚, 10分钟, 1小时 (留空 = 默认)"
+Now,刚刚
+10m,10分钟
+1h,1小时
+Yesterday,昨天
+Local chat updated,本地聊天已更新
+Restored TikTok's real chat,已恢复 TikTok 真实聊天
+Restored TikTok's real chats,已恢复 TikTok 真实聊天
+Style: seen / read,样式: 已读
+Style: unread red dot,样式: 未读红点
+Style: unread count badge,样式: 未读数量角标
+Style: TikTok default,样式: TikTok 默认

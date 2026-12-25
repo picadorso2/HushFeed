@@ -3742,3 +3742,43 @@ Level 2 (10+),Cấp 2 (10+)
 Level 1 (3+),Cấp 1 (3+)
 Never pause other apps,Không tạm dừng ứng dụng khác
 "Stops TikTok from taking audio focus when opening the app or switching menus, so YouTube mini-player and music keep playing. Turn off if you want TikTok to pause other apps automatically.",Ngăn TikTok chiếm quyền âm thanh khi mở ứng dụng hoặc chuyển menu để trình phát thu nhỏ của YouTube và nhạc tiếp tục phát. Tắt nếu bạn muốn TikTok tự động tạm dừng ứng dụng khác.
+Local chats,Cuộc trò chuyện cục bộ
+Edit local chats,Chỉnh sửa cuộc trò chuyện cục bộ
+"Long-press any chat in your Inbox to move it to the top or another position, change its seen/preview text and time label, or show an unread badge. Works on this device only and is never sent to TikTok.","Nhấn giữ bất kỳ cuộc trò chuyện nào trong Hộp thư để đưa lên đầu hoặc vị trí khác, đổi nội dung đã xem/xem trước và nhãn thời gian, hoặc hiện huy hiệu chưa đọc. Chỉ hoạt động trên thiết bị này và không bao giờ gửi tới TikTok."
+Manage local chats,Quản lý cuộc trò chuyện cục bộ
+"Reorder chats or edit seen text, timestamp, and unread badge on this device only.","Sắp xếp lại cuộc trò chuyện hoặc sửa chữ đã xem, nhãn thời gian và huy hiệu chưa đọc chỉ trên thiết bị này."
+Local chat,Cuộc trò chuyện cục bộ
+Edit local chat,Chỉnh sửa cuộc trò chuyện cục bộ
+Shown on this device only. Never sent to TikTok.,Chỉ hiển thị trên thiết bị này. Không bao giờ gửi tới TikTok.
+Chat position,Vị trí cuộc trò chuyện
+"1 = top, -1 = bottom, blank = default","1 = trên cùng, -1 = dưới cùng, trống = mặc định"
+Top (1),Trên cùng (1)
+Bottom,Dưới cùng
+Position %1$d,Vị trí %1$d
+Read / unread style,Kiểu đã đọc / chưa đọc
+Seen / read,Đã xem / đã đọc
+Unread dot,Chấm chưa đọc
+Unread count,Số chưa đọc
+Unread count (1–999),Số chưa đọc (1–999)
+%1$d unread,%1$d chưa đọc
+Message / seen text,Văn bản tin nhắn / đã xem
+Leave blank to keep TikTok's text,Để trống để giữ nguyên văn bản của TikTok
+Seen 10m ago,Đã xem 10 phút trước
+Seen 30m ago,Đã xem 30 phút trước
+Seen 1h ago,Đã xem 1 giờ trước
+Seen 2h ago,Đã xem 2 giờ trước
+Seen yesterday,Đã xem hôm qua
+New message,Tin nhắn mới
+Time label,Nhãn thời gian
+"e.g. now, 10m, 1h (blank = default)","vd: vừa xong, 10p, 1g (trống = mặc định)"
+Now,Vừa xong
+10m,10p
+1h,1g
+Yesterday,Hôm qua
+Local chat updated,Đã cập nhật cuộc trò chuyện cục bộ
+Restored TikTok's real chat,Đã khôi phục cuộc trò chuyện thật của TikTok
+Restored TikTok's real chats,Đã khôi phục các cuộc trò chuyện thật của TikTok
+Style: seen / read,Kiểu: đã xem / đã đọc
+Style: unread red dot,Kiểu: chấm đỏ chưa đọc
+Style: unread count badge,Kiểu: huy hiệu số chưa đọc
+Style: TikTok default,Kiểu: mặc định của TikTok

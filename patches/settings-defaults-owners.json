@@ -689,6 +689,9 @@
     "Yerel seri düzenleyici": [
       "LOCAL_STREAKS"
     ],
+    "Yerel sohbet düzenleyici": [
+      "LOCAL_CHATS"
+    ],
     "Ses sayfalarında sesi engelle": [
       "SOUND_PAGE_BLOCK_BUTTON"
     ],

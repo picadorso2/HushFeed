@@ -4468,6 +4468,12 @@
       "type": "boolean",
       "default": true
     },
+    "local_chats": {
+      "field": "LOCAL_CHATS",
+      "key": "local_chats",
+      "type": "boolean",
+      "default": true
+    },
     "local_profile_verified_badge": {
       "field": "LOCAL_PROFILE_VERIFIED_BADGE",
       "key": "local_profile_verified_badge",
