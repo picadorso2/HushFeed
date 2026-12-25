@@ -327,4 +327,44 @@ public class LocalChatsTest {
         LocalStreaks.appendPopoverRow(app, popoverRows);
         assertEquals(Arrays.asList("streak-p:Edit local streak", "chat-p:Edit local chat"), popoverRows);
     }
+
+    @Test
+    public void lisReorderComputesMinimalPositionsAndPreservesTextAndBadge() {
+        List<String> nat = Arrays.asList("a", "b", "c", "d", "e");
+
+        // Move bottom 'e' to top -> only 'e' gets position 1.
+        Map<String, Integer> m1 = LocalChats.computeMinimalPositions(nat, Arrays.asList("e", "a", "b", "c", "d"));
+        assertEquals(Integer.valueOf(1), m1.get("e"));
+        assertEquals(Integer.valueOf(0), m1.get("a"));
+        assertEquals(Integer.valueOf(0), m1.get("d"));
+
+        // Move 'a' to bottom -> only 'a' gets -1.
+        Map<String, Integer> m2 = LocalChats.computeMinimalPositions(nat, Arrays.asList("b", "c", "d", "e", "a"));
+        assertEquals(Integer.valueOf(-1), m2.get("a"));
+        assertEquals(Integer.valueOf(0), m2.get("b"));
+
+        // Complex multi-move: 'e' to top, 'c' to 2nd, 'a' to bottom -> exact order reconstructed.
+        List<FakeVo> raw = Arrays.asList(
+                new FakeVo("a", "A"), new FakeVo("b", "B"), new FakeVo("c", "C"),
+                new FakeVo("d", "D"), new FakeVo("e", "E"));
+        LocalChats.reorderList(new Object(), new Object(), raw, true, "init");
+        // Seed text/badge override on 'c' and verify reorder preserves it!
+        assertTrue(LocalChats.saveOverride("c", 0, "1 saat önce görüldü", "1 sa", LocalChats.UNREAD_MODE_READ, 0));
+
+        List<String> target = Arrays.asList("e", "c", "b", "d", "a");
+        assertTrue(LocalChats.saveReorderedList(nat, target));
+        assertEquals(target, ids(lastReplayedList));
+        LocalChats.Entry cEntry = LocalChats.getEntry("c");
+        assertNotNull(cEntry);
+        assertEquals("1 saat önce görüldü", cEntry.previewText);
+        assertEquals("1 sa", cEntry.timeLabel);
+        assertEquals(LocalChats.UNREAD_MODE_READ, cEntry.unreadMode);
+
+        // Reset positions only -> order returns to natural while 'c' text/read override remains!
+        assertTrue(LocalChats.clearAllPositions() >= 2);
+        assertEquals(nat, ids(lastReplayedList));
+        assertNotNull(LocalChats.getEntry("c"));
+        assertEquals("1 saat önce görüldü", LocalChats.getEntry("c").previewText);
+        assertNull(LocalChats.getEntry("e"));
+    }
 }

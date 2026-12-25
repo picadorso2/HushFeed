@@ -5,7 +5,7 @@
 package app.morphe.extension.tiktok.inbox;
 
 import android.app.Activity;
-import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.res.Configuration;
@@ -13,15 +13,20 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
+import android.text.Editable;
 import android.text.InputType;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.CheckBox;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -802,43 +807,579 @@ public final class LocalChats {
     }
 
     // -------------------------------------------------------------------------
-    // Dialog UI
+    // Dialog UI palette & styling constants
+    // -------------------------------------------------------------------------
+
+    private static final int UI_BG_CARD = Color.rgb(0x16, 0x16, 0x1A);
+    private static final int UI_BG_SURFACE = Color.rgb(0x22, 0x22, 0x27);
+    private static final int UI_BG_SURFACE_ELEV = Color.rgb(0x2C, 0x2C, 0x33);
+    private static final int UI_STROKE = Color.rgb(0x32, 0x32, 0x3A);
+    private static final int UI_TEXT_PRIMARY = Color.WHITE;
+    private static final int UI_TEXT_MUTED = Color.rgb(0x9E, 0x9E, 0xA8);
+    private static final int UI_TEXT_HINT = Color.rgb(0x70, 0x70, 0x7A);
+    private static final int UI_ACCENT = BADGE_RED;
+    private static final int UI_ACCENT_SOFT = Color.argb(0x2A, 0xFE, 0x2C, 0x55);
+
+    // -------------------------------------------------------------------------
+    // Minimal LIS reorder persistence
+    // -------------------------------------------------------------------------
+
+    static Map<String, Integer> computeMinimalPositions(List<String> naturalIds, List<String> targetIds) {
+        Map<String, Integer> result = new LinkedHashMap<>();
+        if (targetIds == null || targetIds.isEmpty()) return result;
+
+        Map<String, Integer> natIndex = new HashMap<>();
+        if (naturalIds != null) {
+            for (int i = 0; i < naturalIds.size(); i++) {
+                natIndex.putIfAbsent(naturalIds.get(i), i);
+            }
+        }
+
+        int m = targetIds.size();
+        int[] seq = new int[m];
+        for (int i = 0; i < m; i++) {
+            Integer idx = natIndex.get(targetIds.get(i));
+            seq[i] = idx != null ? idx : -1;
+        }
+
+        int[] dp = new int[m];
+        int[] prev = new int[m];
+        int bestLen = 0;
+        int bestEnd = -1;
+        for (int i = 0; i < m; i++) {
+            dp[i] = seq[i] >= 0 ? 1 : 0;
+            prev[i] = -1;
+            if (seq[i] >= 0) {
+                for (int j = 0; j < i; j++) {
+                    if (seq[j] >= 0 && seq[j] < seq[i] && dp[j] + 1 > dp[i]) {
+                        dp[i] = dp[j] + 1;
+                        prev[i] = j;
+                    }
+                }
+                if (dp[i] > bestLen) {
+                    bestLen = dp[i];
+                    bestEnd = i;
+                }
+            }
+        }
+
+        boolean[] inLis = new boolean[m];
+        int lastLisTargetPos = -1;
+        for (int cur = bestEnd; cur != -1; cur = prev[cur]) {
+            inLis[cur] = true;
+            if (cur > lastLisTargetPos) lastLisTargetPos = cur;
+        }
+
+        for (int i = 0; i < m; i++) {
+            String id = targetIds.get(i);
+            if (inLis[i]) {
+                result.put(id, 0);
+            } else if (lastLisTargetPos >= 0 && i > lastLisTargetPos) {
+                result.put(id, -1);
+            } else {
+                result.put(id, Math.min(i + 1, MAX_POSITION));
+            }
+        }
+        return result;
+    }
+
+    static boolean saveReorderedList(List<String> naturalIds, List<String> targetIds) {
+        if (targetIds == null || targetIds.isEmpty()) return false;
+        String uid = currentUid();
+        if (uid == null) return false;
+
+        Map<String, Integer> positions = computeMinimalPositions(naturalIds, targetIds);
+        long baseNow = clock.nowMillis();
+        synchronized (LOCK) {
+            Map<String, Map<String, Entry>> root = loadedLocked();
+            Map<String, Entry> userMap = root.computeIfAbsent(uid, k -> new LinkedHashMap<>());
+            int orderStep = 0;
+            for (Map.Entry<String, Integer> item : positions.entrySet()) {
+                String convId = item.getKey();
+                int newPos = item.getValue();
+                Entry existing = userMap.get(convId);
+                if (existing == null && newPos == 0) continue;
+                long ts = baseNow + (++orderStep);
+                if (existing == null) {
+                    existing = new Entry(newPos, "", "", UNREAD_MODE_NORMAL, 0, ts);
+                } else {
+                    existing = new Entry(newPos, existing.previewText, existing.timeLabel,
+                            existing.unreadMode, existing.unreadCount, ts);
+                }
+                if (existing.isEmpty()) {
+                    userMap.remove(convId);
+                } else {
+                    userMap.put(convId, existing);
+                }
+            }
+            if (userMap.isEmpty()) root.remove(uid);
+            persistLocked(root);
+        }
+        refreshLive(null);
+        return true;
+    }
+
+    public static int clearAllPositions() {
+        String uid = currentUid();
+        if (uid == null) return 0;
+
+        int changed = 0;
+        synchronized (LOCK) {
+            Map<String, Map<String, Entry>> root = loadedLocked();
+            Map<String, Entry> userMap = root.get(uid);
+            if (userMap == null || userMap.isEmpty()) return 0;
+            List<String> keys = new ArrayList<>(userMap.keySet());
+            for (String convId : keys) {
+                Entry e = userMap.get(convId);
+                if (e == null || e.position == 0) continue;
+                changed++;
+                Entry updated = new Entry(0, e.previewText, e.timeLabel, e.unreadMode, e.unreadCount, e.updatedAt);
+                if (updated.isEmpty()) {
+                    userMap.remove(convId);
+                } else {
+                    userMap.put(convId, updated);
+                }
+            }
+            if (changed > 0) {
+                if (userMap.isEmpty()) root.remove(uid);
+                persistLocked(root);
+            }
+        }
+        if (changed > 0) refreshLive(null);
+        return changed;
+    }
+
+    private static List<ChatItem> liveNaturalChats(Context context, String uid) {
+        List<ListSnapshot> snapshots;
+        synchronized (SNAPSHOT_LOCK) {
+            snapshots = new ArrayList<>(SNAPSHOTS.values());
+        }
+        List<ChatItem> best = Collections.emptyList();
+        for (ListSnapshot snap : snapshots) {
+            List<ChatItem> current = new ArrayList<>();
+            for (Object item : snap.rawList) {
+                String id = convIdOf(item);
+                if (id == null || id.isEmpty()) continue;
+                String name = nameOf(item);
+                rememberName(id, name);
+                String display = (name != null && !name.trim().isEmpty())
+                        ? name.trim() : KNOWN_NAMES.getOrDefault(id, id);
+                current.add(new ChatItem(id, display, ""));
+            }
+            if (current.size() > best.size()) {
+                best = current;
+            }
+        }
+        if (!best.isEmpty()) return best;
+        return buildChatList(context, uid);
+    }
+
+    // -------------------------------------------------------------------------
+    // Dialog UI — Manager, Drag-and-Drop Reorder Sheet, Modern Editor Card
     // -------------------------------------------------------------------------
 
     public static void openManagerDialog(Context context) {
-        Context ui = dialogContext(context);
-        if (ui == null) return;
-        String uid = currentUid();
-        if (uid == null) {
-            Utils.showToastShort(L10n.t(ui, "Sign in to TikTok first"));
-            return;
-        }
-        List<ChatItem> items = buildChatList(ui, uid);
-        if (items.isEmpty()) {
-            Utils.showToastShort(L10n.t(ui, "Open your Inbox first"));
-            return;
-        }
-        CharSequence[] labels = new CharSequence[items.size()];
-        for (int i = 0; i < items.size(); i++) {
-            ChatItem item = items.get(i);
-            labels[i] = item.subtitle.isEmpty() ? item.title : item.title + "\n" + item.subtitle;
-        }
-        AlertDialog.Builder builder = new AlertDialog.Builder(ui)
-                .setTitle(L10n.t(ui, "Manage local chats"))
-                .setItems(labels, (dialog, which) -> {
-                    ChatItem picked = items.get(which);
-                    openEditor(ui, picked.convId, picked.title);
-                })
-                .setNegativeButton(L10n.t(ui, "Cancel"), null);
-        if (overrideCount() > 0) {
-            builder.setNeutralButton(L10n.t(ui, "Reset all"), (dialog, which) -> {
-                int count = clearAllOverrides();
-                if (count > 0) {
-                    Utils.showToastShort(L10n.t(ui, "Restored TikTok's real chats"));
+        try {
+            Context ui = dialogContext(context);
+            if (ui == null) return;
+            String uid = currentUid();
+            if (uid == null) {
+                Utils.showToastShort(L10n.t(ui, "Sign in to TikTok first"));
+                return;
+            }
+            List<ChatItem> items = buildChatList(ui, uid);
+            if (items.isEmpty()) {
+                Utils.showToastShort(L10n.t(ui, "Open your Inbox first"));
+                return;
+            }
+
+            Dialog dialog = createDarkDialog(ui);
+            LinearLayout card = darkCard(ui);
+            card.addView(dialogHeader(ui, L10n.t(ui, "Manage local chats"),
+                    L10n.t(ui, "Shown on this device only. Never sent to TikTok."), dialog::dismiss));
+
+            TextView reorderBtn = accentOutlineButton(ui, "≡  " + L10n.t(ui, "Drag to reorder"));
+            reorderBtn.setOnClickListener(v -> {
+                dialog.dismiss();
+                openReorderDialog(ui, null);
+            });
+            card.addView(reorderBtn, matchWrap(ui, 12));
+
+            ScrollView scroll = new ScrollView(ui);
+            LinearLayout list = new LinearLayout(ui);
+            list.setOrientation(LinearLayout.VERTICAL);
+            Map<String, Entry> overrides = snapshotUserMap(uid);
+            for (ChatItem item : items) {
+                Entry ov = overrides.get(item.convId);
+                LinearLayout row = new LinearLayout(ui);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setBackground(roundedRect(UI_BG_SURFACE, dp(ui, 12),
+                        ov != null ? UI_ACCENT : 0, ov != null ? dp(ui, 1) : 0));
+                row.setPadding(dp(ui, 12), dp(ui, 10), dp(ui, 12), dp(ui, 10));
+
+                row.addView(avatarBadge(ui, item.title, 36));
+
+                LinearLayout texts = new LinearLayout(ui);
+                texts.setOrientation(LinearLayout.VERTICAL);
+                TextView titleTv = new TextView(ui);
+                titleTv.setText(item.title);
+                titleTv.setTextColor(UI_TEXT_PRIMARY);
+                titleTv.setTextSize(14f);
+                titleTv.setTypeface(Typeface.DEFAULT_BOLD);
+                titleTv.setSingleLine(true);
+                titleTv.setEllipsize(TextUtils.TruncateAt.END);
+                texts.addView(titleTv);
+
+                if (!item.subtitle.isEmpty()) {
+                    TextView subTv = new TextView(ui);
+                    subTv.setText(item.subtitle);
+                    subTv.setTextColor(ov != null ? UI_ACCENT : UI_TEXT_MUTED);
+                    subTv.setTextSize(12f);
+                    subTv.setSingleLine(true);
+                    subTv.setEllipsize(TextUtils.TruncateAt.END);
+                    texts.addView(subTv, matchWrap(ui, 2));
+                }
+                LinearLayout.LayoutParams textsLp = new LinearLayout.LayoutParams(
+                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                textsLp.leftMargin = dp(ui, 10);
+                row.addView(texts, textsLp);
+
+                TextView editHint = new TextView(ui);
+                editHint.setText("›");
+                editHint.setTextColor(UI_TEXT_HINT);
+                editHint.setTextSize(20f);
+                editHint.setPadding(dp(ui, 6), 0, 0, 0);
+                row.addView(editHint);
+
+                row.setOnClickListener(v -> {
+                    dialog.dismiss();
+                    openEditor(ui, item.convId, item.title);
+                });
+                list.addView(row, matchWrap(ui, 6));
+            }
+            scroll.addView(list);
+            int maxListH = Math.round(ui.getResources().getDisplayMetrics().heightPixels * 0.56f);
+            LinearLayout.LayoutParams scrollLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            scrollLp.topMargin = dp(ui, 8);
+            scroll.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+                if (v.getHeight() > maxListH) {
+                    ViewGroup.LayoutParams lp = v.getLayoutParams();
+                    lp.height = maxListH;
+                    v.setLayoutParams(lp);
                 }
             });
+            card.addView(scroll, scrollLp);
+
+            if (!overrides.isEmpty()) {
+                TextView resetAllBtn = secondaryPillButton(ui, L10n.t(ui, "Reset all"));
+                resetAllBtn.setOnClickListener(v -> {
+                    int count = clearAllOverrides();
+                    dialog.dismiss();
+                    if (count > 0) {
+                        Utils.showToastShort(L10n.t(ui, "Restored TikTok's real chats"));
+                    }
+                });
+                card.addView(resetAllBtn, matchWrap(ui, 10));
+            }
+
+            showDarkDialog(ui, dialog, card);
+        } catch (Throwable t) {
+            Logger.printException(() -> "Local chats: openManagerDialog failed", t);
         }
-        builder.show();
+    }
+
+    public static void openReorderDialog(Context context, String focusConvId) {
+        try {
+            Context ui = dialogContext(context);
+            if (ui == null) return;
+            String uid = currentUid();
+            if (uid == null) {
+                Utils.showToastShort(L10n.t(ui, "Sign in to TikTok first"));
+                return;
+            }
+            List<ChatItem> natural = liveNaturalChats(ui, uid);
+            if (natural.isEmpty()) {
+                Utils.showToastShort(L10n.t(ui, "Open your Inbox first"));
+                return;
+            }
+
+            Map<String, Entry> overrides = snapshotUserMap(uid);
+            List<String> naturalIds = new ArrayList<>(natural.size());
+            Map<String, ChatItem> byId = new LinkedHashMap<>();
+            for (ChatItem item : natural) {
+                naturalIds.add(item.convId);
+                byId.put(item.convId, item);
+            }
+
+            // Order chat items exactly as currently displayed in the Inbox.
+            List<Object> orderedObjects = applyOrder(new ArrayList<>(naturalIds), overrides);
+            List<ChatItem> working = new ArrayList<>(orderedObjects.size());
+            for (Object idObj : orderedObjects) {
+                ChatItem item = byId.get(idObj);
+                if (item != null) working.add(item);
+            }
+
+            Dialog dialog = createDarkDialog(ui);
+            LinearLayout card = darkCard(ui);
+            card.addView(dialogHeader(ui, L10n.t(ui, "Reorder chats"),
+                    L10n.t(ui, "Hold ≡ and drag to move"), dialog::dismiss));
+
+            ScrollView scroll = new ScrollView(ui);
+            LinearLayout listLayout = new LinearLayout(ui);
+            listLayout.setOrientation(LinearLayout.VERTICAL);
+            scroll.addView(listLayout);
+
+            int rowHeight = dp(ui, 56);
+            int rowGap = dp(ui, 6);
+            int rowStep = rowHeight + rowGap;
+            int hotZone = dp(ui, 56);
+            int scrollStep = dp(ui, 12);
+
+            List<View> rowViews = new ArrayList<>(working.size());
+            List<TextView> rankViews = new ArrayList<>(working.size());
+
+            Runnable refreshRanks = () -> {
+                for (int i = 0; i < rankViews.size(); i++) {
+                    TextView rv = rankViews.get(i);
+                    rv.setText(String.valueOf(i + 1));
+                    boolean isFocus = focusConvId != null && focusConvId.equals(working.get(i).convId);
+                    rv.setBackground(roundedRect(isFocus ? UI_ACCENT : UI_BG_SURFACE_ELEV, dp(ui, 12), 0, 0));
+                    rv.setTextColor(isFocus ? Color.WHITE : UI_TEXT_MUTED);
+                }
+            };
+
+            final View[] focusView = new View[1];
+            for (int i = 0; i < working.size(); i++) {
+                ChatItem item = working.get(i);
+                boolean isFocus = focusConvId != null && focusConvId.equals(item.convId);
+                Entry ov = overrides.get(item.convId);
+
+                LinearLayout row = new LinearLayout(ui);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setBackground(roundedRect(UI_BG_SURFACE, dp(ui, 14),
+                        isFocus ? UI_ACCENT : 0, isFocus ? dp(ui, 1) : 0));
+                row.setPadding(dp(ui, 4), 0, dp(ui, 8), 0);
+
+                // Wide touch target drag handle.
+                TextView handle = new TextView(ui);
+                handle.setText("≡");
+                handle.setTextColor(isFocus ? UI_ACCENT : UI_TEXT_MUTED);
+                handle.setTextSize(22f);
+                handle.setGravity(Gravity.CENTER);
+                LinearLayout.LayoutParams handleLp = new LinearLayout.LayoutParams(dp(ui, 42), rowHeight);
+                row.addView(handle, handleLp);
+
+                TextView rank = new TextView(ui);
+                rank.setTextSize(12f);
+                rank.setTypeface(Typeface.DEFAULT_BOLD);
+                rank.setGravity(Gravity.CENTER);
+                LinearLayout.LayoutParams rankLp = new LinearLayout.LayoutParams(dp(ui, 26), dp(ui, 26));
+                row.addView(rank, rankLp);
+
+                LinearLayout info = new LinearLayout(ui);
+                info.setOrientation(LinearLayout.VERTICAL);
+                TextView nameTv = new TextView(ui);
+                nameTv.setText(item.title);
+                nameTv.setTextColor(UI_TEXT_PRIMARY);
+                nameTv.setTextSize(14f);
+                nameTv.setTypeface(Typeface.DEFAULT_BOLD);
+                nameTv.setSingleLine(true);
+                nameTv.setEllipsize(TextUtils.TruncateAt.END);
+                info.addView(nameTv);
+                if (ov != null) {
+                    String tag = summarizeTextAndBadge(ui, ov);
+                    if (!tag.isEmpty()) {
+                        TextView subTv = new TextView(ui);
+                        subTv.setText(tag);
+                        subTv.setTextColor(UI_TEXT_MUTED);
+                        subTv.setTextSize(11f);
+                        subTv.setSingleLine(true);
+                        subTv.setEllipsize(TextUtils.TruncateAt.END);
+                        info.addView(subTv);
+                    }
+                }
+                LinearLayout.LayoutParams infoLp = new LinearLayout.LayoutParams(
+                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                infoLp.leftMargin = dp(ui, 10);
+                row.addView(info, infoLp);
+
+                // Quick 1-tap button to jump this chat straight to position 1 (top).
+                TextView topBtn = new TextView(ui);
+                topBtn.setText("↑");
+                topBtn.setTextColor(UI_TEXT_PRIMARY);
+                topBtn.setTextSize(15f);
+                topBtn.setTypeface(Typeface.DEFAULT_BOLD);
+                topBtn.setGravity(Gravity.CENTER);
+                topBtn.setBackground(roundedRect(UI_BG_SURFACE_ELEV, dp(ui, 10), 0, 0));
+                LinearLayout.LayoutParams topLp = new LinearLayout.LayoutParams(dp(ui, 34), dp(ui, 34));
+                topLp.leftMargin = dp(ui, 6);
+                row.addView(topBtn, topLp);
+
+                topBtn.setOnClickListener(v -> {
+                    int idx = rowViews.indexOf(row);
+                    if (idx <= 0) return;
+                    ChatItem moved = working.remove(idx);
+                    working.add(0, moved);
+                    View mv = rowViews.remove(idx);
+                    rowViews.add(0, mv);
+                    TextView mr = rankViews.remove(idx);
+                    rankViews.add(0, mr);
+                    listLayout.removeViewAt(idx);
+                    listLayout.addView(mv, 0);
+                    refreshRanks.run();
+                    scroll.smoothScrollTo(0, 0);
+                });
+
+                View.OnTouchListener dragListener = new View.OnTouchListener() {
+                    float lastRawY;
+                    float dragOffsetY;
+                    int dragIdx = -1;
+
+                    @Override
+                    public boolean onTouch(View v, MotionEvent event) {
+                        int action = event.getActionMasked();
+                        if (action == MotionEvent.ACTION_DOWN) {
+                            dragIdx = rowViews.indexOf(row);
+                            if (dragIdx < 0) return false;
+                            lastRawY = event.getRawY();
+                            dragOffsetY = 0f;
+                            scroll.requestDisallowInterceptTouchEvent(true);
+                            row.setElevation(dp(ui, 10));
+                            row.setScaleX(1.02f);
+                            row.setScaleY(1.02f);
+                            row.setBackground(roundedRect(UI_BG_SURFACE_ELEV, dp(ui, 14), UI_ACCENT, dp(ui, 2)));
+                            return true;
+                        }
+                        if (action == MotionEvent.ACTION_MOVE && dragIdx >= 0) {
+                            float rawY = event.getRawY();
+                            dragOffsetY += rawY - lastRawY;
+                            lastRawY = rawY;
+                            row.setTranslationY(dragOffsetY);
+
+                            // Swap whenever the dragged row crosses half a row step.
+                            while (dragIdx > 0 && dragOffsetY < -rowStep * 0.55f) {
+                                int target = dragIdx - 1;
+                                swapInLists(working, rowViews, rankViews, listLayout, dragIdx, target);
+                                dragIdx = target;
+                                dragOffsetY += rowStep;
+                                row.setTranslationY(dragOffsetY);
+                                refreshRanks.run();
+                            }
+                            while (dragIdx < working.size() - 1 && dragOffsetY > rowStep * 0.55f) {
+                                int target = dragIdx + 1;
+                                swapInLists(working, rowViews, rankViews, listLayout, dragIdx, target);
+                                dragIdx = target;
+                                dragOffsetY -= rowStep;
+                                row.setTranslationY(dragOffsetY);
+                                refreshRanks.run();
+                            }
+
+                            // Gentle edge auto-scroll inside the dialog list.
+                            int[] loc = new int[2];
+                            scroll.getLocationOnScreen(loc);
+                            float localY = rawY - loc[1];
+                            if (localY < hotZone) {
+                                scroll.scrollBy(0, -scrollStep);
+                            } else if (localY > scroll.getHeight() - hotZone) {
+                                scroll.scrollBy(0, scrollStep);
+                            }
+                            return true;
+                        }
+                        if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                            scroll.requestDisallowInterceptTouchEvent(false);
+                            boolean keepFocus = focusConvId != null && dragIdx >= 0
+                                    && dragIdx < working.size()
+                                    && focusConvId.equals(working.get(dragIdx).convId);
+                            row.animate().translationY(0f).scaleX(1f).scaleY(1f).setDuration(140).start();
+                            row.setElevation(0f);
+                            row.setBackground(roundedRect(UI_BG_SURFACE, dp(ui, 14),
+                                    keepFocus ? UI_ACCENT : 0, keepFocus ? dp(ui, 1) : 0));
+                            dragIdx = -1;
+                            refreshRanks.run();
+                            return true;
+                        }
+                        return false;
+                    }
+                };
+                handle.setOnTouchListener(dragListener);
+
+                LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, rowHeight);
+                rowLp.bottomMargin = rowGap;
+                listLayout.addView(row, rowLp);
+                rowViews.add(row);
+                rankViews.add(rank);
+                if (isFocus) focusView[0] = row;
+            }
+            refreshRanks.run();
+
+            int maxListH = Math.round(ui.getResources().getDisplayMetrics().heightPixels * 0.56f);
+            LinearLayout.LayoutParams scrollLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            scrollLp.topMargin = dp(ui, 10);
+            scroll.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+                if (v.getHeight() > maxListH) {
+                    ViewGroup.LayoutParams lp = v.getLayoutParams();
+                    lp.height = maxListH;
+                    v.setLayoutParams(lp);
+                }
+            });
+            card.addView(scroll, scrollLp);
+
+            if (focusView[0] != null) {
+                scroll.post(() -> {
+                    int targetY = Math.max(0, focusView[0].getTop() - dp(ui, 80));
+                    scroll.scrollTo(0, targetY);
+                });
+            }
+
+            // Action footer.
+            TextView saveBtn = primaryPillButton(ui, L10n.t(ui, "Save order"));
+            saveBtn.setOnClickListener(v -> {
+                List<String> targetIds = new ArrayList<>(working.size());
+                for (ChatItem item : working) targetIds.add(item.convId);
+                if (saveReorderedList(naturalIds, targetIds)) {
+                    Utils.showToastShort(L10n.t(ui, "Chat order saved"));
+                }
+                dialog.dismiss();
+            });
+            card.addView(saveBtn, matchWrap(ui, 12));
+
+            LinearLayout bottomRow = new LinearLayout(ui);
+            bottomRow.setOrientation(LinearLayout.HORIZONTAL);
+            TextView resetBtn = secondaryPillButton(ui, L10n.t(ui, "Reset order"));
+            resetBtn.setOnClickListener(v -> {
+                clearAllPositions();
+                Utils.showToastShort(L10n.t(ui, "Chat order reset"));
+                dialog.dismiss();
+            });
+            TextView cancelBtn = secondaryPillButton(ui, L10n.t(ui, "Cancel"));
+            cancelBtn.setOnClickListener(v -> dialog.dismiss());
+            LinearLayout.LayoutParams b1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            b1.rightMargin = dp(ui, 6);
+            LinearLayout.LayoutParams b2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            b2.leftMargin = dp(ui, 6);
+            bottomRow.addView(resetBtn, b1);
+            bottomRow.addView(cancelBtn, b2);
+            card.addView(bottomRow, matchWrap(ui, 8));
+
+            showDarkDialog(ui, dialog, card);
+        } catch (Throwable t) {
+            Logger.printException(() -> "Local chats: openReorderDialog failed", t);
+        }
+    }
+
+    private static void swapInLists(List<ChatItem> items, List<View> views, List<TextView> ranks,
+                                    LinearLayout container, int from, int to) {
+        Collections.swap(items, from, to);
+        Collections.swap(views, from, to);
+        Collections.swap(ranks, from, to);
+        View moved = container.getChildAt(from);
+        container.removeViewAt(from);
+        container.addView(moved, to);
     }
 
     static List<ChatItem> buildChatList(Context context, String uid) {
@@ -903,12 +1444,15 @@ public final class LocalChats {
         } else if (entry.position == -1) {
             parts.add(L10n.t(context, "Bottom"));
         }
-        if (!entry.previewText.isEmpty()) {
-            parts.add(entry.previewText);
-        }
-        if (!entry.timeLabel.isEmpty()) {
-            parts.add(entry.timeLabel);
-        }
+        String rest = summarizeTextAndBadge(context, entry);
+        if (!rest.isEmpty()) parts.add(rest);
+        return String.join(" · ", parts);
+    }
+
+    private static String summarizeTextAndBadge(Context context, Entry entry) {
+        List<String> parts = new ArrayList<>();
+        if (!entry.previewText.isEmpty()) parts.add(entry.previewText);
+        if (!entry.timeLabel.isEmpty()) parts.add(entry.timeLabel);
         if (entry.unreadMode == UNREAD_MODE_DOT) {
             parts.add(L10n.t(context, "Unread dot"));
         } else if (entry.unreadMode == UNREAD_MODE_COUNT) {
@@ -920,240 +1464,583 @@ public final class LocalChats {
     }
 
     public static void openEditor(Context context, String convId, String label) {
-        Context ui = dialogContext(context);
-        if (ui == null || convId == null || convId.isEmpty()) return;
+        try {
+            Context ui = dialogContext(context);
+            if (ui == null || convId == null || convId.isEmpty()) return;
 
-        Entry existing = getEntry(convId);
-        int initPos = existing != null ? existing.position : 0;
-        String initPreview = existing != null ? existing.previewText : "";
-        String initTime = existing != null ? existing.timeLabel : "";
-        int initMode = existing != null ? existing.unreadMode : UNREAD_MODE_NORMAL;
-        int initCount = existing != null && existing.unreadCount > 0 ? existing.unreadCount : 1;
+            Entry existing = getEntry(convId);
+            final int[] selectedPos = {existing != null ? existing.position : 0};
+            final int[] selectedMode = {existing != null ? existing.unreadMode : UNREAD_MODE_NORMAL};
+            final int[] selectedCount = {existing != null && existing.unreadCount > 0 ? existing.unreadCount : 1};
+            String initPreview = existing != null ? existing.previewText : "";
+            String initTime = existing != null ? existing.timeLabel : "";
 
-        int pad = dp(ui, 18);
-        LinearLayout body = new LinearLayout(ui);
-        body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(pad, dp(ui, 10), pad, dp(ui, 8));
+            String displayName = (label != null && !label.isEmpty()) ? label : KNOWN_NAMES.get(convId);
+            String shownName = (displayName != null && !displayName.isEmpty())
+                    ? displayName : L10n.t(ui, "Local chat");
 
-        TextView note = new TextView(ui);
-        note.setText(L10n.t(ui, "Shown on this device only. Never sent to TikTok."));
-        note.setTextSize(12f);
-        note.setAlpha(0.75f);
-        body.addView(note);
+            Dialog dialog = createDarkDialog(ui);
+            LinearLayout card = darkCard(ui);
+            card.addView(dialogHeader(ui, shownName,
+                    L10n.t(ui, "Shown on this device only. Never sent to TikTok."), dialog::dismiss));
 
-        // --- 1. Position ---
-        body.addView(sectionLabel(ui, L10n.t(ui, "Chat position")));
-        EditText posInput = new EditText(ui);
-        posInput.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_SIGNED);
-        posInput.setHint(L10n.t(ui, "1 = top, -1 = bottom, blank = default"));
-        if (initPos != 0) posInput.setText(String.valueOf(initPos));
-        body.addView(posInput, matchWrap(ui, 4));
+            ScrollView scroll = new ScrollView(ui);
+            LinearLayout body = new LinearLayout(ui);
+            body.setOrientation(LinearLayout.VERTICAL);
+            scroll.addView(body);
 
-        HorizontalScrollView posScroll = new HorizontalScrollView(ui);
-        posScroll.setHorizontalScrollBarEnabled(false);
-        LinearLayout posChips = chipRow(ui);
-        addChip(ui, posChips, L10n.t(ui, "Default"), () -> posInput.setText(""));
-        addChip(ui, posChips, L10n.t(ui, "Top (1)"), () -> posInput.setText("1"));
-        addChip(ui, posChips, "2", () -> posInput.setText("2"));
-        addChip(ui, posChips, "3", () -> posInput.setText("3"));
-        addChip(ui, posChips, "4", () -> posInput.setText("4"));
-        addChip(ui, posChips, "5", () -> posInput.setText("5"));
-        addChip(ui, posChips, L10n.t(ui, "Bottom"), () -> posInput.setText("-1"));
-        posScroll.addView(posChips);
-        body.addView(posScroll, matchWrap(ui, 6));
+            // --- Live Row Preview Card ---
+            LinearLayout previewCard = new LinearLayout(ui);
+            previewCard.setOrientation(LinearLayout.HORIZONTAL);
+            previewCard.setGravity(Gravity.CENTER_VERTICAL);
+            previewCard.setBackground(roundedRect(UI_BG_SURFACE, dp(ui, 14), UI_STROKE, dp(ui, 1)));
+            previewCard.setPadding(dp(ui, 12), dp(ui, 10), dp(ui, 12), dp(ui, 10));
+            previewCard.addView(avatarBadge(ui, shownName, 44));
 
-        // --- 2. Unread / seen mode ---
-        body.addView(sectionLabel(ui, L10n.t(ui, "Read / unread style")));
-        final int[] selectedMode = {initMode};
-        EditText unreadCountInput = new EditText(ui);
-        unreadCountInput.setInputType(InputType.TYPE_CLASS_NUMBER);
-        unreadCountInput.setHint(L10n.t(ui, "Unread count (1–999)"));
-        unreadCountInput.setText(String.valueOf(initCount));
+            LinearLayout previewTexts = new LinearLayout(ui);
+            previewTexts.setOrientation(LinearLayout.VERTICAL);
+            TextView pvName = new TextView(ui);
+            pvName.setText(shownName);
+            pvName.setTextColor(UI_TEXT_PRIMARY);
+            pvName.setTextSize(15f);
+            pvName.setSingleLine(true);
+            pvName.setEllipsize(TextUtils.TruncateAt.END);
+            previewTexts.addView(pvName);
 
-        TextView modeHint = new TextView(ui);
-        modeHint.setTextSize(12f);
-        modeHint.setAlpha(0.8f);
+            LinearLayout pvSubRow = new LinearLayout(ui);
+            pvSubRow.setOrientation(LinearLayout.HORIZONTAL);
+            pvSubRow.setGravity(Gravity.CENTER_VERTICAL);
+            TextView pvMsg = new TextView(ui);
+            pvMsg.setTextSize(13f);
+            pvMsg.setSingleLine(true);
+            pvMsg.setEllipsize(TextUtils.TruncateAt.END);
+            pvSubRow.addView(pvMsg, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            TextView pvTime = new TextView(ui);
+            pvTime.setTextColor(UI_TEXT_MUTED);
+            pvTime.setTextSize(12f);
+            pvTime.setSingleLine(true);
+            LinearLayout.LayoutParams pvTimeLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            pvTimeLp.leftMargin = dp(ui, 6);
+            pvSubRow.addView(pvTime, pvTimeLp);
+            previewTexts.addView(pvSubRow, matchWrap(ui, 2));
 
-        Runnable syncModeUi = () -> {
-            modeHint.setText(modeLabel(ui, selectedMode[0]));
-            unreadCountInput.setVisibility(selectedMode[0] == UNREAD_MODE_COUNT ? View.VISIBLE : View.GONE);
-        };
-        syncModeUi.run();
+            LinearLayout.LayoutParams pvTextsLp = new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            pvTextsLp.leftMargin = dp(ui, 12);
+            previewCard.addView(previewTexts, pvTextsLp);
 
-        HorizontalScrollView modeScroll = new HorizontalScrollView(ui);
-        modeScroll.setHorizontalScrollBarEnabled(false);
-        LinearLayout modeChips = chipRow(ui);
-        addChip(ui, modeChips, L10n.t(ui, "Default"), () -> {
-            selectedMode[0] = UNREAD_MODE_NORMAL;
-            syncModeUi.run();
-        });
-        addChip(ui, modeChips, L10n.t(ui, "Seen / read"), () -> {
-            selectedMode[0] = UNREAD_MODE_READ;
-            syncModeUi.run();
-        });
-        addChip(ui, modeChips, L10n.t(ui, "Unread dot"), () -> {
-            selectedMode[0] = UNREAD_MODE_DOT;
-            syncModeUi.run();
-        });
-        addChip(ui, modeChips, L10n.t(ui, "Unread count"), () -> {
-            selectedMode[0] = UNREAD_MODE_COUNT;
-            syncModeUi.run();
-        });
-        modeScroll.addView(modeChips);
-        body.addView(modeScroll, matchWrap(ui, 4));
-        body.addView(modeHint, matchWrap(ui, 4));
-        body.addView(unreadCountInput, matchWrap(ui, 4));
+            FrameLayout pvBadgeHolder = new FrameLayout(ui);
+            LinearLayout.LayoutParams pvBadgeLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            pvBadgeLp.leftMargin = dp(ui, 8);
+            previewCard.addView(pvBadgeHolder, pvBadgeLp);
 
-        // --- 3. Preview / seen text ---
-        body.addView(sectionLabel(ui, L10n.t(ui, "Message / seen text")));
-        EditText previewInput = new EditText(ui);
-        previewInput.setHint(L10n.t(ui, "Leave blank to keep TikTok's text"));
-        previewInput.setSingleLine(true);
-        previewInput.setText(initPreview);
-        body.addView(previewInput, matchWrap(ui, 4));
+            body.addView(previewCard, matchWrap(ui, 10));
 
-        HorizontalScrollView textScroll = new HorizontalScrollView(ui);
-        textScroll.setHorizontalScrollBarEnabled(false);
-        LinearLayout textChips = chipRow(ui);
-        addChip(ui, textChips, L10n.t(ui, "Default"), () -> previewInput.setText(""));
-        addChip(ui, textChips, L10n.t(ui, "Seen"), () -> {
-            previewInput.setText(L10n.t(ui, "Seen"));
-            selectedMode[0] = UNREAD_MODE_READ;
-            syncModeUi.run();
-        });
-        addChip(ui, textChips, L10n.t(ui, "Seen 10m ago"), () -> {
-            previewInput.setText(L10n.t(ui, "Seen 10m ago"));
-            selectedMode[0] = UNREAD_MODE_READ;
-            syncModeUi.run();
-        });
-        addChip(ui, textChips, L10n.t(ui, "Seen 30m ago"), () -> {
-            previewInput.setText(L10n.t(ui, "Seen 30m ago"));
-            selectedMode[0] = UNREAD_MODE_READ;
-            syncModeUi.run();
-        });
-        addChip(ui, textChips, L10n.t(ui, "Seen 1h ago"), () -> {
-            previewInput.setText(L10n.t(ui, "Seen 1h ago"));
-            selectedMode[0] = UNREAD_MODE_READ;
-            syncModeUi.run();
-        });
-        addChip(ui, textChips, L10n.t(ui, "Seen 2h ago"), () -> {
-            previewInput.setText(L10n.t(ui, "Seen 2h ago"));
-            selectedMode[0] = UNREAD_MODE_READ;
-            syncModeUi.run();
-        });
-        addChip(ui, textChips, L10n.t(ui, "Seen yesterday"), () -> {
-            previewInput.setText(L10n.t(ui, "Seen yesterday"));
-            selectedMode[0] = UNREAD_MODE_READ;
-            syncModeUi.run();
-        });
-        addChip(ui, textChips, L10n.t(ui, "New message"), () -> {
-            previewInput.setText(L10n.t(ui, "New message"));
-            selectedMode[0] = UNREAD_MODE_DOT;
-            syncModeUi.run();
-        });
-        textScroll.addView(textChips);
-        body.addView(textScroll, matchWrap(ui, 6));
+            // Inputs declared early so presets & live preview update them cleanly.
+            EditText previewInput = darkEditText(ui, L10n.t(ui, "Custom message or seen text"));
+            previewInput.setText(initPreview);
+            EditText timeInput = darkEditText(ui, L10n.t(ui, "Time"));
+            timeInput.setText(initTime);
 
-        // --- 4. Timestamp label ---
-        body.addView(sectionLabel(ui, L10n.t(ui, "Time label")));
-        EditText timeInput = new EditText(ui);
-        timeInput.setHint(L10n.t(ui, "e.g. now, 10m, 1h (blank = default)"));
-        timeInput.setSingleLine(true);
-        timeInput.setText(initTime);
-        body.addView(timeInput, matchWrap(ui, 4));
+            // Live preview refresher.
+            final Runnable[] syncUiHolder = new Runnable[1];
+            Runnable updatePreview = () -> {
+                String msg = previewInput.getText().toString().trim();
+                String tm = timeInput.getText().toString().trim();
+                boolean isUnread = selectedMode[0] == UNREAD_MODE_DOT || selectedMode[0] == UNREAD_MODE_COUNT;
+                pvName.setTypeface(Typeface.defaultFromStyle(isUnread ? Typeface.BOLD : Typeface.NORMAL));
+                pvMsg.setTypeface(Typeface.defaultFromStyle(isUnread ? Typeface.BOLD : Typeface.NORMAL));
+                pvMsg.setTextColor(isUnread ? Color.WHITE : UI_TEXT_MUTED);
+                pvMsg.setText(msg.isEmpty() ? L10n.t(ui, "TikTok default") : msg);
+                pvTime.setText(tm.isEmpty() ? "" : "· " + tm);
+                pvBadgeHolder.removeAllViews();
+                if (isUnread) {
+                    View badge = buildBadgeView(ui, selectedMode[0], selectedCount[0]);
+                    pvBadgeHolder.addView(badge);
+                }
+            };
 
-        HorizontalScrollView timeScroll = new HorizontalScrollView(ui);
-        timeScroll.setHorizontalScrollBarEnabled(false);
-        LinearLayout timeChips = chipRow(ui);
-        addChip(ui, timeChips, L10n.t(ui, "Default"), () -> timeInput.setText(""));
-        addChip(ui, timeChips, L10n.t(ui, "Now"), () -> timeInput.setText(L10n.t(ui, "Now")));
-        addChip(ui, timeChips, L10n.t(ui, "10m"), () -> timeInput.setText(L10n.t(ui, "10m")));
-        addChip(ui, timeChips, L10n.t(ui, "1h"), () -> timeInput.setText(L10n.t(ui, "1h")));
-        addChip(ui, timeChips, L10n.t(ui, "Yesterday"), () -> timeInput.setText(L10n.t(ui, "Yesterday")));
-        timeScroll.addView(timeChips);
-        body.addView(timeScroll, matchWrap(ui, 6));
+            // --- Section 1: Position (1-tap + drag-and-drop) ---
+            LinearLayout posHeader = new LinearLayout(ui);
+            posHeader.setOrientation(LinearLayout.HORIZONTAL);
+            posHeader.setGravity(Gravity.CENTER_VERTICAL);
+            TextView posLabel = sectionLabel(ui, L10n.t(ui, "Chat position"));
+            posLabel.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            TextView posStatus = new TextView(ui);
+            posStatus.setTextColor(UI_ACCENT);
+            posStatus.setTextSize(12f);
+            posStatus.setTypeface(Typeface.DEFAULT_BOLD);
+            posHeader.addView(posLabel);
+            posHeader.addView(posStatus);
+            body.addView(posHeader, matchWrap(ui, 14));
 
-        ScrollView scroll = new ScrollView(ui);
-        scroll.addView(body);
+            int[] posValues = {0, 1, -1};
+            String[] posLabels = {
+                    L10n.t(ui, "Default"),
+                    L10n.t(ui, "Top (1)"),
+                    L10n.t(ui, "Bottom"),
+            };
+            LinearLayout posBar = segmentedRow(ui);
+            List<TextView> posBtns = new ArrayList<>();
+            for (int i = 0; i < posValues.length; i++) {
+                final int val = posValues[i];
+                TextView btn = segmentButton(ui, posLabels[i]);
+                btn.setOnClickListener(v -> {
+                    selectedPos[0] = val;
+                    syncUiHolder[0].run();
+                });
+                posBtns.add(btn);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(ui, 36), 1f);
+                if (i > 0) lp.leftMargin = dp(ui, 4);
+                posBar.addView(btn, lp);
+            }
+            body.addView(posBar, matchWrap(ui, 6));
 
-        String displayName = (label != null && !label.isEmpty()) ? label : KNOWN_NAMES.get(convId);
-        String title = (displayName != null && !displayName.isEmpty())
-                ? L10n.t(ui, "Local chat") + " · " + displayName
-                : L10n.t(ui, "Edit local chat");
+            TextView dragBtn = accentOutlineButton(ui, "≡  " + L10n.t(ui, "Drag to reorder"));
+            dragBtn.setOnClickListener(v -> {
+                dialog.dismiss();
+                openReorderDialog(ui, convId);
+            });
+            body.addView(dragBtn, matchWrap(ui, 8));
 
-        AlertDialog.Builder builder = new AlertDialog.Builder(ui)
-                .setTitle(title)
-                .setView(scroll)
-                .setPositiveButton(L10n.t(ui, "Save"), (dialog, which) -> {
-                    int pos = parsePosition(posInput.getText().toString().trim());
-                    String preview = previewInput.getText().toString().trim();
-                    String time = timeInput.getText().toString().trim();
-                    int mode = selectedMode[0];
-                    int count = 0;
-                    if (mode == UNREAD_MODE_COUNT) {
-                        count = Math.max(1, parseIntOrDefault(unreadCountInput.getText().toString().trim(), 1));
-                    }
-                    if (saveOverride(convId, pos, preview, time, mode, count)) {
-                        Utils.showToastShort(L10n.t(ui, "Local chat updated"));
-                    }
-                })
-                .setNegativeButton(L10n.t(ui, "Cancel"), null);
+            // --- Section 2: Appearance (Normal / Seen / Dot / Count) ---
+            body.addView(sectionLabel(ui, L10n.t(ui, "Read / unread style")), matchWrap(ui, 14));
+            int[] modeValues = {UNREAD_MODE_NORMAL, UNREAD_MODE_READ, UNREAD_MODE_DOT, UNREAD_MODE_COUNT};
+            String[] modeLabels = {
+                    L10n.t(ui, "Default"),
+                    L10n.t(ui, "Seen"),
+                    "• " + L10n.t(ui, "Dot"),
+                    L10n.t(ui, "Count"),
+            };
+            LinearLayout modeBar = segmentedRow(ui);
+            List<TextView> modeBtns = new ArrayList<>();
+            for (int i = 0; i < modeValues.length; i++) {
+                final int mv = modeValues[i];
+                TextView btn = segmentButton(ui, modeLabels[i]);
+                btn.setOnClickListener(v -> {
+                    selectedMode[0] = mv;
+                    syncUiHolder[0].run();
+                });
+                modeBtns.add(btn);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(ui, 36), 1f);
+                if (i > 0) lp.leftMargin = dp(ui, 4);
+                modeBar.addView(btn, lp);
+            }
+            body.addView(modeBar, matchWrap(ui, 6));
 
-        if (existing != null) {
-            builder.setNeutralButton(L10n.t(ui, "Reset"), (dialog, which) -> {
-                if (clearOverride(convId)) {
-                    Utils.showToastShort(L10n.t(ui, "Restored TikTok's real chat"));
+            // Count stepper (only visible in Count mode).
+            LinearLayout stepperRow = new LinearLayout(ui);
+            stepperRow.setOrientation(LinearLayout.HORIZONTAL);
+            stepperRow.setGravity(Gravity.CENTER_VERTICAL);
+            TextView minusBtn = stepperBtn(ui, "−");
+            TextView countDisplay = new TextView(ui);
+            countDisplay.setTextColor(Color.WHITE);
+            countDisplay.setTextSize(15f);
+            countDisplay.setTypeface(Typeface.DEFAULT_BOLD);
+            countDisplay.setGravity(Gravity.CENTER);
+            TextView plusBtn = stepperBtn(ui, "+");
+            minusBtn.setOnClickListener(v -> {
+                selectedCount[0] = Math.max(1, selectedCount[0] - 1);
+                syncUiHolder[0].run();
+            });
+            plusBtn.setOnClickListener(v -> {
+                selectedCount[0] = Math.min(MAX_UNREAD_COUNT, selectedCount[0] + 1);
+                syncUiHolder[0].run();
+            });
+            stepperRow.addView(minusBtn, new LinearLayout.LayoutParams(dp(ui, 40), dp(ui, 36)));
+            stepperRow.addView(countDisplay, new LinearLayout.LayoutParams(dp(ui, 44), dp(ui, 36)));
+            stepperRow.addView(plusBtn, new LinearLayout.LayoutParams(dp(ui, 40), dp(ui, 36)));
+
+            int[] quickCounts = {1, 3, 5, 10, 99};
+            for (int qc : quickCounts) {
+                TextView qBtn = quickChip(ui, qc == 99 ? "99+" : String.valueOf(qc));
+                qBtn.setOnClickListener(v -> {
+                    selectedCount[0] = qc == 99 ? 100 : qc;
+                    syncUiHolder[0].run();
+                });
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                        0, dp(ui, 32), 1f);
+                lp.leftMargin = dp(ui, 6);
+                stepperRow.addView(qBtn, lp);
+            }
+            body.addView(stepperRow, matchWrap(ui, 8));
+
+            // --- Section 3: One-tap message / seen presets ---
+            body.addView(sectionLabel(ui, L10n.t(ui, "Quick text")), matchWrap(ui, 14));
+            LinearLayout presetRow1 = new LinearLayout(ui);
+            presetRow1.setOrientation(LinearLayout.HORIZONTAL);
+            LinearLayout presetRow2 = new LinearLayout(ui);
+            presetRow2.setOrientation(LinearLayout.HORIZONTAL);
+
+            String[][] presets1 = {
+                    {L10n.t(ui, "Seen"), L10n.t(ui, "Seen"), "", String.valueOf(UNREAD_MODE_READ)},
+                    {L10n.t(ui, "10m"), L10n.t(ui, "Seen 10m ago"), L10n.t(ui, "10m"), String.valueOf(UNREAD_MODE_READ)},
+                    {L10n.t(ui, "30m"), L10n.t(ui, "Seen 30m ago"), L10n.t(ui, "30m"), String.valueOf(UNREAD_MODE_READ)},
+                    {L10n.t(ui, "1h"), L10n.t(ui, "Seen 1h ago"), L10n.t(ui, "1h"), String.valueOf(UNREAD_MODE_READ)},
+            };
+            String[][] presets2 = {
+                    {L10n.t(ui, "2h"), L10n.t(ui, "Seen 2h ago"), L10n.t(ui, "2h"), String.valueOf(UNREAD_MODE_READ)},
+                    {L10n.t(ui, "Yesterday"), L10n.t(ui, "Seen yesterday"), L10n.t(ui, "Yesterday"), String.valueOf(UNREAD_MODE_READ)},
+                    {L10n.t(ui, "New message"), L10n.t(ui, "New message"), L10n.t(ui, "Now"), String.valueOf(UNREAD_MODE_DOT)},
+                    {L10n.t(ui, "Clear"), "", "", String.valueOf(UNREAD_MODE_NORMAL)},
+            };
+
+            List<TextView> presetBtns = new ArrayList<>();
+            List<String> presetTexts = new ArrayList<>();
+            populatePresetRow(ui, presetRow1, presets1, previewInput, timeInput, selectedMode, syncUiHolder, presetBtns, presetTexts);
+            populatePresetRow(ui, presetRow2, presets2, previewInput, timeInput, selectedMode, syncUiHolder, presetBtns, presetTexts);
+            body.addView(presetRow1, matchWrap(ui, 6));
+            body.addView(presetRow2, matchWrap(ui, 6));
+
+            // Compact side-by-side custom inputs.
+            LinearLayout inputRow = new LinearLayout(ui);
+            inputRow.setOrientation(LinearLayout.HORIZONTAL);
+            LinearLayout.LayoutParams msgLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.9f);
+            msgLp.rightMargin = dp(ui, 6);
+            LinearLayout.LayoutParams tmLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            inputRow.addView(previewInput, msgLp);
+            inputRow.addView(timeInput, tmLp);
+            body.addView(inputRow, matchWrap(ui, 8));
+
+            syncUiHolder[0] = () -> {
+                for (int i = 0; i < posValues.length; i++) {
+                    styleSegmentButton(ui, posBtns.get(i), selectedPos[0] == posValues[i]);
+                }
+                if (selectedPos[0] >= 1) {
+                    posStatus.setText(L10n.f(ui, "Position %1$d", selectedPos[0]));
+                } else if (selectedPos[0] == -1) {
+                    posStatus.setText(L10n.t(ui, "Bottom"));
+                } else {
+                    posStatus.setText("");
+                }
+
+                for (int i = 0; i < modeValues.length; i++) {
+                    styleSegmentButton(ui, modeBtns.get(i), selectedMode[0] == modeValues[i]);
+                }
+                stepperRow.setVisibility(selectedMode[0] == UNREAD_MODE_COUNT ? View.VISIBLE : View.GONE);
+                countDisplay.setText(selectedCount[0] > 99 ? "99+" : String.valueOf(selectedCount[0]));
+
+                String curMsg = previewInput.getText().toString().trim();
+                for (int i = 0; i < presetBtns.size(); i++) {
+                    String expected = presetTexts.get(i);
+                    boolean active = !expected.isEmpty() && expected.equals(curMsg);
+                    presetBtns.get(i).setBackground(roundedRect(
+                            active ? UI_ACCENT_SOFT : UI_BG_SURFACE,
+                            dp(ui, 10),
+                            active ? UI_ACCENT : UI_STROKE,
+                            dp(ui, 1)));
+                    presetBtns.get(i).setTextColor(active ? Color.WHITE : UI_TEXT_MUTED);
+                }
+                updatePreview.run();
+            };
+
+            TextWatcher watcher = new TextWatcher() {
+                @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+                @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+                @Override public void afterTextChanged(Editable s) {
+                    syncUiHolder[0].run();
+                }
+            };
+            previewInput.addTextChangedListener(watcher);
+            timeInput.addTextChangedListener(watcher);
+            syncUiHolder[0].run();
+
+            int maxBodyH = Math.round(ui.getResources().getDisplayMetrics().heightPixels * 0.62f);
+            LinearLayout.LayoutParams scrollLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            scroll.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+                if (v.getHeight() > maxBodyH) {
+                    ViewGroup.LayoutParams lp = v.getLayoutParams();
+                    lp.height = maxBodyH;
+                    v.setLayoutParams(lp);
                 }
             });
+            card.addView(scroll, scrollLp);
+
+            // Bottom action buttons.
+            TextView saveBtn = primaryPillButton(ui, L10n.t(ui, "Save"));
+            saveBtn.setOnClickListener(v -> {
+                String preview = previewInput.getText().toString().trim();
+                String time = timeInput.getText().toString().trim();
+                int mode = selectedMode[0];
+                int count = mode == UNREAD_MODE_COUNT ? Math.max(1, selectedCount[0]) : 0;
+                if (saveOverride(convId, selectedPos[0], preview, time, mode, count)) {
+                    Utils.showToastShort(L10n.t(ui, "Local chat updated"));
+                }
+                dialog.dismiss();
+            });
+            card.addView(saveBtn, matchWrap(ui, 14));
+
+            LinearLayout bottomRow = new LinearLayout(ui);
+            bottomRow.setOrientation(LinearLayout.HORIZONTAL);
+            if (existing != null) {
+                TextView resetBtn = secondaryPillButton(ui, L10n.t(ui, "Reset"));
+                resetBtn.setOnClickListener(v -> {
+                    if (clearOverride(convId)) {
+                        Utils.showToastShort(L10n.t(ui, "Restored TikTok's real chat"));
+                    }
+                    dialog.dismiss();
+                });
+                LinearLayout.LayoutParams b1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                b1.rightMargin = dp(ui, 6);
+                bottomRow.addView(resetBtn, b1);
+            }
+            TextView cancelBtn = secondaryPillButton(ui, L10n.t(ui, "Cancel"));
+            cancelBtn.setOnClickListener(v -> dialog.dismiss());
+            LinearLayout.LayoutParams b2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            if (existing != null) b2.leftMargin = dp(ui, 6);
+            bottomRow.addView(cancelBtn, b2);
+            card.addView(bottomRow, matchWrap(ui, 8));
+
+            showDarkDialog(ui, dialog, card);
+        } catch (Throwable t) {
+            Logger.printException(() -> "Local chats: openEditor failed", t);
         }
-        builder.show();
     }
 
-    private static String modeLabel(Context context, int mode) {
-        switch (mode) {
-            case UNREAD_MODE_READ:
-                return L10n.t(context, "Style: seen / read");
-            case UNREAD_MODE_DOT:
-                return L10n.t(context, "Style: unread red dot");
-            case UNREAD_MODE_COUNT:
-                return L10n.t(context, "Style: unread count badge");
-            default:
-                return L10n.t(context, "Style: TikTok default");
+    private static void populatePresetRow(Context ui, LinearLayout row, String[][] defs,
+                                          EditText previewInput, EditText timeInput,
+                                          int[] selectedMode, Runnable[] syncUiHolder,
+                                          List<TextView> btns, List<String> expectedTexts) {
+        for (int i = 0; i < defs.length; i++) {
+            String chipLabel = defs[i][0];
+            String msgVal = defs[i][1];
+            String timeVal = defs[i][2];
+            int modeVal = Integer.parseInt(defs[i][3]);
+            TextView chip = new TextView(ui);
+            chip.setText(chipLabel);
+            chip.setTextSize(12f);
+            chip.setTypeface(Typeface.DEFAULT_BOLD);
+            chip.setGravity(Gravity.CENTER);
+            chip.setSingleLine(true);
+            chip.setEllipsize(TextUtils.TruncateAt.END);
+            chip.setPadding(dp(ui, 4), dp(ui, 8), dp(ui, 4), dp(ui, 8));
+            chip.setOnClickListener(v -> {
+                previewInput.setText(msgVal);
+                previewInput.setSelection(previewInput.getText().length());
+                if (!timeVal.isEmpty() || msgVal.isEmpty()) {
+                    timeInput.setText(timeVal);
+                }
+                selectedMode[0] = modeVal;
+                syncUiHolder[0].run();
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            if (i > 0) lp.leftMargin = dp(ui, 6);
+            row.addView(chip, lp);
+            btns.add(chip);
+            expectedTexts.add(msgVal);
         }
+    }
+
+    // -------------------------------------------------------------------------
+    // Dark card UI factory helpers
+    // -------------------------------------------------------------------------
+
+    private static Dialog createDarkDialog(Context ui) {
+        Dialog dialog = new Dialog(ui);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        return dialog;
+    }
+
+    private static void showDarkDialog(Context ui, Dialog dialog, View content) {
+        dialog.setContentView(content);
+        Window w = dialog.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            w.setGravity(Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+            int width = ui.getResources().getDisplayMetrics().widthPixels - dp(ui, 20);
+            w.setLayout(Math.max(dp(ui, 280), width), ViewGroup.LayoutParams.WRAP_CONTENT);
+            w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+            WindowManager.LayoutParams attrs = w.getAttributes();
+            attrs.y = dp(ui, 12);
+            w.setAttributes(attrs);
+        }
+        dialog.show();
+    }
+
+    private static LinearLayout darkCard(Context ui) {
+        LinearLayout card = new LinearLayout(ui);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(roundedRect(UI_BG_CARD, dp(ui, 22), UI_STROKE, dp(ui, 1)));
+        int pad = dp(ui, 16);
+        card.setPadding(pad, dp(ui, 16), pad, dp(ui, 16));
+        return card;
+    }
+
+    private static LinearLayout dialogHeader(Context ui, String title, String subtitle, Runnable onClose) {
+        LinearLayout header = new LinearLayout(ui);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+
+        LinearLayout titles = new LinearLayout(ui);
+        titles.setOrientation(LinearLayout.VERTICAL);
+        TextView titleTv = new TextView(ui);
+        titleTv.setText(title);
+        titleTv.setTextColor(UI_TEXT_PRIMARY);
+        titleTv.setTextSize(17f);
+        titleTv.setTypeface(Typeface.DEFAULT_BOLD);
+        titleTv.setSingleLine(true);
+        titleTv.setEllipsize(TextUtils.TruncateAt.END);
+        titles.addView(titleTv);
+
+        TextView subTv = new TextView(ui);
+        subTv.setText(subtitle);
+        subTv.setTextColor(UI_TEXT_MUTED);
+        subTv.setTextSize(11.5f);
+        subTv.setSingleLine(true);
+        subTv.setEllipsize(TextUtils.TruncateAt.END);
+        titles.addView(subTv, matchWrap(ui, 2));
+
+        header.addView(titles, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView close = new TextView(ui);
+        close.setText("×");
+        close.setTextColor(UI_TEXT_MUTED);
+        close.setTextSize(20f);
+        close.setGravity(Gravity.CENTER);
+        close.setBackground(roundedRect(UI_BG_SURFACE, dp(ui, 16), 0, 0));
+        close.setOnClickListener(v -> onClose.run());
+        LinearLayout.LayoutParams closeLp = new LinearLayout.LayoutParams(dp(ui, 32), dp(ui, 32));
+        closeLp.leftMargin = dp(ui, 10);
+        header.addView(close, closeLp);
+        return header;
+    }
+
+    private static TextView avatarBadge(Context ui, String name, int sizeDp) {
+        TextView tv = new TextView(ui);
+        String initial = (name != null && !name.trim().isEmpty())
+                ? name.trim().substring(0, 1).toUpperCase(java.util.Locale.getDefault()) : "?";
+        tv.setText(initial);
+        tv.setTextColor(Color.WHITE);
+        tv.setTextSize(sizeDp >= 40 ? 18f : 15f);
+        tv.setTypeface(Typeface.DEFAULT_BOLD);
+        tv.setGravity(Gravity.CENTER);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setShape(GradientDrawable.OVAL);
+        bg.setColor(Color.rgb(0x3A, 0x3A, 0x44));
+        tv.setBackground(bg);
+        int px = dp(ui, sizeDp);
+        tv.setLayoutParams(new LinearLayout.LayoutParams(px, px));
+        return tv;
+    }
+
+    private static LinearLayout segmentedRow(Context ui) {
+        LinearLayout row = new LinearLayout(ui);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setBackground(roundedRect(UI_BG_SURFACE, dp(ui, 12), 0, 0));
+        int p = dp(ui, 3);
+        row.setPadding(p, p, p, p);
+        return row;
+    }
+
+    private static TextView segmentButton(Context ui, String label) {
+        TextView tv = new TextView(ui);
+        tv.setText(label);
+        tv.setTextSize(12.5f);
+        tv.setTypeface(Typeface.DEFAULT_BOLD);
+        tv.setGravity(Gravity.CENTER);
+        tv.setSingleLine(true);
+        tv.setEllipsize(TextUtils.TruncateAt.END);
+        return tv;
+    }
+
+    private static void styleSegmentButton(Context ui, TextView btn, boolean active) {
+        btn.setBackground(active ? roundedRect(UI_ACCENT, dp(ui, 9), 0, 0) : null);
+        btn.setTextColor(active ? Color.WHITE : UI_TEXT_MUTED);
+    }
+
+    private static TextView stepperBtn(Context ui, String label) {
+        TextView tv = new TextView(ui);
+        tv.setText(label);
+        tv.setTextColor(Color.WHITE);
+        tv.setTextSize(18f);
+        tv.setTypeface(Typeface.DEFAULT_BOLD);
+        tv.setGravity(Gravity.CENTER);
+        tv.setBackground(roundedRect(UI_BG_SURFACE_ELEV, dp(ui, 10), 0, 0));
+        return tv;
+    }
+
+    private static TextView quickChip(Context ui, String label) {
+        TextView tv = new TextView(ui);
+        tv.setText(label);
+        tv.setTextColor(UI_TEXT_MUTED);
+        tv.setTextSize(12f);
+        tv.setTypeface(Typeface.DEFAULT_BOLD);
+        tv.setGravity(Gravity.CENTER);
+        tv.setBackground(roundedRect(UI_BG_SURFACE, dp(ui, 10), UI_STROKE, dp(ui, 1)));
+        return tv;
+    }
+
+    private static EditText darkEditText(Context ui, String hint) {
+        EditText et = new EditText(ui);
+        et.setHint(hint);
+        et.setHintTextColor(UI_TEXT_HINT);
+        et.setTextColor(Color.WHITE);
+        et.setTextSize(13.5f);
+        et.setSingleLine(true);
+        et.setBackground(roundedRect(UI_BG_SURFACE, dp(ui, 12), UI_STROKE, dp(ui, 1)));
+        et.setPadding(dp(ui, 12), dp(ui, 9), dp(ui, 12), dp(ui, 9));
+        return et;
+    }
+
+    private static TextView primaryPillButton(Context ui, String label) {
+        TextView tv = new TextView(ui);
+        tv.setText(label);
+        tv.setTextColor(Color.WHITE);
+        tv.setTextSize(14.5f);
+        tv.setTypeface(Typeface.DEFAULT_BOLD);
+        tv.setGravity(Gravity.CENTER);
+        tv.setBackground(roundedRect(UI_ACCENT, dp(ui, 12), 0, 0));
+        tv.setPadding(dp(ui, 14), dp(ui, 11), dp(ui, 14), dp(ui, 11));
+        return tv;
+    }
+
+    private static TextView secondaryPillButton(Context ui, String label) {
+        TextView tv = new TextView(ui);
+        tv.setText(label);
+        tv.setTextColor(UI_TEXT_PRIMARY);
+        tv.setTextSize(13.5f);
+        tv.setTypeface(Typeface.DEFAULT_BOLD);
+        tv.setGravity(Gravity.CENTER);
+        tv.setBackground(roundedRect(UI_BG_SURFACE, dp(ui, 12), UI_STROKE, dp(ui, 1)));
+        tv.setPadding(dp(ui, 12), dp(ui, 10), dp(ui, 12), dp(ui, 10));
+        return tv;
+    }
+
+    private static TextView accentOutlineButton(Context ui, String label) {
+        TextView tv = new TextView(ui);
+        tv.setText(label);
+        tv.setTextColor(Color.WHITE);
+        tv.setTextSize(13.5f);
+        tv.setTypeface(Typeface.DEFAULT_BOLD);
+        tv.setGravity(Gravity.CENTER);
+        tv.setBackground(roundedRect(UI_ACCENT_SOFT, dp(ui, 12), UI_ACCENT, dp(ui, 1)));
+        tv.setPadding(dp(ui, 14), dp(ui, 10), dp(ui, 14), dp(ui, 10));
+        return tv;
+    }
+
+    private static GradientDrawable roundedRect(int fill, int radiusPx, int strokeColor, int strokePx) {
+        GradientDrawable gd = new GradientDrawable();
+        gd.setShape(GradientDrawable.RECTANGLE);
+        gd.setColor(fill);
+        gd.setCornerRadius(radiusPx);
+        if (strokePx > 0 && strokeColor != 0) {
+            gd.setStroke(strokePx, strokeColor);
+        }
+        return gd;
     }
 
     private static TextView sectionLabel(Context context, String text) {
         TextView tv = new TextView(context);
         tv.setText(text);
-        tv.setTextSize(13f);
-        tv.setTypeface(tv.getTypeface(), Typeface.BOLD);
-        tv.setLayoutParams(matchWrap(context, 12));
+        tv.setTextColor(UI_TEXT_MUTED);
+        tv.setTextSize(12f);
+        tv.setTypeface(Typeface.DEFAULT_BOLD);
         return tv;
-    }
-
-    private static LinearLayout chipRow(Context context) {
-        LinearLayout row = new LinearLayout(context);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        return row;
-    }
-
-    private static void addChip(Context context, LinearLayout row, String label, Runnable onClick) {
-        TextView chip = new TextView(context);
-        chip.setText(label);
-        chip.setTextSize(12f);
-        chip.setTypeface(chip.getTypeface(), Typeface.BOLD);
-        chip.setTextColor(Color.WHITE);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(Color.rgb(0x3A, 0x3A, 0x3C));
-        bg.setCornerRadius(dp(context, 14));
-        chip.setBackground(bg);
-        chip.setPadding(dp(context, 12), dp(context, 6), dp(context, 12), dp(context, 6));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        lp.rightMargin = dp(context, 6);
-        chip.setOnClickListener(v -> onClick.run());
-        row.addView(chip, lp);
     }
 
     private static LinearLayout.LayoutParams matchWrap(Context context, int topMarginDp) {

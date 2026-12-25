@@ -4363,3 +4363,17 @@ Style: seen / read	รูปแบบ: อ่านแล้ว
 Style: unread red dot	รูปแบบ: จุดแดงยังไม่อ่าน
 Style: unread count badge	รูปแบบ: ป้ายจำนวนยังไม่อ่าน
 Style: TikTok default	รูปแบบ: ค่าเริ่มต้น TikTok
+Drag to reorder	ลากเพื่อจัดเรียงใหม่
+Reorder chats	จัดเรียงแชท
+Hold ≡ and drag to move	กด ≡ ค้างแล้วลากเพื่อย้าย
+Save order	บันทึกลำดับ
+Chat order saved	บันทึกลำดับแชทแล้ว
+Reset order	รีเซ็ตลำดับ
+Chat order reset	รีเซ็ตลำดับแชทแล้ว
+Custom message or seen text	ข้อความหรือสถานะอ่านแล้ว
+Time	เวลา
+Dot	จุด
+Count	จำนวน
+Quick text	ข้อความด่วน
+30m	30น.
+2h	2ชม.

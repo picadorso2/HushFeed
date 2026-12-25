@@ -3782,3 +3782,17 @@ Style: seen / read,样式: 已读
 Style: unread red dot,样式: 未读红点
 Style: unread count badge,样式: 未读数量角标
 Style: TikTok default,样式: TikTok 默认
+Drag to reorder,拖动排序
+Reorder chats,排序聊天
+Hold ≡ and drag to move,按住 ≡ 拖动移动位置
+Save order,保存顺序
+Chat order saved,聊天顺序已保存
+Reset order,重置顺序
+Chat order reset,聊天顺序已重置
+Custom message or seen text,自定义消息或已读文字
+Time,时间
+Dot,红点
+Count,数字
+Quick text,快捷文字
+30m,30分钟
+2h,2小时
