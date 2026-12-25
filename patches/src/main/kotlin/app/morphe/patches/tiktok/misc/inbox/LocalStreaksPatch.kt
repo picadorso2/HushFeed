@@ -25,11 +25,13 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
@@ -42,6 +44,15 @@ internal const val STREAK_MILESTONE_CONF =
 internal const val TITLE_BAR_CENTER_ASSEM =
     "Lcom/ss/android/ugc/aweme/im/chatroom/common/titlebar/BaseSingleChatTitleBarCenterAssem;"
 internal const val SESSION_INFO = "Lcom/ss/android/ugc/aweme/im/chatroom/api/model/SessionInfo;"
+internal const val TUX_ACTION_SHEET = "Lcom/bytedance/tux/sheet/actionsheet/TuxActionSheet;"
+private const val CONVERSATION = "Lcom/bytedance/im/core/conversation/core/model/Conversation;"
+private const val CONTEXT = "Landroid/content/Context;"
+private const val LIST = "Ljava/util/List;"
+private const val COLLECTIONS = "Ljava/util/Collections;"
+private const val CHAR_SEQUENCE = "Ljava/lang/CharSequence;"
+private const val FUNCTION0 = "Lkotlin/jvm/functions/Function0;"
+private const val FUNCTION1 = "Lkotlin/jvm/functions/Function1;"
+private const val ON_CLICK_LISTENER = "Landroid/view/View\$OnClickListener;"
 private const val STRING = "Ljava/lang/String;"
 private const val OBJECT = "Ljava/lang/Object;"
 private const val VIEW = "Landroid/view/View;"
@@ -116,6 +127,148 @@ internal object StreakMilestoneConfigLoaderFingerprint : Fingerprint(
         } == true
     },
 )
+
+internal object InboxLongPressMenuFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = TUX_ACTION_SHEET,
+    strings = listOf("IMSessionLongPressHelper", "long_press"),
+)
+
+internal data class InboxLongPressMenuShape(
+    val infoType: String,
+    val infoConvField: FieldReference,
+    val convGetId: MethodReference,
+    val popoverInsertIdx: Int,
+    val popoverActivityReg: Int,
+    val popoverListReg: Int,
+    val popoverRowType: String,
+    val popoverRowCtor: MethodReference,
+    val sheetInsertIdx: Int,
+    val sheetActivityReg: Int,
+    val sheetListReg: Int,
+    val sheetRowType: String,
+    val sheetTitleField: FieldReference,
+    val sheetClickField: FieldReference,
+    val sheetIconSetter: MethodReference,
+)
+
+private val POPOVER_ROW_CTOR_PARAMS = listOf(
+    CHAR_SEQUENCE, FUNCTION0, "I", FUNCTION1, "I", FUNCTION1, "I", "Z", "Z", FUNCTION0,
+)
+
+internal fun findInboxLongPressMenuShape(
+    menuMethod: Method,
+    resolveClass: (String) -> ClassDef?,
+): Result<InboxLongPressMenuShape> {
+    val params = menuMethod.parameterTypes.map(CharSequence::toString)
+    if (params.size != 4 || params[2] != LIST || params[3] != VIEW) {
+        return Result.failure(IllegalStateException("unexpected Inbox long-press menu params: $params"))
+    }
+    val infoType = params[1]
+    val infoClass = resolveClass(infoType)
+        ?: return Result.failure(IllegalStateException("Inbox long-press info class $infoType missing"))
+    val infoConvField = infoClass.instanceFields.singleOrNull { it.type == OBJECT }
+        ?: return Result.failure(IllegalStateException("info class $infoType lost its single Object payload field"))
+
+    val convClass = resolveClass(CONVERSATION)
+        ?: return Result.failure(IllegalStateException("Conversation class missing"))
+    val convGetId = convClass.methods.singleOrNull {
+        it.name == "getConversationId" && it.parameterTypes.isEmpty() && it.returnType == STRING
+    } ?: return Result.failure(IllegalStateException("Conversation.getConversationId() missing"))
+
+    val insns = menuMethod.implementation?.instructions?.toList()
+        ?: return Result.failure(IllegalStateException("Inbox long-press menu has no body"))
+
+    // Branch 1: Popover menu (anchorView != null && helper != null).
+    val popoverInsertIdx = insns.indices.singleOrNull { i ->
+        insns[i].opcode == Opcode.INVOKE_STATIC &&
+            insns[i].getReference<MethodReference>()?.let { ref ->
+                ref.definingClass == COLLECTIONS &&
+                    ref.name == "singletonList" &&
+                    ref.parameterTypes.map(CharSequence::toString) == listOf(OBJECT) &&
+                    ref.returnType == LIST
+            } == true
+    } ?: return Result.failure(IllegalStateException("popover Collections.singletonList site not unique"))
+
+    val popoverListReg = (insns[popoverInsertIdx] as FiveRegisterInstruction).registerC
+    val popoverInvokeIdx = (popoverInsertIdx + 1 until minOf(insns.size, popoverInsertIdx + 5))
+        .singleOrNull { i ->
+            insns[i].opcode == Opcode.INVOKE_INTERFACE &&
+                insns[i].getReference<MethodReference>()?.let { ref ->
+                    ref.definingClass.endsWith("IInboxLongPressMenuPopoverHelper;") &&
+                        ref.parameterTypes.size == 3
+                } == true
+        } ?: return Result.failure(IllegalStateException("popover helper invoke not found after singletonList"))
+    val popoverActivityReg = (insns[popoverInvokeIdx] as FiveRegisterInstruction).registerD
+
+    val popoverRowType = (0 until popoverInsertIdx).mapNotNull { i ->
+        insns[i].takeIf { it.opcode == Opcode.NEW_INSTANCE }?.getReference<TypeReference>()?.type
+    }.distinct().singleOrNull { type ->
+        resolveClass(type)?.methods?.any { m ->
+            m.name == "<init>" && m.parameterTypes.map(CharSequence::toString) == POPOVER_ROW_CTOR_PARAMS
+        } == true
+    } ?: return Result.failure(IllegalStateException("popover row class not found"))
+    val popoverRowCtor = resolveClass(popoverRowType)!!.methods.single { m ->
+        m.name == "<init>" && m.parameterTypes.map(CharSequence::toString) == POPOVER_ROW_CTOR_PARAMS
+    }
+
+    // Branch 2: TuxActionSheet fallback.
+    val sheetInsertIdx = (popoverInsertIdx + 1 until insns.size).singleOrNull { i ->
+        insns[i].opcode == Opcode.INVOKE_VIRTUAL &&
+            insns[i].getReference<MethodReference>()?.let { ref ->
+                ref.returnType == "V" && ref.parameterTypes.map(CharSequence::toString) == listOf(LIST)
+            } == true
+    } ?: return Result.failure(IllegalStateException("action sheet list setter not unique"))
+    val sheetListReg = (insns[sheetInsertIdx] as FiveRegisterInstruction).registerD
+
+    val sheetActivityIdx = (sheetInsertIdx + 1 until insns.size).singleOrNull { i ->
+        insns[i].opcode == Opcode.INVOKE_VIRTUAL &&
+            insns[i].getReference<MethodReference>()?.name == "getSupportFragmentManager"
+    } ?: return Result.failure(IllegalStateException("getSupportFragmentManager call not found"))
+    val sheetActivityReg = (insns[sheetActivityIdx] as FiveRegisterInstruction).registerC
+
+    val sheetRowCandidates = (popoverInsertIdx + 1 until sheetInsertIdx).mapNotNull { i ->
+        insns[i].takeIf { it.opcode == Opcode.NEW_INSTANCE }?.getReference<TypeReference>()?.type
+    }.distinct().mapNotNull { type ->
+        val rowCls = resolveClass(type) ?: return@mapNotNull null
+        val superCls = rowCls.superclass?.let(resolveClass) ?: return@mapNotNull null
+        val titleField = superCls.instanceFields.singleOrNull { it.type == STRING } ?: return@mapNotNull null
+        val clickField = superCls.instanceFields.singleOrNull { it.type == ON_CLICK_LISTENER } ?: return@mapNotNull null
+        val iconSetter = rowCls.methods.singleOrNull { m ->
+            !AccessFlags.STATIC.isSet(m.accessFlags) &&
+                m.returnType == "V" &&
+                m.parameterTypes.map(CharSequence::toString) == listOf("I")
+        } ?: return@mapNotNull null
+        Triple(type, Triple(titleField, clickField, iconSetter), rowCls)
+    }
+    val (sheetRowType, sheetMembers, _) = sheetRowCandidates.singleOrNull()
+        ?: return Result.failure(IllegalStateException("action sheet row class not unique (${sheetRowCandidates.size})"))
+    val (sheetTitleField, sheetClickField, sheetIconSetter) = sheetMembers
+
+    if (listOf(popoverActivityReg, popoverListReg, sheetActivityReg, sheetListReg).any { it > 15 }) {
+        return Result.failure(IllegalStateException("unexpected high register in Inbox long-press menu"))
+    }
+
+    return Result.success(
+        InboxLongPressMenuShape(
+            infoType = infoType,
+            infoConvField = infoConvField,
+            convGetId = convGetId,
+            popoverInsertIdx = popoverInsertIdx,
+            popoverActivityReg = popoverActivityReg,
+            popoverListReg = popoverListReg,
+            popoverRowType = popoverRowType,
+            popoverRowCtor = popoverRowCtor,
+            sheetInsertIdx = sheetInsertIdx,
+            sheetActivityReg = sheetActivityReg,
+            sheetListReg = sheetListReg,
+            sheetRowType = sheetRowType,
+            sheetTitleField = sheetTitleField,
+            sheetClickField = sheetClickField,
+            sheetIconSetter = sheetIconSetter,
+        ),
+    )
+}
 
 /**
  * Helper to locate the four StreakData methods and the observer map on TikTok's streak repository
@@ -389,7 +542,7 @@ private fun guardAnalyticsByConvId(method: MutableMethod, convIdParam: String) {
 @Suppress("unused")
 val localStreaksPatch = bytecodePatch(
     name = "Yerel seri düzenleyici",
-    description = "Mevcut seri rozetine dokunarak veya sohbet adına uzun basarak yalnızca bu cihazda görünen özel seri günü ve rozet seviyesi ayarlamanı sağlar. Hiç serisi olmayan sohbetlerde de seri varmış gibi açılabilir; TikTok sunucularına veya analitiklere gönderilmez. Mesaj yazdığın günlerde günde en fazla +1 artar, yazmadığın günlerde sabit kalır.",
+    description = "Gelen Kutusu'nda bir sohbete uzun basarak, mevcut seri rozetine dokunarak veya sohbet adına uzun basarak yalnızca bu cihazda görünen özel seri günü ve rozet seviyesi ayarlamanı sağlar. Hiç serisi olmayan sohbetlerde de seri varmış gibi açılabilir; TikTok sunucularına veya analitiklere gönderilmez. Mesaj yazdığın günlerde günde en fazla +1 artar, yazmadığın günlerde sabit kalır.",
 ) {
     category("Gelen Kutusu")
     dependsOn(settingsPatch, sharedExtensionPatch)
@@ -447,6 +600,11 @@ val localStreaksPatch = bytecodePatch(
                 it.returnType == STREAK_MILESTONE_CONF &&
                 it.parameterTypes.isEmpty()
         } ?: throw PatchException("$STREAK_PATCH_NAME: milestone config getter not found.")
+
+        val longPressMenu = InboxLongPressMenuFingerprint.method
+        val menuShape = findInboxLongPressMenuShape(longPressMenu) { classDefByOrNull(it) }.getOrElse {
+            throw PatchException("$STREAK_PATCH_NAME: ${it.message}")
+        }
 
         // 1. Fill LocalStreaks native bridge stubs (no hardcoded obfuscated names in extension Java).
         val ext = mutableClassDefBy(LOCAL_STREAKS)
@@ -526,6 +684,56 @@ val localStreaksPatch = bytecodePatch(
                 return-object v0
                 :none
                 const/4 v0, 0x0
+                return-object v0
+            """,
+        )
+        ext.replaceStub(
+            "readLongPressConvId", listOf(OBJECT), STRING, 3,
+            """
+                instance-of v0, p0, ${menuShape.infoType}
+                if-eqz v0, :none
+                check-cast p0, ${menuShape.infoType}
+                iget-object v0, p0, ${menuShape.infoConvField}
+                instance-of v1, v0, $CONVERSATION
+                if-eqz v1, :none
+                check-cast v0, $CONVERSATION
+                invoke-virtual { v0 }, ${menuShape.convGetId.descriptor()}
+                move-result-object v0
+                return-object v0
+                :none
+                const/4 v0, 0x0
+                return-object v0
+            """,
+        )
+        ext.replaceStub(
+            "buildPopoverMenuRow", listOf(STRING, "I", OBJECT), OBJECT, 14,
+            """
+                new-instance v0, ${menuShape.popoverRowType}
+                move-object v1, p0
+                check-cast p2, $FUNCTION0
+                move-object v2, p2
+                move v3, p1
+                const/4 v4, 0x0
+                const/4 v5, 0x0
+                const/4 v6, 0x0
+                const/4 v7, 0x0
+                const/4 v8, 0x1
+                const/4 v9, 0x1
+                const/4 v10, 0x0
+                invoke-direct/range { v0 .. v10 }, ${menuShape.popoverRowCtor.descriptor()}
+                return-object v0
+            """,
+        )
+        ext.replaceStub(
+            "buildActionSheetMenuRow", listOf(STRING, "I", ON_CLICK_LISTENER), OBJECT, 4,
+            """
+                new-instance v0, ${menuShape.sheetRowType}
+                invoke-direct { v0 }, ${menuShape.sheetRowType}-><init>()V
+                iput-object p0, v0, ${menuShape.sheetTitleField}
+                iput-object p2, v0, ${menuShape.sheetClickField}
+                if-lez p1, :no_icon
+                invoke-virtual { v0, p1 }, ${menuShape.sheetIconSetter.descriptor()}
+                :no_icon
                 return-object v0
             """,
         )
@@ -631,6 +839,21 @@ val localStreaksPatch = bytecodePatch(
                 iget-object v0, p0, $titleField
                 invoke-static { p0, v0 }, $LOCAL_STREAKS->attachTitleBar($OBJECT$VIEW)V
             """,
+        )
+
+        // 7. Add "Edit local streak" directly to the Inbox chat row long-press menu (popover & sheet).
+        // Insert bottom-to-top so earlier instruction indices stay valid.
+        longPressMenu.addInstructionsAtControlFlowLabel(
+            menuShape.sheetInsertIdx,
+            "invoke-static { v${menuShape.sheetActivityReg}, v${menuShape.sheetListReg} }, $LOCAL_STREAKS->appendActionSheetRow($CONTEXT$LIST)V",
+        )
+        longPressMenu.addInstructionsAtControlFlowLabel(
+            menuShape.popoverInsertIdx,
+            "invoke-static { v${menuShape.popoverActivityReg}, v${menuShape.popoverListReg} }, $LOCAL_STREAKS->appendPopoverRow($CONTEXT$LIST)V",
+        )
+        longPressMenu.addInstructions(
+            0,
+            "invoke-static/range { p1 .. p1 }, $LOCAL_STREAKS->captureLongPress($OBJECT)V",
         )
 
         SettingsStatusLoadFingerprint.method.addInstruction(

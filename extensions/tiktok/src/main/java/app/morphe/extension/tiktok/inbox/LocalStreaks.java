@@ -29,6 +29,7 @@ import java.io.File;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -44,6 +45,8 @@ import java.util.TimeZone;
 import java.util.TreeSet;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceType;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.Setting;
@@ -80,14 +83,18 @@ public final class LocalStreaks {
     private static final long MILESTONE_CACHE_TTL_MS = 10L * 60L * 1000L;
     private static final int MAX_CONTACTS_LIST = 300;
     private static final String STREAK_DATA_CLASS = "com.ss.android.ugc.aweme.im.streak.api.StreakData";
+    private static final String FIRE_ICON_NAME = "icon_fire";
 
     private static final Object LOCK = new Object();
     private static final ThreadLocal<Boolean> BYPASS_CLICK = new ThreadLocal<>();
+    private static final ThreadLocal<String> PENDING_LONG_PRESS_CONV_ID = new ThreadLocal<>();
 
     private static String cachedRawJson;
     private static Map<String, Map<String, Entry>> cache = new HashMap<>();
     private static volatile int[] cachedMilestoneLevels;
     private static volatile long milestoneCachedAtMs;
+    private static volatile int cachedFireIcon = -1;
+    private static volatile Object cachedKotlinUnit;
 
     // Test hooks; untouched in production.
     static volatile Clock clock = new SystemClock();
@@ -439,6 +446,21 @@ public final class LocalStreaks {
         return null;
     }
 
+    /** Reads the conversation id from TikTok's Inbox long-press info object, or null. */
+    static String readLongPressConvId(Object info) {
+        return null;
+    }
+
+    /** Builds a TikTok Inbox long-press popover row carrying a Kotlin Function0 click handler. */
+    static Object buildPopoverMenuRow(String title, int iconRes, Object onClickFn0) {
+        return null;
+    }
+
+    /** Builds a TikTok Inbox long-press TuxActionSheet row carrying an Android click listener. */
+    static Object buildActionSheetMenuRow(String title, int iconRes, View.OnClickListener listener) {
+        return null;
+    }
+
     // -------------------------------------------------------------------------
     // Public state & runtime hooks
     // -------------------------------------------------------------------------
@@ -652,6 +674,130 @@ public final class LocalStreaks {
         } catch (Throwable t) {
             Logger.printException(() -> "Local streaks: attachTitleBar failed", t);
         }
+    }
+
+    /** Seam for JVM unit tests covering Inbox long-press menu row creation. */
+    interface MenuRows {
+        String convId(Object info);
+        int icon();
+        Object popoverRow(String title, int iconRes, Object onClickFn0);
+        Object sheetRow(String title, int iconRes, View.OnClickListener listener);
+    }
+
+    static volatile MenuRows menuRowsForTests;
+
+    /**
+     * Captures the conversation id at entry to TikTok's Inbox long-press menu builder because the
+     * method reuses its {@code info} parameter register while populating popover rows.
+     */
+    public static void captureLongPress(Object info) {
+        try {
+            if (!enabled() || info == null) {
+                PENDING_LONG_PRESS_CONV_ID.remove();
+                return;
+            }
+            MenuRows factory = menuRowsForTests;
+            String convId = factory != null ? factory.convId(info) : readLongPressConvId(info);
+            if (convId == null || convId.isEmpty()) {
+                PENDING_LONG_PRESS_CONV_ID.remove();
+            } else {
+                PENDING_LONG_PRESS_CONV_ID.set(convId);
+            }
+        } catch (Throwable t) {
+            PENDING_LONG_PRESS_CONV_ID.remove();
+            Logger.printException(() -> "Local streaks: captureLongPress failed", t);
+        }
+    }
+
+    /** Appends "Edit local streak" to TikTok's Inbox long-press popover row list. */
+    @SuppressWarnings("unchecked")
+    public static void appendPopoverRow(Context context, List<?> rows) {
+        String convId = takePendingLongPressConvId();
+        try {
+            if (!enabled() || context == null || rows == null || convId == null || convId.isEmpty()) return;
+            Class<?> function0 = Class.forName("kotlin.jvm.functions.Function0", false,
+                    LocalStreaks.class.getClassLoader());
+            Object unit = kotlinUnit(function0.getClassLoader());
+            Object click = function0Click(function0, unit, () ->
+                    Utils.runOnMainThread(() -> openEditor(context, convId, null, null)));
+            String title = L10n.t(context, "Edit local streak");
+            MenuRows factory = menuRowsForTests;
+            int icon = factory != null ? factory.icon() : fireIcon();
+            Object row = factory != null
+                    ? factory.popoverRow(title, icon, click)
+                    : buildPopoverMenuRow(title, icon, click);
+            if (row != null) ((List<Object>) rows).add(row);
+        } catch (Throwable t) {
+            Logger.printException(() -> "Local streaks: appendPopoverRow failed", t);
+        }
+    }
+
+    /** Appends "Edit local streak" to TikTok's Inbox long-press TuxActionSheet row list. */
+    @SuppressWarnings("unchecked")
+    public static void appendActionSheetRow(Context context, List<?> rows) {
+        String convId = takePendingLongPressConvId();
+        try {
+            if (!enabled() || context == null || rows == null || convId == null || convId.isEmpty()) return;
+            View.OnClickListener click = v ->
+                    Utils.runOnMainThread(() -> openEditor(context, convId, null, null));
+            String title = L10n.t(context, "Edit local streak");
+            MenuRows factory = menuRowsForTests;
+            int icon = factory != null ? factory.icon() : fireIcon();
+            Object row = factory != null
+                    ? factory.sheetRow(title, icon, click)
+                    : buildActionSheetMenuRow(title, icon, click);
+            if (row != null) ((List<Object>) rows).add(row);
+        } catch (Throwable t) {
+            Logger.printException(() -> "Local streaks: appendActionSheetRow failed", t);
+        }
+    }
+
+    private static String takePendingLongPressConvId() {
+        String convId = PENDING_LONG_PRESS_CONV_ID.get();
+        PENDING_LONG_PRESS_CONV_ID.remove();
+        return convId;
+    }
+
+    private static int fireIcon() {
+        int id = cachedFireIcon;
+        if (id > 0) return id;
+        try {
+            id = Math.max(0, ResourceUtils.getIdentifier(ResourceType.RAW, FIRE_ICON_NAME));
+            if (id > 0) cachedFireIcon = id;
+            return id;
+        } catch (Throwable ignored) {
+            return 0;
+        }
+    }
+
+    private static Object kotlinUnit(ClassLoader loader) {
+        Object unit = cachedKotlinUnit;
+        if (unit != null) return unit;
+        try {
+            unit = Class.forName("kotlin.Unit", false, loader).getField("INSTANCE").get(null);
+            cachedKotlinUnit = unit;
+            return unit;
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    static Object function0Click(Class<?> function0, Object unit, Runnable action) {
+        return Proxy.newProxyInstance(function0.getClassLoader(), new Class<?>[]{function0}, (proxy, method, args) -> {
+            switch (method.getName()) {
+                case "invoke":
+                    action.run();
+                    return unit;
+                case "toString":
+                    return "LocalStreaksEdit";
+                case "hashCode":
+                    return System.identityHashCode(proxy);
+                case "equals":
+                    return args != null && args.length == 1 && proxy == args[0];
+                default:
+                    throw new IllegalStateException("Unexpected local streak menu callback " + method.getName());
+            }
+        });
     }
 
     // -------------------------------------------------------------------------
@@ -1225,6 +1371,9 @@ public final class LocalStreaks {
         milestoneLevelsForTests = null;
         clock = new SystemClock();
         BYPASS_CLICK.remove();
+        PENDING_LONG_PRESS_CONV_ID.remove();
+        menuRowsForTests = null;
+        cachedFireIcon = -1;
         StreakDataAccess.resetForTests();
     }
 }

@@ -234,6 +234,65 @@ public class LocalStreaksTest {
         assertSame(real, LocalStreaks.apply(CONV_DM, real));
     }
 
+    @Test
+    public void longPressMenuAppendsPopoverAndSheetRowsAndClearsPendingId() throws Exception {
+        java.util.ArrayList<Object> popoverRows = new java.util.ArrayList<>();
+        java.util.ArrayList<Object> sheetRows = new java.util.ArrayList<>();
+        java.util.concurrent.atomic.AtomicInteger popoverClicks = new java.util.concurrent.atomic.AtomicInteger();
+        java.util.concurrent.atomic.AtomicReference<String> seenTitle = new java.util.concurrent.atomic.AtomicReference<>();
+        java.util.concurrent.atomic.AtomicInteger seenIcon = new java.util.concurrent.atomic.AtomicInteger();
+
+        LocalStreaks.menuRowsForTests = new LocalStreaks.MenuRows() {
+            @Override public String convId(Object info) { return info instanceof String ? (String) info : null; }
+            @Override public int icon() { return 42; }
+            @Override public Object popoverRow(String title, int iconRes, Object onClickFn0) {
+                seenTitle.set(title);
+                seenIcon.set(iconRes);
+                return onClickFn0;
+            }
+            @Override public Object sheetRow(String title, int iconRes, android.view.View.OnClickListener listener) {
+                seenTitle.set(title);
+                seenIcon.set(iconRes);
+                return listener;
+            }
+        };
+
+        // Disabled -> no row added.
+        Settings.LOCAL_STREAKS.save(false);
+        LocalStreaks.captureLongPress(CONV_ZERO);
+        LocalStreaks.appendPopoverRow(RuntimeEnvironment.getApplication(), popoverRows);
+        assertTrue(popoverRows.isEmpty());
+
+        // Enabled -> popover row added and consumed (second call without capture adds nothing).
+        Settings.LOCAL_STREAKS.save(true);
+        LocalStreaks.captureLongPress(CONV_ZERO);
+        LocalStreaks.appendPopoverRow(RuntimeEnvironment.getApplication(), popoverRows);
+        assertEquals(1, popoverRows.size());
+        assertEquals("Edit local streak", seenTitle.get());
+        assertEquals(42, seenIcon.get());
+        LocalStreaks.appendPopoverRow(RuntimeEnvironment.getApplication(), popoverRows);
+        assertEquals(1, popoverRows.size());
+
+        // Action sheet row added and carries a non-null OnClickListener.
+        LocalStreaks.captureLongPress(CONV_GROUP);
+        LocalStreaks.appendActionSheetRow(RuntimeEnvironment.getApplication(), sheetRows);
+        assertEquals(1, sheetRows.size());
+        assertTrue(sheetRows.get(0) instanceof android.view.View.OnClickListener);
+        LocalStreaks.appendActionSheetRow(RuntimeEnvironment.getApplication(), sheetRows);
+        assertEquals(1, sheetRows.size());
+
+        // Function0 proxy invokes action and returns unit token.
+        Object unit = new Object();
+        Runnable run = popoverClicks::incrementAndGet;
+        Object fn0 = LocalStreaks.function0Click(DummyFunction0.class, unit, run);
+        assertSame(unit, ((DummyFunction0) fn0).invoke());
+        assertEquals(1, popoverClicks.get());
+    }
+
+    public interface DummyFunction0 {
+        Object invoke();
+    }
+
     private static int fieldInt(Object target, String name) {
         try {
             Field f = target.getClass().getDeclaredField(name);

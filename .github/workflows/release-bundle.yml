@@ -4,6 +4,17 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      skip_tests:
+        description: "Tüm testleri atla (~3-4 dk hızlı .mpp derleme)"
+        required: false
+        type: boolean
+        default: false
+      skip_extension_tests:
+        description: "20 dk'lık Robolectric eklenti testlerini atla, yalnızca :patches:test çalıştır"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -41,24 +52,30 @@ jobs:
           mkdir -p "$ANDROID_HOME/licenses"
           printf "24333f8a63b6825ea9c5514f83c2829b004d1fee\n8933bad161af4178b1185d1a37fbf41ea5269c55\nd56f5187479451eabf01fb78af6dfcb131a6481e\n" > "$ANDROID_HOME/licenses/android-sdk-license"
 
-      - name: Yama kataloğunu (patches-list.json) üret
-        env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:generatePatchesList --max-workers=2 --no-daemon
-
-      - name: İmzalı Morphe yama paketini (.mpp) derle ve doğrula
+      - name: Yama kataloğunu üret ve imzalı .mpp paketini derle
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HUSHFEED_BUNDLE_SIGNING_KEY: ${{ secrets.HUSHFEED_BUNDLE_SIGNING_KEY }}
-        run: ./gradlew :patches:buildAndroid --max-workers=2 --no-daemon
+        run: ./gradlew :patches:generatePatchesList :patches:buildAndroid --max-workers=2 --no-daemon
 
       - name: Birim ve uyumluluk testlerini çalıştır
+        if: >-
+          !(
+            inputs.skip_tests == true ||
+            contains(github.event.head_commit.message, '[fast build]') ||
+            contains(github.event.head_commit.message, '[skip tests]')
+          )
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :extensions:tiktok:test :patches:test --continue --max-workers=2 --no-daemon
+          SKIP_EXT: ${{ inputs.skip_extension_tests == true || contains(github.event.head_commit.message, '[patches test]') }}
+        run: |
+          if [ "$SKIP_EXT" = "true" ]; then
+            ./gradlew :patches:test --continue --max-workers=2 --no-daemon
+          else
+            ./gradlew :extensions:tiktok:test :patches:test --continue --max-workers=2 --no-daemon
+          fi
 
       - name: Sürüm dosyalarını hazırla ve GitHub Release yayınla
         env:

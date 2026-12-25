@@ -85,6 +85,15 @@ class LocalStreaksAnchorsTest {
                 cls.methods.filter { StreakMilestoneConfigLoaderFingerprint.takes(it, cls) }.map { cls to it }
             }
             assertEquals("$version: StreakMilestoneConfigLoaderFingerprint matches", 1, loaders.size)
+
+            val longPressMenus = classes.flatMap { cls ->
+                cls.methods.filter { InboxLongPressMenuFingerprint.takes(it, cls) }.map { cls to it }
+            }
+            assertEquals("$version: InboxLongPressMenuFingerprint matches", 1, longPressMenus.size)
+            val (_, longPressMenu) = longPressMenus.single()
+            findInboxLongPressMenuShape(longPressMenu) { byType[it] }.getOrElse {
+                throw AssertionError("$version: inboxLongPressMenu: ${it.message}")
+            }
         }
     }
 }
