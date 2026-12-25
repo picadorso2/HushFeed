@@ -1,5 +1,5 @@
 {
-  "version": "v0.88.3",
+  "version": "v0.88.4",
   "appNames": {
     "com.zhiliaoapp.musically": "TikTok",
     "com.zhiliaoapp.musically.go": "TikTok Lite"
@@ -1376,7 +1376,7 @@
     },
     {
       "name": "Akış videolarını sessize al",
-      "description": "Telefonun ses seviyesini değiştirmeden akış videolarının sesini kapatır, böylece başka bir uygulamadan gelen müzik çalmaya devam eder. Ayrıca videolara sessize alma düğmesi ekleyebilir veya bir video başlayana ve sen çıkana kadar diğer uygulamaların çalmasına izin verebilirsin. Başlangıçta kapalıdır. Hushfeed ayarları > Oynatma bölümünden açabilirsin.",
+      "description": "Telefonun ses seviyesini değiştirmeden akış videolarının sesini kapatır, ayrıca YouTube mini penceresi ve müzik gibi diğer uygulamaların ses odağını kaybetmesini tamamen engelleyebilir (varsayılan açık: Diğer uygulamaları duraklatma). Hushfeed ayarları > Oynatma bölümünden yönetebilirsin.",
       "category": "Oynatma",
       "use": true,
       "dependencies": [
@@ -1447,6 +1447,15 @@
           "required": false,
           "type": "kotlin.Boolean",
           "default": false,
+          "values": null
+        },
+        {
+          "key": "never_take_audio_focus",
+          "title": "Varsayılan: Diğer uygulamaları duraklatma",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
           "values": null
         },
         {
