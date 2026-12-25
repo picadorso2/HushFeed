@@ -717,8 +717,8 @@ val localStreaksPatch = bytecodePatch(
                 const/4 v5, 0x0
                 const/4 v6, 0x0
                 const/4 v7, 0x0
-                const/4 v8, 0x0
-                const/4 v9, 0x0
+                const/4 v8, 0x1
+                const/4 v9, 0x1
                 const/4 v10, 0x0
                 invoke-direct/range { v0 .. v10 }, ${menuShape.popoverRowCtor.descriptor()}
                 return-object v0
