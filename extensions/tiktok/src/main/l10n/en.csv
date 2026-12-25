@@ -1824,6 +1824,7 @@ Network error. %1$d removed.,Network error. %1$d removed.
 Network error. %1$d unfollowed.,Network error. %1$d unfollowed.
 Network proxy,Network proxy
 Never from these countries,Never from these countries
+Never pause other apps,Never pause other apps
 New comment emoji,New comment emoji
 New device identity,New device identity
 New followers: %1$s,New followers: %1$s
@@ -2968,6 +2969,7 @@ Stops TikTok from reading your phone's motion and compass sensors. Apps can use 
 "Stops TikTok from reporting the videos you watch, so they don't get added to Watch history in Activity center. Your views won't count and For You learns less. Likes, follows and searches are still seen.","Stops TikTok from reporting the videos you watch, so they don't get added to Watch history in Activity center. Your views won't count and For You learns less. Likes, follows and searches are still seen."
 "Stops TikTok from sending usage reports, ad tracking and crash reports. TikTok's own diagnostic tools go quiet too. The settings TikTok downloads to check its own requests still come through.","Stops TikTok from sending usage reports, ad tracking and crash reports. TikTok's own diagnostic tools go quiet too. The settings TikTok downloads to check its own requests still come through."
 "Stops TikTok from slowing your screen to match each video's frame rate. On a 90 or 120 Hz phone, that request makes the whole app, scrolling too, run slower.","Stops TikTok from slowing your screen to match each video's frame rate. On a 90 or 120 Hz phone, that request makes the whole app, scrolling too, run slower."
+"Stops TikTok from taking audio focus when opening the app or switching menus, so YouTube mini-player and music keep playing. Turn off if you want TikTok to pause other apps automatically.","Stops TikTok from taking audio focus when opening the app or switching menus, so YouTube mini-player and music keep playing. Turn off if you want TikTok to pause other apps automatically."
 "Stops TikTok from turning your screen brighter while you film, edit or post a video. The front flash still turns the screen white, but at your own brightness.","Stops TikTok from turning your screen brighter while you film, edit or post a video. The front flash still turns the screen white, but at your own brightness."
 Stops TikTok telling people you've read their messages. Your own unread badges still clear as usual.,Stops TikTok telling people you've read their messages. Your own unread badges still clear as usual.
 "Stops the bedtime wind-down, the breathing exercise and the daily limit screen TikTok puts over the feed. Works only on accounts TikTok knows belong to adults. Teen accounts, and ones a parent links with Family Pairing, keep them. With Leave when TikTok says time is up on, the daily limit screen still shows so that switch can work.","Stops the bedtime wind-down, the breathing exercise and the daily limit screen TikTok puts over the feed. Works only on accounts TikTok knows belong to adults. Teen accounts, and ones a parent links with Family Pairing, keep them. With Leave when TikTok says time is up on, the daily limit screen still shows so that switch can work."

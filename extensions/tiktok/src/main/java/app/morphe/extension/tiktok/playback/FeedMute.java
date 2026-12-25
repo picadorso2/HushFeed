@@ -636,6 +636,11 @@ public final class FeedMute {
         }
     }
 
+    /** True when TikTok must not steal audio focus from other apps (YouTube PiP, music, etc.). Any thread. */
+    public static boolean blockAllAudioFocus() {
+        return SettingsStatus.feedMuteEnabled && Settings.NEVER_TAKE_AUDIO_FOCUS.get();
+    }
+
     /** SimAudioFocusManager's per-session request. True turns it down. Any thread. */
     public static boolean holdSessionFocus(Object helper) {
         if (helper == null || !SettingsStatus.feedMuteEnabled) return false;

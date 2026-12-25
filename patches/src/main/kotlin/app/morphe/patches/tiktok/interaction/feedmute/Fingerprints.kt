@@ -76,3 +76,33 @@ internal object SimAudioSessionAbandonFingerprint : Fingerprint(
         } == true
     },
 )
+
+private const val AUDIO_MANAGER = "Landroid/media/AudioManager;"
+private const val AUDIO_FOCUS_REQUEST = "Landroid/media/AudioFocusRequest;"
+private const val AUDIO_FOCUS_LISTENER = "Landroid/media/AudioManager\$OnAudioFocusChangeListener;"
+
+private fun callsRequestAudioFocus(method: com.android.tools.smali.dexlib2.iface.Method): Boolean =
+    method.implementation?.instructions?.any {
+        it.opcode == Opcode.INVOKE_VIRTUAL &&
+            (it as? ReferenceInstruction)?.reference?.let { ref ->
+                ref is com.android.tools.smali.dexlib2.iface.reference.MethodReference &&
+                    ref.definingClass == AUDIO_MANAGER &&
+                    ref.name == "requestAudioFocus"
+            } == true
+    } == true
+
+/** TikTok's centralized API 26+ wrapper calling AudioManager.requestAudioFocus(AudioFocusRequest). */
+internal object RequestAudioFocusNewFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "I",
+    parameters = listOf(AUDIO_MANAGER, AUDIO_FOCUS_REQUEST),
+    custom = { method, _ -> callsRequestAudioFocus(method) },
+)
+
+/** TikTok's centralized legacy wrapper calling AudioManager.requestAudioFocus(listener, stream, hint). */
+internal object RequestAudioFocusLegacyFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "I",
+    parameters = listOf(AUDIO_MANAGER, AUDIO_FOCUS_LISTENER, "I", "I"),
+    custom = { method, _ -> callsRequestAudioFocus(method) },
+)

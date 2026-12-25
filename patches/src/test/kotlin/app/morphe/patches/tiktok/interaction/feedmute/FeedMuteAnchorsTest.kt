@@ -45,6 +45,10 @@ class FeedMuteAnchorsTest {
             val abandon = single(SimAudioSessionAbandonFingerprint, "SimAudioSessionAbandonFingerprint")
             val request = single(SimAudioFocusRequestFingerprint, "SimAudioFocusRequestFingerprint")
             val controllerPlay = single(PlayerPlayFingerprint, "PlayerPlayFingerprint")
+            val focusNew = single(RequestAudioFocusNewFingerprint, "RequestAudioFocusNewFingerprint")
+            val focusLegacy = single(RequestAudioFocusLegacyFingerprint, "RequestAudioFocusLegacyFingerprint")
+            assertTrue("$version: RequestAudioFocusNew has no local", focusNew.implementation!!.registerCount - 2 >= 1)
+            assertTrue("$version: RequestAudioFocusLegacy has no local", focusLegacy.implementation!!.registerCount - 4 >= 1)
             assertEquals("$version: the controller play's Aweme register", 1, controllerPlay.awemeParameterRegister())
 
             val first = play.implementation!!.instructions.first()

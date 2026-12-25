@@ -137,6 +137,7 @@
       "feed_mute_button",
       "feed_mute_button_position",
       "focus_waits_for_video",
+      "never_take_audio_focus",
       "video_button_size",
       "video_buttons_over_rail"
     ],
@@ -4766,6 +4767,12 @@
       "key": "network_proxy_user",
       "type": "string",
       "default": ""
+    },
+    "never_take_audio_focus": {
+      "field": "NEVER_TAKE_AUDIO_FOCUS",
+      "key": "never_take_audio_focus",
+      "type": "boolean",
+      "default": true
     },
     "no_resume_on_foreground": {
       "field": "NO_RESUME_ON_FOREGROUND",

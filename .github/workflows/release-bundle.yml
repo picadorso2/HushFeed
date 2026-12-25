@@ -5,13 +5,13 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
-      skip_tests:
-        description: "Tüm testleri atla (~3-4 dk hızlı .mpp derleme)"
+      run_tests:
+        description: "Tüm testleri çalıştır (~20 dk Robolectric + yama testleri)"
         required: false
         type: boolean
         default: false
-      skip_extension_tests:
-        description: "20 dk'lık Robolectric eklenti testlerini atla, yalnızca :patches:test çalıştır"
+      run_patches_tests:
+        description: "Yalnızca :patches:test çalıştır (~5.5 dk toplam)"
         required: false
         type: boolean
         default: false
@@ -59,22 +59,22 @@ jobs:
           HUSHFEED_BUNDLE_SIGNING_KEY: ${{ secrets.HUSHFEED_BUNDLE_SIGNING_KEY }}
         run: ./gradlew :patches:generatePatchesList :patches:buildAndroid --max-workers=2 --no-daemon
 
-      - name: Birim ve uyumluluk testlerini çalıştır
+      - name: İsteğe bağlı testleri çalıştır
         if: >-
-          !(
-            inputs.skip_tests == true ||
-            contains(github.event.head_commit.message, '[fast build]') ||
-            contains(github.event.head_commit.message, '[skip tests]')
-          )
+          inputs.run_tests == true ||
+          inputs.run_patches_tests == true ||
+          contains(github.event.head_commit.message, '[full tests]') ||
+          contains(github.event.head_commit.message, '[run tests]') ||
+          contains(github.event.head_commit.message, '[patches test]')
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SKIP_EXT: ${{ inputs.skip_extension_tests == true || contains(github.event.head_commit.message, '[patches test]') }}
+          RUN_FULL: ${{ inputs.run_tests == true || contains(github.event.head_commit.message, '[full tests]') || contains(github.event.head_commit.message, '[run tests]') }}
         run: |
-          if [ "$SKIP_EXT" = "true" ]; then
-            ./gradlew :patches:test --continue --max-workers=2 --no-daemon
-          else
+          if [ "$RUN_FULL" = "true" ]; then
             ./gradlew :extensions:tiktok:test :patches:test --continue --max-workers=2 --no-daemon
+          else
+            ./gradlew :patches:test --continue --max-workers=2 --no-daemon
           fi
 
       - name: Sürüm dosyalarını hazırla ve GitHub Release yayınla

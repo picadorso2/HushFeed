@@ -1674,6 +1674,8 @@ public class Settings extends BaseSettings {
             Setting.parent(HOLD_SAVE_TO_DOWNLOAD));
     /** TikTok's audio focus waits for a video to play, so opening the app or a chat leaves other apps' music alone (#283). */
     public static final BooleanSetting FOCUS_WAITS_FOR_VIDEO = new BooleanSetting("focus_waits_for_video", FALSE);
+    /** Blocks TikTok's centralized AudioManager.requestAudioFocus calls so PiP/music apps never pause on menu switches. */
+    public static final BooleanSetting NEVER_TAKE_AUDIO_FOCUS = new BooleanSetting("never_take_audio_focus", TRUE);
     public static final BooleanSetting HIDE_FEED_CAPTION = new BooleanSetting("hide_feed_caption", FALSE);
     /** Native description and creator name, independently of spoken subtitles. Zero keeps TikTok's size. */
     public static final IntegerSetting FEED_DESCRIPTION_TEXT_SIZE =

@@ -1007,6 +1007,21 @@ public class FeedMuteTest {
         return engine.toString();
     }
 
+    @Test public void neverTakeAudioFocusFollowsSettingAndPatchFlag() {
+        try {
+            Settings.NEVER_TAKE_AUDIO_FOCUS.resetToDefault();
+            assertTrue("default should protect PiP/music apps", FeedMute.blockAllAudioFocus());
+            Settings.NEVER_TAKE_AUDIO_FOCUS.save(false);
+            assertFalse(FeedMute.blockAllAudioFocus());
+            Settings.NEVER_TAKE_AUDIO_FOCUS.save(true);
+            SettingsStatus.feedMuteEnabled = false;
+            assertFalse(FeedMute.blockAllAudioFocus());
+        } finally {
+            SettingsStatus.feedMuteEnabled = true;
+            Settings.NEVER_TAKE_AUDIO_FOCUS.resetToDefault();
+        }
+    }
+
     private static Aweme video(String id) {
         return aweme(id, 0, false, 0);
     }

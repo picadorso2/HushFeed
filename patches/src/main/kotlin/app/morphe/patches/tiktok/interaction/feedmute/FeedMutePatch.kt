@@ -344,7 +344,7 @@ internal fun resolveFeedMuteMembers(
 @Suppress("unused")
 val feedMutePatch = bytecodePatch(
     name = "Akış videolarını sessize al",
-    description = "Telefonun ses seviyesini değiştirmeden akış videolarının sesini kapatır, böylece başka bir uygulamadan gelen müzik çalmaya devam eder. Ayrıca videolara sessize alma düğmesi ekleyebilir veya bir video başlayana ve sen çıkana kadar diğer uygulamaların çalmasına izin verebilirsin. Başlangıçta kapalıdır. Hushfeed ayarları > Oynatma bölümünden açabilirsin.",
+    description = "Telefonun ses seviyesini değiştirmeden akış videolarının sesini kapatır, ayrıca YouTube mini penceresi ve müzik gibi diğer uygulamaların ses odağını kaybetmesini tamamen engelleyebilir (varsayılan açık: Diğer uygulamaları duraklatma). Hushfeed ayarları > Oynatma bölümünden yönetebilirsin.",
 ) {
     category("Oynatma")
     dependsOn(settingsPatch, sharedExtensionPatch, blockAuthorPatch)
@@ -399,6 +399,19 @@ val feedMutePatch = bytecodePatch(
         requirePublic("${page.helper}->${page.request.name}(Context)", page.request.accessFlags)
         requirePublic("${page.helper}->${page.abandon.name}(Context)", page.abandon.accessFlags)
         page.request.guardAtEntry(PATCH, "invoke-static/range { p0 .. p0 }, $FEED_MUTE->holdPageFocus(Ljava/lang/Object;)Z", "return-void")
+
+        // Universal guard on TikTok's two centralized AudioManager.requestAudioFocus wrappers so
+        // YouTube PiP / music never pauses on launch or menu/tab switches while the toggle is on.
+        RequestAudioFocusNewFingerprint.method.guardAtEntry(
+            PATCH,
+            "invoke-static {}, $FEED_MUTE->blockAllAudioFocus()Z",
+            "const/4 v0, 0x1\nreturn v0",
+        )
+        RequestAudioFocusLegacyFingerprint.method.guardAtEntry(
+            PATCH,
+            "invoke-static {}, $FEED_MUTE->blockAllAudioFocus()Z",
+            "const/4 v0, 0x1\nreturn v0",
+        )
 
         installFeedMuteBridges(members, page.helper, page.request.name, page.abandon.name)
     }

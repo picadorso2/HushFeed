@@ -240,6 +240,7 @@
   "fit_video_to_screen": "Videoyu ekrana sığdır",
   "floating_bottom_bar": "Yüzen alt çubuk",
   "focus_waits_for_video": "Bir video başlayana kadar diğer uygulamalar çalmaya devam etsin",
+  "never_take_audio_focus": "Diğer uygulamaları duraklatma",
   "fold_long_comments": "Uzun yorumları katla",
   "fold_long_comments_lines": "Katlama sınırı",
   "foldable_split_view": "Yorumlar videonun yanında",

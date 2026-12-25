@@ -507,6 +507,11 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                     "Opening TikTok or your messages no longer pauses music from another app. "
                             + "TikTok takes the sound while a video plays and gives it back when you leave the video.",
                     Settings.FOCUS_WAITS_FOR_VIDEO));
+            addPreference(new TogglePreference(context, "Never pause other apps",
+                    "Stops TikTok from taking audio focus when opening the app or switching menus, "
+                            + "so YouTube mini-player and music keep playing. Turn off if you want TikTok "
+                            + "to pause other apps automatically.",
+                    Settings.NEVER_TAKE_AUDIO_FOCUS));
         }
         if (SettingsStatus.keepPulledSoundsEnabled) {
             addPreference(new TogglePreference(context, "Play sounds TikTok pulled",
